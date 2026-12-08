@@ -1,0 +1,25 @@
+{{#if sets.length}}
+<div class="dhet-wz-toolbar">
+    <div class="dhet-wz-filter">
+        {{#each sets}}
+        <button type="button" class="dhet-wz-chip {{#if selected}}selected{{/if}} {{#if own}}own{{/if}}" data-action="tokenSet" data-set="{{slug}}"
+            {{#if own}}data-tooltip="{{localize 'DHET.Wizard.Token.Yours'}}"{{/if}}>
+            {{#if own}}<i class="fa-solid fa-star"></i>{{/if}}{{label}}
+        </button>
+        {{/each}}
+    </div>
+    <span class="dhet-wz-muted">{{#if chosen}}{{localize "DHET.Wizard.Token.Chosen"}}{{else}}{{localize "DHET.Wizard.Token.None"}}{{/if}}</span>
+</div>
+<div class="dhet-wz-tokens">
+    {{#each tokens}}
+    <button type="button" class="dhet-wz-token {{#if selected}}selected{{/if}}" data-action="pickToken" data-src="{{src}}">
+        <img src="{{src}}" alt="" loading="lazy" />
+        {{#if selected}}<i class="fa-solid fa-check"></i>{{/if}}
+    </button>
+    {{else}}
+    <p class="dhet-wz-muted">{{localize "DHET.Wizard.Token.Empty"}}</p>
+    {{/each}}
+</div>
+{{else}}
+<p class="dhet-wz-muted">{{localize "DHET.Wizard.Token.Unavailable"}}</p>
+{{/if}}

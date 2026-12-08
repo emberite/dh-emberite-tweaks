@@ -28,7 +28,11 @@ export const LAYOUT = [
     {
         id: 'wizards',
         icon: 'fa-solid fa-hat-wizard',
-        groups: [{ id: 'wizards', settings: [{ key: 'creationWizard' }, { key: 'levelUpWizard' }] }]
+        groups: [{ id: 'wizards', settings: [
+                    { key: 'creationWizard' },
+                    { key: 'creationToken', parent: 'creationWizard', refresh: () => {} },
+                    { key: 'levelUpWizard' }
+                ] }]
     },
     {
         id: 'frame',
@@ -163,6 +167,8 @@ export function registerSettings() {
         });
     }
     game.settings.register(MODULE_ID, 'drawerOpen', { scope: 'client', config: false, type: Boolean, default: true });
+    // The Core Rulebook's ancestry token files, listed by the GM's client: players may not browse folders.
+    game.settings.register(MODULE_ID, 'coreTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
 
     game.settings.registerMenu(MODULE_ID, 'menu', {
         name: 'DHET.SettingsMenu.Name',

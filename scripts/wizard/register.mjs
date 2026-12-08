@@ -1,6 +1,7 @@
 import { MODULE_ID } from '../rules.mjs';
 import { CreationWizard } from './wizard.mjs';
 import { LevelUpWizard } from './levelup.mjs';
+import { indexCoreTokens } from './art.mjs';
 
 const open = new Map();
 
@@ -32,6 +33,7 @@ export function registerWizard() {
         console.error(`${MODULE_ID} | character sheet's levelManagement action not found; the creation wizard is unavailable`);
         return;
     }
+    Hooks.once('ready', () => indexCoreTokens().catch(err => console.warn(`${MODULE_ID} | token art index`, err)));
     const original = actions.levelManagement;
     actions.levelManagement = function (event, target) {
         const actor = this.document;

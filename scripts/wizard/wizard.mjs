@@ -1,12 +1,29 @@
 import { MODULE_ID } from '../rules.mjs';
 import { L } from '../actor.mjs';
 import { describe } from '../view.mjs';
-import { actorPortrait, cardHtml, coreActive, coreThemeStyle, domainBanner, isArt, stepBackdrop, subclassCutout } from './art.mjs';
+import {
+    actorPortrait,
+    ancestryTokens,
+    availableTokenSets,
+    cardHtml,
+    coreActive,
+    coreThemeStyle,
+    domainBanner,
+    isArt,
+    stepBackdrop,
+    subclassCutout,
+    TOKEN_BASE,
+    TOKEN_DIR,
+    tokenScale,
+    tokenSlug
+} from './art.mjs';
 import { domainCards, loadCandidates, loadGear, subclassesOf, traitArray } from './data.mjs';
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
-export const STEPS = ['class', 'ancestry', 'community', 'traits', 'experiences', 'domains', 'equipment', 'background', 'review'];
+export const STEPS = ['class', 'ancestry', 'community', 'traits', 'experiences', 'domains', 'equipment', 'background', 'token', 'review'];
+/** Steps that only exist while a module is active: the token art is the Core Rulebook's. */
+const STEP_AVAILABLE = { token: () => coreActive() && game.settings.get(MODULE_ID, 'creationToken') };
 const DOMAIN_CARDS = 2;
 const TRAITS = () => Object.keys(CONFIG.DH.ACTOR.abilities);
 const T = key => `modules/${MODULE_ID}/templates/wizard/${key}.hbs`;
@@ -38,6 +55,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
                 { id: foundry.utils.randomID(), name: '', description: '' }
             ],
             domainCards: [],
+            /** Optional: token art from the Core Rulebook (a file in its dynamic token folder), or null to keep the token. */
+            token: null,
             /** Optional: characteristics and answers to the class's background and connection questions. */
             biography: {
                 pronouns: '',
@@ -49,6 +68,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
                 custom: { background: [], connections: [] }
             }
         };
+        /** The token art set being browsed (an ancestry slug); null follows the chosen ancestry. */
+        this.tokenSet = null;
         this.equipment = {
             mode: 'suggested',
             suggested: { primaryWeapon: null, secondaryWeapon: null, armor: null },
@@ -71,7 +92,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         // Not positioned: the stylesheet pins it over the whole screen, above Foundry's own interface.
         window: { frame: false, positioned: false },
         actions: {
-            close: CreationWizard.#onClose,
+            // Not "close": Foundry closes the window itself on that action, without asking.
+            requestClose: CreationWizard.#onClose,
             cancelClose: CreationWizard.#onCancelClose,
             goto: CreationWizard.#onGoto,
             next: CreationWizard.#onNext,
@@ -93,6 +115,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
             openItem: CreationWizard.#onOpenItem,
             addQuestion: CreationWizard.#onAddQuestion,
             removeQuestion: CreationWizard.#onRemoveQuestion,
+            pickToken: CreationWizard.#onPickToken,
+            tokenSet: CreationWizard.#onTokenSet,
             finish: CreationWizard.#onFinish
         }
     };
@@ -100,6 +124,11 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     static PARTS = {
         main: { template: T('wizard'), scrollable: ['.dhet-wz-body'] }
     };
+
+    /** The steps of this wizard, in order (optional steps whose module is inactive are left out). */
+    get steps() {
+        return STEPS.filter(step => STEP_AVAILABLE[step]?.() ?? true);
+    }
 
     get title() {
         return L('Wizard.Title', { actor: this.actor.name });
@@ -117,6 +146,9 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         if (sys.class?.subclass) this.setup.subclass = this.#candidate('subclass', sys.class.subclass) ?? sys.class.subclass;
         if (sys.ancestry) this.setup.primaryAncestry = this.#candidate('ancestry', sys.ancestry) ?? sys.ancestry;
         if (sys.community) this.setup.community = this.#candidate('community', sys.community) ?? sys.community;
+        const subject = this.actor.prototypeToken?.ring?.subject?.texture;
+        if (subject?.startsWith(`${TOKEN_DIR}/`)) this.setup.token = subject;
+        this.initialState = this.#fingerprint();
     }
 
     _onRender(context, options) {
@@ -124,6 +156,12 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         for (const input of this.element.querySelectorAll('[data-dhet-input]')) {
             input.addEventListener('input', ev => this.#onInput(ev));
             input.addEventListener('change', ev => this.#onInput(ev, true));
+        }
+        // Token art: larger files carry the same disc with more room around it, so they're shown larger.
+        for (const img of this.element.querySelectorAll('.dhet-wz-token img, .dhet-wz-review-token img')) {
+            const fit = () => img.naturalWidth && img.style.setProperty('--tok-scale', img.naturalWidth / TOKEN_BASE);
+            if (img.complete) fit();
+            else img.addEventListener('load', fit, { once: true });
         }
         this.element.querySelector('.dhet-wz-body')?.scrollTo?.({ top: this._scroll ?? 0 });
         if (this._focus) {
@@ -214,6 +252,19 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         this.equipment.choiceB = null;
     }
 
+    /** Every choice made in the wizard, as text (documents by uuid), to tell whether anything changed. */
+    #fingerprint() {
+        const eq = this.equipment;
+        return JSON.stringify({ setup: this.setup, mode: eq.mode, custom: eq.custom, choiceA: eq.choiceA, choiceB: eq.choiceB }, (key, value) =>
+            value instanceof foundry.abstract.Document ? value.uuid : value
+        );
+    }
+
+    /** Whether anything was chosen or typed since the wizard opened. */
+    get changed() {
+        return !!this.initialState && this.#fingerprint() !== this.initialState;
+    }
+
     /** Equipment that will be created: the class's suggestions or the custom picks. */
     get gear() {
         return this.equipment.mode === 'custom' ? this.equipment.custom : this.equipment.suggested;
@@ -242,7 +293,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     /** A step can be opened once every step before it is complete. */
     reachable(step) {
-        return STEPS.slice(0, STEPS.indexOf(step)).every(s => this.complete(s));
+        return this.steps.slice(0, this.steps.indexOf(step)).every(s => this.complete(s));
     }
 
     /** Values still free in the trait array, as counts by value. */
@@ -259,7 +310,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         await this.#load();
         const context = await super._prepareContext(options);
         const step = this.step;
-        const index = STEPS.indexOf(step);
+        const index = this.steps.indexOf(step);
         const s = this.setup;
 
         const selectedArt =
@@ -287,7 +338,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
             stepTitle: L(`Wizard.Step.${step}.Title`),
             stepHint: L(`Wizard.Step.${step}.Hint`),
             stepHtml,
-            steps: STEPS.map((id, i) => ({
+            steps: this.steps.map((id, i) => ({
                 id,
                 number: i + 1,
                 label: L(`Wizard.Step.${id}.Label`),
@@ -299,7 +350,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
             canBack: index > 0,
             canNext: this.complete(step),
             isLast: step === 'review',
-            nextLabel: index < STEPS.length - 1 ? L(`Wizard.Step.${STEPS[index + 1]}.Label`) : null
+            nextLabel: index < this.steps.length - 1 ? L(`Wizard.Step.${this.steps[index + 1]}.Label`) : null
         };
     }
 
@@ -548,6 +599,23 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
                     customConnections: bio.custom.connections
                 };
             }
+            case 'token': {
+                // The chosen ancestries' art first, then every other ancestry's.
+                const chosen = [s.primaryAncestry, s.mixedAncestry ? s.secondaryAncestry : null].filter(Boolean).map(a => a.name);
+                const others = this.candidates.ancestry.map(a => a.name).sort((a, b) => a.localeCompare(b));
+                const sets = await availableTokenSets([...chosen, ...others]);
+                const own = new Set(chosen.map(tokenSlug));
+                // A token already picked shows its own set; otherwise the first ancestry with art.
+                const pickedSet = s.token && sets.find(set => new RegExp(`/${set.slug}-\\d+\\.webp$`).test(s.token))?.slug;
+                const current = sets.find(set => set.slug === this.tokenSet)?.slug ?? pickedSet ?? sets[0]?.slug ?? null;
+                this.tokenSet = current;
+                const files = current ? await ancestryTokens(current) : [];
+                return {
+                    sets: sets.map(set => ({ ...set, selected: set.slug === current, own: own.has(set.slug) })),
+                    tokens: files.map((src, i) => ({ src, number: i + 1, selected: s.token === src })),
+                    chosen: s.token
+                };
+            }
             case 'review': {
                 const fmt = v => (v > 0 ? `+${v}` : `${v}`);
                 const gear = this.gear;
@@ -564,6 +632,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
                         value: s.traits[key] === null ? '—' : fmt(s.traits[key])
                     })),
                     experiences: s.experiences.map(e => e.name),
+                    token: s.token,
                     domainCards: s.domainCards.map(d => ({ name: d.name, img: d.img })),
                     hand: (
                         await Promise.all(
@@ -583,9 +652,9 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     /* ---------- actions ---------- */
 
-    /** Closing loses the choices, so ask first (inside the wizard: a dialog window would open behind it). */
+    /** Closing loses the choices, so ask first if any were made (inside the wizard: a dialog window would open behind it). */
     static #onClose(event, target) {
-        if (!this.setup.class || target.dataset.confirmed) return this.close();
+        if (!this.changed || target.dataset.confirmed) return this.close();
         this.element.querySelector('.dhet-wz-confirm')?.classList.add('open');
     }
 
@@ -595,7 +664,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static #onGoto(event, target) {
         const step = target.dataset.step;
-        if (!STEPS.includes(step) || !this.reachable(step)) return;
+        if (!this.steps.includes(step) || !this.reachable(step)) return;
         this.step = step;
         this.visited.add(step);
         this.render();
@@ -603,7 +672,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static #onNext() {
         if (!this.complete(this.step)) return;
-        const next = STEPS[STEPS.indexOf(this.step) + 1];
+        const next = this.steps[this.steps.indexOf(this.step) + 1];
         if (next) {
             this.step = next;
             this.visited.add(next);
@@ -612,7 +681,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     static #onBack() {
-        const prev = STEPS[STEPS.indexOf(this.step) - 1];
+        const prev = this.steps[this.steps.indexOf(this.step) - 1];
         if (prev) {
             this.step = prev;
             this.render();
@@ -755,6 +824,19 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         this.refresh();
     }
 
+    /** Picking the chosen token art again goes back to keeping the token as it is. */
+    static #onPickToken(event, target) {
+        const src = target.dataset.src;
+        if (!src?.startsWith(`${TOKEN_DIR}/`)) return;
+        this.setup.token = this.setup.token === src ? null : src;
+        this.refresh();
+    }
+
+    static #onTokenSet(event, target) {
+        this.tokenSet = target.dataset.set ?? null;
+        this.render();
+    }
+
     static async #onOpenItem(event, target) {
         (await fromUuid(target.dataset.uuid))?.sheet?.render({ force: true });
     }
@@ -797,7 +879,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
      * in the shape it expects, so items, features and links come out exactly as with the built-in dialog.
      */
     static async #onFinish(event, target) {
-        if (!STEPS.slice(0, -1).every(s => this.complete(s))) return;
+        if (!this.steps.slice(0, -1).every(s => this.complete(s))) return;
         target.disabled = true;
         const s = this.setup;
         const gear = this.gear;
@@ -841,6 +923,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
             return;
         }
         await this.#writeBiography().catch(err => console.warn(`${MODULE_ID} | biography not written`, err));
+        await this.#writeToken().catch(err => console.warn(`${MODULE_ID} | token art not written`, err));
         await this.close();
         this.actor.sheet?.render({ force: true });
     }
@@ -871,6 +954,23 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
             if (bio[key].trim()) update[`system.biography.characteristics.${key}`] = bio[key].trim();
         }
         if (Object.keys(update).length) await this.actor.update(update);
+    }
+
+    /**
+     * The chosen token art becomes the subject of the prototype token's dynamic ring, as the Core Rulebook sets up
+     * its adversaries, scaled so its disc fills the ring whatever the file's size. The same file is the plain texture too, so the token still shows it with the ring off.
+     */
+    async #writeToken() {
+        const src = this.setup.token;
+        if (!src) return;
+        // A file on a larger canvas has the same disc, so it's scaled up to keep the disc filling the ring.
+        const scale = Math.round((await tokenScale(src)) * 100) / 100;
+        await this.actor.update({
+            'prototypeToken.texture.src': src,
+            'prototypeToken.ring.enabled': true,
+            'prototypeToken.ring.subject.texture': src,
+            'prototypeToken.ring.subject.scale': scale
+        });
     }
 }
 

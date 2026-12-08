@@ -47,7 +47,7 @@
                 <p>{{localize "DHET.LevelUp.LevelHint" count=maxSelections}}</p>
                 {{/if}}
             </div>
-            <button type="button" class="dhet-wz-close" data-action="close" data-tooltip="{{localize 'DHET.Wizard.Close'}}"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="dhet-wz-close" data-action="requestClose" data-tooltip="{{localize 'DHET.Wizard.Close'}}"><i class="fa-solid fa-xmark"></i></button>
         </header>
 
         <section class="dhet-wz-body">
@@ -194,7 +194,7 @@
             <p>{{localize "DHET.LevelUp.CloseConfirm"}}</p>
             <div>
                 <button type="button" class="dhet-wz-btn ghost" data-action="cancelClose">{{localize "DHET.Wizard.KeepGoing"}}</button>
-                <button type="button" class="dhet-wz-btn primary" data-action="close" data-confirmed="true">{{localize "DHET.Wizard.Leave"}}</button>
+                <button type="button" class="dhet-wz-btn primary" data-action="requestClose" data-confirmed="true">{{localize "DHET.Wizard.Leave"}}</button>
             </div>
         </div>
     </div>

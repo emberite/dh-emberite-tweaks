@@ -21,5 +21,11 @@
             <h3>{{localize "DHET.Wizard.Step.equipment.Label"}}</h3>
             <ul class="dhet-wz-review-gear">{{#each gear}}<li><img src="{{img}}" alt="" /> {{name}}</li>{{/each}}</ul>
         </section>
+        {{#if token}}
+        <section>
+            <h3>{{localize "DHET.Wizard.Step.token.Label"}}</h3>
+            <div class="dhet-wz-review-token"><img src="{{token}}" alt="" /></div>
+        </section>
+        {{/if}}
     </div>
 </div>

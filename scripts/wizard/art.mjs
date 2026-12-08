@@ -184,3 +184,126 @@ export async function subclassStageCard(sub, state) {
     box.firstElementChild?.classList.add('themed', `theme-${theme}`);
     return box.innerHTML;
 }
+
+/* ---------- token art ---------- */
+
+/** The Core Rulebook's token art for dynamic token rings, numbered by ancestry: human-1.webp, clank-2.webp… */
+export const TOKEN_DIR = `modules/${CORE}/assets/tokens/dynamic`;
+
+/** Art sets that aren't an ancestry of their own. */
+const EXTRA_TOKEN_SETS = [{ slug: 'half-elf', label: 'Half-Elf' }];
+
+/** An ancestry's name as the token files spell it ("Ribbet" → "ribbet"). */
+export const tokenSlug = name =>
+    String(name ?? '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+/**
+ * The token files are drawn for a 512 px canvas; art that reaches further out comes on a larger canvas with the
+ * same disc in the middle. Shown at its width over 512, every disc is the same size.
+ */
+export const TOKEN_BASE = 512;
+
+/** A token file's scale against the 512 px canvas (1 if it can't be loaded). */
+export function tokenScale(src) {
+    return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img.naturalWidth ? img.naturalWidth / TOKEN_BASE : 1);
+        img.onerror = () => resolve(1);
+        img.src = src;
+    });
+}
+
+const tokenNumber = path => Number(path.match(/-(\d+)\.webp$/)?.[1] ?? 0);
+
+/** The files in the token folder, by name, or null when this user may not browse files (players can't by default). */
+async function browseTokenFolder() {
+    try {
+        const FP = foundry.applications.apps.FilePicker.implementation;
+        const result = await FP.browse('data', TOKEN_DIR);
+        return result.files.map(f => decodeURIComponent(f.split('/').pop())).filter(name => /-\d+\.webp$/.test(name));
+    } catch {
+        return null;
+    }
+}
+
+let tokenListing;
+/**
+ * Every numbered file in the token folder: browsed when this user may, else the list the GM's client saved. Null
+ * when neither is there; then each ancestry's files are found by asking for them one number at a time.
+ */
+function listTokenFolder() {
+    tokenListing ??= (async () => {
+        const names = (await browseTokenFolder()) ?? game.settings.get('dh-emberite-tweaks', 'coreTokenIndex');
+        return names?.length ? names.map(name => `${TOKEN_DIR}/${name}`) : null;
+    })();
+    return tokenListing;
+}
+
+/** The GM's client saves the folder's file list for the players (when it changed, e.g. after a module update). */
+export async function indexCoreTokens() {
+    if (!game.user.isGM || !coreActive()) return;
+    const names = await browseTokenFolder();
+    if (!names) return;
+    names.sort();
+    const saved = game.settings.get('dh-emberite-tweaks', 'coreTokenIndex') ?? [];
+    if (names.length !== saved.length || names.some((n, i) => n !== saved[i])) {
+        await game.settings.set('dh-emberite-tweaks', 'coreTokenIndex', names);
+    }
+}
+
+async function fileExists(path) {
+    try {
+        return (await fetch(path, { method: 'HEAD' })).ok;
+    } catch {
+        return false;
+    }
+}
+
+const tokenSets = new Map();
+/** The numbered token files for an ancestry slug, in order (cached). */
+export function ancestryTokens(slug) {
+    if (!coreActive() || !slug) return Promise.resolve([]);
+    if (!tokenSets.has(slug)) {
+        tokenSets.set(
+            slug,
+            (async () => {
+                const listing = await listTokenFolder();
+                if (listing) {
+                    const pattern = new RegExp(`/${slug}-\\d+\\.webp$`);
+                    return listing.filter(f => pattern.test(f)).sort((a, b) => tokenNumber(a) - tokenNumber(b));
+                }
+                const found = [];
+                const BATCH = 12;
+                for (let start = 1; start < 500; start += BATCH) {
+                    const batch = Array.from({ length: BATCH }, (_, i) => `${TOKEN_DIR}/${slug}-${start + i}.webp`);
+                    const ok = await Promise.all(batch.map(fileExists));
+                    found.push(...batch.filter((_, i) => ok[i]));
+                    if (!ok.every(Boolean)) break;
+                }
+                return found;
+            })()
+        );
+    }
+    return tokenSets.get(slug);
+}
+
+/**
+ * The token art sets with at least one file: the given ancestries (by name) plus the extra sets, as
+ * { slug, label }. Only the first file of each is looked up until a set is opened.
+ */
+export async function availableTokenSets(names) {
+    const sets = [...names.map(name => ({ slug: tokenSlug(name), label: name })), ...EXTRA_TOKEN_SETS].filter(
+        (set, i, all) => set.slug && all.findIndex(s => s.slug === set.slug) === i
+    );
+    const listing = await listTokenFolder();
+    const has = await Promise.all(
+        sets.map(async set => (listing ? (await ancestryTokens(set.slug)).length > 0 : fileExists(`${TOKEN_DIR}/${set.slug}-1.webp`)))
+    );
+    return sets.filter((_, i) => has[i]);
+}

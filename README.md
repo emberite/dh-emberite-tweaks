@@ -37,9 +37,10 @@ When a new character's sheet shows **Character Setup**, it opens a full-screen w
 6. **Domain cards:** two level 1 cards from your class's domains, under their domain banners.
 7. **Equipment:** take the class's suggested kit, or **Choose my own** to pick tier 1 primary and secondary weapons and armor from a searchable gallery inside the wizard. Pick the class's "take one" items here too; your starting currency is listed.
 8. **Background** (optional): pronouns, age and faith, answers to your class's background and connection questions, and questions of your own. They go into the biography with the answers under each question.
-9. **Review:** your subclass in front of your community, and the cards you chose. **Create character** writes it.
+9. **Token** (optional, with the Core Rulebook module): pick token art from the Core Rulebook's ancestry tokens, for your ancestry or any other. It becomes the subject of your token's dynamic ring, scaled to fill it. Players can't browse the module's folder, so the GM's client lists the token files for them when the world loads.
+10. **Review:** your subclass in front of your community, the cards you chose and your token. **Create character** writes it.
 
-You can go back to any finished step. The character is created by the system's own character creation code, so the items, features and links are exactly what the built-in dialog makes. The wizard lists every class, ancestry, community, domain card and piece of gear in the world and its compendiums, minus what the GM excluded in the system's compendium browser settings.
+You can go back to any finished step. Closing the wizard after changing anything asks first, since your choices would be lost. The character is created by the system's own character creation code, so the items, features and links are exactly what the built-in dialog makes. The wizard lists every class, ancestry, community, domain card and piece of gear in the world and its compendiums, minus what the GM excluded in the system's compendium browser settings.
 
 ![Domain cards under their domain banners](docs/screenshots/07-creation-domains-v2.webp)
 
@@ -173,7 +174,7 @@ The tab sits on the sheet's right edge and follows the window when you move, res
 
 **Configure Settings → Emberite Tweaks → Open settings** opens one window with six tabs. Every option is an on/off switch or a choice with its explanation. Everything is on by default except the campaign frame, the chat theme, frosted glass and the Fear tracker's looks, which start off or on the system's own; turn one off when the system starts doing the same thing. Options that depend on another sit under it and grey out while it's off.
 
-- **Wizards:** full-screen character creation; full-screen level up (off brings back the system's own dialogs).
+- **Wizards:** full-screen character creation, with its token art step; full-screen level up (off brings back the system's own dialogs).
 - **Campaign Frame:** the world's campaign frame, and whether it sets the sheet theme, the chat theme, the Fear tokens' colours and icon, and the token ring.
 - **Sheet & Chat:** full-width resources, show current/max numbers, loadout as a list; chat theme, frosted glass, critical roll effect, show cards as cards in chat, right-click to post subclass, ancestry and community.
 - **Fear & Canvas:** the Fear tracker's style, token colours, icon and shape, and the glow at maximum Fear (with a live preview); range band names.

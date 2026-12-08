@@ -226,6 +226,10 @@
         "Name": "Full-screen character creation",
         "Hint": "Character Setup opens a full-screen wizard with the premium modules' art, where you pick cards instead of dragging them. It creates the character with the system's own code, so the result is the same. Turn off to use the system's dialog."
       },
+      "CreationToken": {
+        "Name": "Token art step",
+        "Hint": "Character creation ends with an optional step to pick token art for the dynamic token ring from the Core Rulebook module's ancestry tokens. Needs the Core Rulebook module."
+      },
       "LevelUpWizard": {
         "Name": "Full-screen level up",
         "Hint": "Leveling up opens a full-screen wizard: click advancements and pick cards instead of ticking boxes and dragging. It applies the level with the system's own code. Turn off to use the system's dialog."
@@ -328,7 +332,7 @@
       "Kicker": "Character creation",
       "Close": "Close without creating",
       "CloseTitle": "Leave character creation?",
-      "CloseConfirm": "Your choices so far will be lost.",
+      "CloseConfirm": "All the changes you made here will be lost.",
       "Back": "Back",
       "Next": "Next",
       "Finish": "Create character",
@@ -368,6 +372,11 @@
           "Label": "Equipment",
           "Title": "Gear up",
           "Hint": "Take your class's suggested kit, or pick your own tier 1 weapons and armor."
+        },
+        "token": {
+          "Label": "Token",
+          "Title": "Choose your token",
+          "Hint": "Optional. Pick token art from the Core Rulebook for your ancestry, or any other. It's shown inside the dynamic token ring. Skip this to keep your token as it is."
         },
         "review": {
           "Label": "Review",
@@ -446,6 +455,13 @@
         "OwnQuestion": "Your own question",
         "Add": "Add your own question",
         "Remove": "Remove this question"
+      },
+      "Token": {
+        "Yours": "Your ancestry",
+        "Chosen": "Click the chosen token again to keep your token as it is.",
+        "None": "No token art chosen: your token stays as it is.",
+        "Empty": "No token art for this ancestry.",
+        "Unavailable": "The Core Rulebook module has no token art for the ancestries here. Update it for the numbered ancestry tokens."
       }
     },
     "LevelUp": {

@@ -32,7 +32,7 @@
                 <h1>{{stepTitle}}</h1>
                 <p>{{stepHint}}</p>
             </div>
-            <button type="button" class="dhet-wz-close" data-action="close" data-tooltip="{{localize 'DHET.Wizard.Close'}}">
+            <button type="button" class="dhet-wz-close" data-action="requestClose" data-tooltip="{{localize 'DHET.Wizard.Close'}}">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </header>
@@ -61,7 +61,7 @@
             <p>{{localize "DHET.Wizard.CloseConfirm"}}</p>
             <div>
                 <button type="button" class="dhet-wz-btn ghost" data-action="cancelClose">{{localize "DHET.Wizard.KeepGoing"}}</button>
-                <button type="button" class="dhet-wz-btn primary" data-action="close" data-confirmed="true">{{localize "DHET.Wizard.Leave"}}</button>
+                <button type="button" class="dhet-wz-btn primary" data-action="requestClose" data-confirmed="true">{{localize "DHET.Wizard.Leave"}}</button>
             </div>
         </div>
     </div>

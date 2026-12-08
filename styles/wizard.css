@@ -1022,6 +1022,104 @@
   border-radius: 5px;
 }
 
+/* ---------- token art ---------- */
+/*
+ * The Core Rulebook's ring tokens are cut for Foundry's dynamic ring: an inner disc about two thirds of the image,
+ * with hair, weapons and shoulders reaching past it. The disc is the same size in every file (512 px files;
+ * larger ones only add room around it). The circle here is that disc, drawn behind the art, and the image is
+ * scaled to match it, unclipped, so the figure breaks out of the frame as on the canvas.
+ */
+.dhet-wz-tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 56px 44px;
+  padding: 40px 34px 30px;
+}
+.dhet-wizard .dhet-wz-token,
+.dhet-wz-review-token {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  overflow: visible;
+}
+.dhet-wz-token::before,
+.dhet-wz-review-token::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 3px solid var(--wz-gold-faint);
+  background: radial-gradient(circle, rgba(40, 32, 60, 0.95), rgba(8, 6, 14, 0.95));
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dhet-wz-token img,
+.dhet-wz-review-token img {
+  /* --tok-scale is the file's width over 512: bigger files keep the same disc and only add room around it. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(142% * var(--tok-scale, 1));
+  height: calc(142% * var(--tok-scale, 1));
+  transform: translate(-50%, -50%);
+  max-width: none;
+  object-fit: contain;
+  border: none;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+  transition: transform 0.15s;
+}
+.dhet-wizard .dhet-wz-token:hover {
+  box-shadow: none;
+}
+.dhet-wizard .dhet-wz-token:hover::before {
+  border-color: var(--wz-gold-soft);
+}
+.dhet-wizard .dhet-wz-token:hover img {
+  transform: translate(-50%, calc(-50% - 3px)) scale(1.04);
+}
+.dhet-wizard .dhet-wz-token.selected::before,
+.dhet-wz-review-token::before {
+  border-color: var(--wz-gold);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7), 0 0 0 3px var(--wz-gold-soft), 0 0 24px var(--wz-gold-soft);
+}
+.dhet-wz-token > i {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wz-gold);
+  color: var(--wz-ink);
+  font-size: 12px;
+}
+.dhet-wz-review-token {
+  width: 120px;
+  margin: 22px 0 34px 32px;
+}
+.dhet-wizard .dhet-wz-chip.own {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dhet-wizard .dhet-wz-chip.own:not(.selected) {
+  border-color: var(--wz-gold);
+}
+.dhet-wz-chip.own i {
+  font-size: 10px;
+}
+
 /* ---------- close confirmation ---------- */
 .dhet-wz-confirm {
   position: absolute;

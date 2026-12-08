@@ -41,7 +41,8 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         tag: 'div',
         window: { frame: false, positioned: false },
         actions: {
-            close: LevelUpWizard.#onClose,
+            // Not "close": Foundry closes the window itself on that action, without asking.
+            requestClose: LevelUpWizard.#onClose,
             cancelClose: LevelUpWizard.#onCancelClose,
             target: LevelUpWizard.#onTarget,
             gotoLevel: LevelUpWizard.#onGotoLevel,
