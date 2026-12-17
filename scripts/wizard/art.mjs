@@ -188,30 +188,36 @@ export async function subclassStageCard(sub, state) {
 /* ---------- token art ---------- */
 
 /**
- * Token art for dynamic token rings, by ancestry. The Core Rulebook numbers its files (human-1.webp, clank-2.webp…);
- * Hope & Fear names them by look instead (emberkin.webp, tidekin-female-wizard.webp…).
+ * Token art for dynamic token rings, by ancestry: a plain file (elf.webp), numbered ones (elf-1.webp … elf-29.webp)
+ * and named looks (giant-brawler.webp, tidekin-female-wizard.webp). The Core Rulebook mostly numbers its files;
+ * Hope & Fear names them by look.
  */
 const TOKEN_SOURCES = [
-    {
-        module: CORE,
-        dir: `modules/${CORE}/assets/tokens/dynamic`,
-        setting: 'coreTokenIndex',
-        keep: name => /-\d+\.webp$/.test(name),
-        matches: (name, slug) => new RegExp(`^${slug}-\\d+\\.webp$`).test(name),
-        order: (a, b) => tokenNumber(a) - tokenNumber(b),
-        probe: true
-    },
-    {
-        module: HF,
-        dir: `modules/${HF}/assets/tokens/dynamic`,
-        setting: 'hfTokenIndex',
-        keep: name => name.endsWith('.webp'),
-        matches: (name, slug) => name === `${slug}.webp` || (name.startsWith(`${slug}-`) && name.endsWith('.webp')),
-        // The plain ancestry file first, then its variants by name.
-        order: (a, b) => a.length - b.length || a.localeCompare(b),
-        probe: false
-    }
+    { module: CORE, dir: `modules/${CORE}/assets/tokens/dynamic`, setting: 'coreTokenIndex' },
+    { module: HF, dir: `modules/${HF}/assets/tokens/dynamic`, setting: 'hfTokenIndex' }
 ];
+
+/** Plain files that spell the ancestry differently (the Core Rulebook's drakon.webp is the Drakona's). */
+const TOKEN_ALIASES = { drakona: ['drakon'], faerie: ['fairie'], ribbet: ['ribbit'] };
+
+/** Whether a file name is token art for an ancestry slug: the plain file, or the slug followed by "-" and more. */
+function matchesSlug(name, slug) {
+    if (!name.endsWith('.webp')) return false;
+    if ([slug, ...(TOKEN_ALIASES[slug] ?? [])].some(s => name === `${s}.webp`)) return true;
+    return name.startsWith(`${slug}-`) && name.length > `${slug}-.webp`.length;
+}
+
+/** Plain file first, then numbered files by number, then named looks by name. */
+function tokenOrder(a, b) {
+    const rank = path => {
+        const n = fileName(path).replace(/\.webp$/, '');
+        const num = n.match(/-(\d+)$/);
+        if (!n.includes('-') || Object.values(TOKEN_ALIASES).flat().includes(n)) return [0, 0, ''];
+        return num ? [1, Number(num[1]), ''] : [2, 0, n];
+    };
+    const [ra, rb] = [rank(a), rank(b)];
+    return ra[0] - rb[0] || ra[1] - rb[1] || ra[2].localeCompare(rb[2]);
+}
 
 /** The Core Rulebook's token folder. */
 export const TOKEN_DIR = TOKEN_SOURCES[0].dir;
@@ -221,7 +227,7 @@ export const isTokenArt = src => !!src && TOKEN_SOURCES.some(source => src.start
 
 /** Whether a token file belongs to an ancestry's art set. */
 export const isTokenOf = (src, slug) =>
-    !!src && TOKEN_SOURCES.some(source => src.startsWith(`${source.dir}/`) && source.matches(fileName(src), slug));
+    !!src && TOKEN_SOURCES.some(source => src.startsWith(`${source.dir}/`) && matchesSlug(fileName(src), slug));
 
 /** Art sets that aren't an ancestry of their own. */
 const EXTRA_TOKEN_SETS = [{ slug: 'half-elf', label: 'Half-Elf' }];
@@ -252,7 +258,6 @@ export function tokenScale(src) {
     });
 }
 
-const tokenNumber = path => Number(path.match(/-(\d+)\.webp$/)?.[1] ?? 0);
 const fileName = path => path.split('/').pop();
 
 /** A source's token file names, or null when this user may not browse files (players can't by default). */
@@ -260,7 +265,7 @@ async function browseTokenFolder(source) {
     try {
         const FP = foundry.applications.apps.FilePicker.implementation;
         const result = await FP.browse('data', source.dir);
-        return result.files.map(f => decodeURIComponent(fileName(f))).filter(source.keep);
+        return result.files.map(f => decodeURIComponent(fileName(f))).filter(name => name.endsWith('.webp'));
     } catch {
         return null;
     }
@@ -307,21 +312,22 @@ async function fileExists(path) {
     }
 }
 
-/** A source's files for an ancestry slug, found without a listing: numbered files one batch at a time, else the plain file. */
+/**
+ * A source's files for an ancestry slug, found without a listing: the plain file, then numbered files one batch at
+ * a time. Named looks can't be guessed, so only a listing finds those.
+ */
 async function probeTokens(source, slug) {
-    if (!source.probe) {
-        const plain = `${source.dir}/${slug}.webp`;
-        return (await fileExists(plain)) ? [plain] : [];
-    }
-    const found = [];
+    const plain = [slug, ...(TOKEN_ALIASES[slug] ?? [])].map(s => `${source.dir}/${s}.webp`);
+    const okPlain = await Promise.all(plain.map(fileExists));
+    const files = plain.filter((_, i) => okPlain[i]);
     const BATCH = 12;
     for (let start = 1; start < 500; start += BATCH) {
         const batch = Array.from({ length: BATCH }, (_, i) => `${source.dir}/${slug}-${start + i}.webp`);
         const ok = await Promise.all(batch.map(fileExists));
-        found.push(...batch.filter((_, i) => ok[i]));
+        files.push(...batch.filter((_, i) => ok[i]));
         if (!ok.every(Boolean)) break;
     }
-    return found;
+    return files;
 }
 
 const tokenSets = new Map();
@@ -337,7 +343,7 @@ export function ancestryTokens(slug) {
                     if (!active(source.module)) continue;
                     const listing = await listTokenFolder(source);
                     if (listing) {
-                        files.push(...listing.filter(f => source.matches(fileName(f), slug)).sort(source.order));
+                        files.push(...listing.filter(f => matchesSlug(fileName(f), slug)).sort(tokenOrder));
                     } else {
                         files.push(...(await probeTokens(source, slug)));
                     }
@@ -356,8 +362,8 @@ async function hasTokens(slug) {
         if (!active(source.module)) continue;
         const listing = await listTokenFolder(source);
         const found = listing
-            ? listing.some(f => source.matches(fileName(f), slug))
-            : await fileExists(`${source.dir}/${slug}${source.probe ? '-1' : ''}.webp`);
+            ? listing.some(f => matchesSlug(fileName(f), slug))
+            : (await Promise.all([`${slug}.webp`, `${slug}-1.webp`].map(f => fileExists(`${source.dir}/${f}`)))).some(Boolean);
         if (found) return true;
     }
     return false;
