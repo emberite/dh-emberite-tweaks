@@ -10,10 +10,11 @@ import {
     coreThemeStyle,
     domainBanner,
     isArt,
+    isTokenArt,
+    isTokenOf,
     stepBackdrop,
     subclassCutout,
     TOKEN_BASE,
-    TOKEN_DIR,
     tokenScale,
     tokenSlug
 } from './art.mjs';
@@ -147,7 +148,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         if (sys.ancestry) this.setup.primaryAncestry = this.#candidate('ancestry', sys.ancestry) ?? sys.ancestry;
         if (sys.community) this.setup.community = this.#candidate('community', sys.community) ?? sys.community;
         const subject = this.actor.prototypeToken?.ring?.subject?.texture;
-        if (subject?.startsWith(`${TOKEN_DIR}/`)) this.setup.token = subject;
+        if (isTokenArt(subject)) this.setup.token = subject;
         this.initialState = this.#fingerprint();
     }
 
@@ -606,7 +607,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
                 const sets = await availableTokenSets([...chosen, ...others]);
                 const own = new Set(chosen.map(tokenSlug));
                 // A token already picked shows its own set; otherwise the first ancestry with art.
-                const pickedSet = s.token && sets.find(set => new RegExp(`/${set.slug}-\\d+\\.webp$`).test(s.token))?.slug;
+                const pickedSet = s.token && sets.find(set => isTokenOf(s.token, set.slug))?.slug;
                 const current = sets.find(set => set.slug === this.tokenSet)?.slug ?? pickedSet ?? sets[0]?.slug ?? null;
                 this.tokenSet = current;
                 const files = current ? await ancestryTokens(current) : [];
@@ -827,7 +828,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     /** Picking the chosen token art again goes back to keeping the token as it is. */
     static #onPickToken(event, target) {
         const src = target.dataset.src;
-        if (!src?.startsWith(`${TOKEN_DIR}/`)) return;
+        if (!isTokenArt(src)) return;
         this.setup.token = this.setup.token === src ? null : src;
         this.refresh();
     }

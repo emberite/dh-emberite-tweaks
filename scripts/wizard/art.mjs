@@ -187,8 +187,41 @@ export async function subclassStageCard(sub, state) {
 
 /* ---------- token art ---------- */
 
-/** The Core Rulebook's token art for dynamic token rings, numbered by ancestry: human-1.webp, clank-2.webp… */
-export const TOKEN_DIR = `modules/${CORE}/assets/tokens/dynamic`;
+/**
+ * Token art for dynamic token rings, by ancestry. The Core Rulebook numbers its files (human-1.webp, clank-2.webp…);
+ * Hope & Fear names them by look instead (emberkin.webp, tidekin-female-wizard.webp…).
+ */
+const TOKEN_SOURCES = [
+    {
+        module: CORE,
+        dir: `modules/${CORE}/assets/tokens/dynamic`,
+        setting: 'coreTokenIndex',
+        keep: name => /-\d+\.webp$/.test(name),
+        matches: (name, slug) => new RegExp(`^${slug}-\\d+\\.webp$`).test(name),
+        order: (a, b) => tokenNumber(a) - tokenNumber(b),
+        probe: true
+    },
+    {
+        module: HF,
+        dir: `modules/${HF}/assets/tokens/dynamic`,
+        setting: 'hfTokenIndex',
+        keep: name => name.endsWith('.webp'),
+        matches: (name, slug) => name === `${slug}.webp` || (name.startsWith(`${slug}-`) && name.endsWith('.webp')),
+        // The plain ancestry file first, then its variants by name.
+        order: (a, b) => a.length - b.length || a.localeCompare(b),
+        probe: false
+    }
+];
+
+/** The Core Rulebook's token folder. */
+export const TOKEN_DIR = TOKEN_SOURCES[0].dir;
+
+/** Whether a token ring subject is one of the ancestry token files this wizard offers. */
+export const isTokenArt = src => !!src && TOKEN_SOURCES.some(source => src.startsWith(`${source.dir}/`));
+
+/** Whether a token file belongs to an ancestry's art set. */
+export const isTokenOf = (src, slug) =>
+    !!src && TOKEN_SOURCES.some(source => src.startsWith(`${source.dir}/`) && source.matches(fileName(src), slug));
 
 /** Art sets that aren't an ancestry of their own. */
 const EXTRA_TOKEN_SETS = [{ slug: 'half-elf', label: 'Half-Elf' }];
@@ -197,7 +230,7 @@ const EXTRA_TOKEN_SETS = [{ slug: 'half-elf', label: 'Half-Elf' }];
 export const tokenSlug = name =>
     String(name ?? '')
         .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, '-')
@@ -220,40 +253,49 @@ export function tokenScale(src) {
 }
 
 const tokenNumber = path => Number(path.match(/-(\d+)\.webp$/)?.[1] ?? 0);
+const fileName = path => path.split('/').pop();
 
-/** The files in the token folder, by name, or null when this user may not browse files (players can't by default). */
-async function browseTokenFolder() {
+/** A source's token file names, or null when this user may not browse files (players can't by default). */
+async function browseTokenFolder(source) {
     try {
         const FP = foundry.applications.apps.FilePicker.implementation;
-        const result = await FP.browse('data', TOKEN_DIR);
-        return result.files.map(f => decodeURIComponent(f.split('/').pop())).filter(name => /-\d+\.webp$/.test(name));
+        const result = await FP.browse('data', source.dir);
+        return result.files.map(f => decodeURIComponent(fileName(f))).filter(source.keep);
     } catch {
         return null;
     }
 }
 
-let tokenListing;
+const tokenListings = new Map();
 /**
- * Every numbered file in the token folder: browsed when this user may, else the list the GM's client saved. Null
- * when neither is there; then each ancestry's files are found by asking for them one number at a time.
+ * Every token file of a source: browsed when this user may, else the list the GM's client saved. Null when
+ * neither is there; then the files are found by asking for them one at a time.
  */
-function listTokenFolder() {
-    tokenListing ??= (async () => {
-        const names = (await browseTokenFolder()) ?? game.settings.get('dh-emberite-tweaks', 'coreTokenIndex');
-        return names?.length ? names.map(name => `${TOKEN_DIR}/${name}`) : null;
-    })();
-    return tokenListing;
+function listTokenFolder(source) {
+    if (!tokenListings.has(source.module)) {
+        tokenListings.set(
+            source.module,
+            (async () => {
+                const names = (await browseTokenFolder(source)) ?? game.settings.get('dh-emberite-tweaks', source.setting);
+                return names?.length ? names.map(name => `${source.dir}/${name}`) : null;
+            })()
+        );
+    }
+    return tokenListings.get(source.module);
 }
 
-/** The GM's client saves the folder's file list for the players (when it changed, e.g. after a module update). */
+/** The GM's client saves each token folder's file list for the players (when it changed, e.g. after a module update). */
 export async function indexCoreTokens() {
-    if (!game.user.isGM || !coreActive()) return;
-    const names = await browseTokenFolder();
-    if (!names) return;
-    names.sort();
-    const saved = game.settings.get('dh-emberite-tweaks', 'coreTokenIndex') ?? [];
-    if (names.length !== saved.length || names.some((n, i) => n !== saved[i])) {
-        await game.settings.set('dh-emberite-tweaks', 'coreTokenIndex', names);
+    if (!game.user.isGM) return;
+    for (const source of TOKEN_SOURCES) {
+        if (!active(source.module)) continue;
+        const names = await browseTokenFolder(source);
+        if (!names) continue;
+        names.sort();
+        const saved = game.settings.get('dh-emberite-tweaks', source.setting) ?? [];
+        if (names.length !== saved.length || names.some((n, i) => n !== saved[i])) {
+            await game.settings.set('dh-emberite-tweaks', source.setting, names);
+        }
     }
 }
 
@@ -265,32 +307,60 @@ async function fileExists(path) {
     }
 }
 
+/** A source's files for an ancestry slug, found without a listing: numbered files one batch at a time, else the plain file. */
+async function probeTokens(source, slug) {
+    if (!source.probe) {
+        const plain = `${source.dir}/${slug}.webp`;
+        return (await fileExists(plain)) ? [plain] : [];
+    }
+    const found = [];
+    const BATCH = 12;
+    for (let start = 1; start < 500; start += BATCH) {
+        const batch = Array.from({ length: BATCH }, (_, i) => `${source.dir}/${slug}-${start + i}.webp`);
+        const ok = await Promise.all(batch.map(fileExists));
+        found.push(...batch.filter((_, i) => ok[i]));
+        if (!ok.every(Boolean)) break;
+    }
+    return found;
+}
+
 const tokenSets = new Map();
-/** The numbered token files for an ancestry slug, in order (cached). */
+/** The token files for an ancestry slug, Core Rulebook first, each source in order (cached). */
 export function ancestryTokens(slug) {
     if (!coreActive() || !slug) return Promise.resolve([]);
     if (!tokenSets.has(slug)) {
         tokenSets.set(
             slug,
             (async () => {
-                const listing = await listTokenFolder();
-                if (listing) {
-                    const pattern = new RegExp(`/${slug}-\\d+\\.webp$`);
-                    return listing.filter(f => pattern.test(f)).sort((a, b) => tokenNumber(a) - tokenNumber(b));
+                const files = [];
+                for (const source of TOKEN_SOURCES) {
+                    if (!active(source.module)) continue;
+                    const listing = await listTokenFolder(source);
+                    if (listing) {
+                        files.push(...listing.filter(f => source.matches(fileName(f), slug)).sort(source.order));
+                    } else {
+                        files.push(...(await probeTokens(source, slug)));
+                    }
                 }
-                const found = [];
-                const BATCH = 12;
-                for (let start = 1; start < 500; start += BATCH) {
-                    const batch = Array.from({ length: BATCH }, (_, i) => `${TOKEN_DIR}/${slug}-${start + i}.webp`);
-                    const ok = await Promise.all(batch.map(fileExists));
-                    found.push(...batch.filter((_, i) => ok[i]));
-                    if (!ok.every(Boolean)) break;
-                }
-                return found;
+                return files;
             })()
         );
     }
     return tokenSets.get(slug);
+}
+
+/** Whether an ancestry slug has any token file, looking up only the first one when there's no listing. */
+async function hasTokens(slug) {
+    if (!coreActive() || !slug) return false;
+    for (const source of TOKEN_SOURCES) {
+        if (!active(source.module)) continue;
+        const listing = await listTokenFolder(source);
+        const found = listing
+            ? listing.some(f => source.matches(fileName(f), slug))
+            : await fileExists(`${source.dir}/${slug}${source.probe ? '-1' : ''}.webp`);
+        if (found) return true;
+    }
+    return false;
 }
 
 /**
@@ -301,9 +371,6 @@ export async function availableTokenSets(names) {
     const sets = [...names.map(name => ({ slug: tokenSlug(name), label: name })), ...EXTRA_TOKEN_SETS].filter(
         (set, i, all) => set.slug && all.findIndex(s => s.slug === set.slug) === i
     );
-    const listing = await listTokenFolder();
-    const has = await Promise.all(
-        sets.map(async set => (listing ? (await ancestryTokens(set.slug)).length > 0 : fileExists(`${TOKEN_DIR}/${set.slug}-1.webp`)))
-    );
+    const has = await Promise.all(sets.map(set => hasTokens(set.slug)));
     return sets.filter((_, i) => has[i]);
 }

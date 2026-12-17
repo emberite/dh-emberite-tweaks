@@ -167,8 +167,9 @@ export function registerSettings() {
         });
     }
     game.settings.register(MODULE_ID, 'drawerOpen', { scope: 'client', config: false, type: Boolean, default: true });
-    // The Core Rulebook's ancestry token files, listed by the GM's client: players may not browse folders.
+    // The Core Rulebook's and Hope & Fear's ancestry token files, listed by the GM's client: players may not browse folders.
     game.settings.register(MODULE_ID, 'coreTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
+    game.settings.register(MODULE_ID, 'hfTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
 
     game.settings.registerMenu(MODULE_ID, 'menu', {
         name: 'DHET.SettingsMenu.Name',

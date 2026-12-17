@@ -35,6 +35,14 @@
         "id": "daggerheart-core",
         "type": "module",
         "reason": "The drawer takes on the colours of the Core Rulebook module's sheet themes."
+      },
+      {
+        "id": "daggerheart-hope-and-fear",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.1.0"
+        },
+        "reason": "The wizards show its class portraits, splash art and the token art of its ancestries; its campaign frames join the frame list."
       }
     ]
   },
