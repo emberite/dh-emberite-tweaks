@@ -72,6 +72,8 @@
 .dhet-sidebar .dhet-res .progress-bar {
   border-bottom: 1px solid var(--dhet-sb-accent);
 }
+/* Armor as a bar is `.status-bar` before system 2.14 and `.status-number` with a progress bar from 2.14; with no
+   armor equipped it is a `.status-number` holding a dash. */
 /* Text labels give way to the icons. Armor keeps a small gear for armor management. */
 .dhet-sidebar .dhet-res-hp .status-label,
 .dhet-sidebar .dhet-res-stress .status-label,
@@ -82,7 +84,7 @@
   display: none;
 }
 .dhet-sidebar .dhet-res-armor .status-label,
-.dhet-sidebar .dhet-res-armor.status-bar .status-label {
+.dhet-sidebar .dhet-res-armor:is(.status-bar, .status-number:has(progress)) .status-label {
   flex: none;
   width: 28px;
   height: 28px;
@@ -91,22 +93,23 @@
   display: grid;
   place-items: center;
 }
-.dhet-sidebar .dhet-res-armor.status-bar {
-  width: auto;
-}
-/* No armor equipped: a dash in a full-width box. */
-.dhet-sidebar .dhet-res-armor.status-number {
+.dhet-sidebar .dhet-res-armor:is(.status-bar, .status-number:has(progress)) {
   flex-direction: row;
   width: auto;
 }
-.dhet-sidebar .dhet-res-armor.status-number .status-value {
+/* No armor equipped: a dash in a full-width box. */
+.dhet-sidebar .dhet-res-armor.status-number:not(:has(progress)) {
+  flex-direction: row;
+  width: auto;
+}
+.dhet-sidebar .dhet-res-armor.status-number:not(:has(progress)) .status-value {
   flex: 1;
   width: auto;
   height: 28px;
   border-radius: 6px;
   border: 1px solid var(--dhet-sb-accent);
 }
-.dhet-sidebar .dhet-res-armor.status-number .status-label {
+.dhet-sidebar .dhet-res-armor.status-number:not(:has(progress)) .status-label {
   display: none;
 }
 
@@ -161,7 +164,7 @@
 }
 
 /* Evasion and Proficiency: a slim row under the portrait, styled like the threshold strip. */
-.dhet-sidebar .status-section.dhet-moved {
+.dhet-sidebar .dhet-moved {
   display: none;
 }
 .dhet-stats {
@@ -201,22 +204,22 @@
 }
 
 /* Armor matches the Hit Points and Stress rows (the system sizes the armor box separately). */
-.dhet-sidebar .info-section .resources-section .status-bar.armor-slots.dhet-res-armor .status-value {
+.dhet-sidebar .info-section .resources-section :is(.status-bar, .status-number).armor-slots.dhet-res-armor .status-value {
   height: 28px;
   width: auto;
   font-size: 1.1rem;
 }
-.dhet-sidebar .info-section .resources-section .status-bar.armor-slots.dhet-res-armor .status-value input[type='number'],
-.dhet-sidebar .info-section .resources-section .status-bar.armor-slots.dhet-res-armor .status-value .bar-label {
+.dhet-sidebar .info-section .resources-section :is(.status-bar, .status-number).armor-slots.dhet-res-armor .status-value input[type='number'],
+.dhet-sidebar .info-section .resources-section :is(.status-bar, .status-number).armor-slots.dhet-res-armor .status-value .bar-label {
   font-size: 1.1rem;
   height: 24px;
   width: 34px;
 }
-.dhet-sidebar .info-section .resources-section .status-bar.armor-slots.dhet-res-armor .progress-bar {
+.dhet-sidebar .info-section .resources-section :is(.status-bar, .status-number).armor-slots.dhet-res-armor .progress-bar {
   border-radius: 6px;
   border-bottom: 1px solid var(--dhet-sb-accent);
 }
-.dhet-sidebar .info-section .resources-section .status-bar.armor-slots.dhet-res-armor .status-label {
+.dhet-sidebar .info-section .resources-section :is(.status-bar, .status-number).armor-slots.dhet-res-armor .status-label {
   height: 28px;
   width: 28px;
 }

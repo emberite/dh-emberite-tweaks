@@ -117,7 +117,7 @@ It reads the frames from the Core Rulebook module, so it needs that module.
 
 ### Cards in chat
 
-With **Chat: show cards as cards** on, domain cards, subclasses, ancestries and communities sent to chat show as their real card (the one the system's tooltips show), with the message's buttons below.
+With **Chat: show cards as cards** on, domain cards, subclasses, ancestries and communities sent to chat show as their real card (the one the system's tooltips show), with the message's buttons below. From system 2.14 the system sends these items as cards itself, so the option only changes messages posted before that; the subclass stage cards below work either way.
 
 Right-click the subclass, ancestry or community under the character's name on the sheet to send its card to chat. A subclass that has reached specialization or mastery asks which card to send: foundation, specialization or mastery.
 

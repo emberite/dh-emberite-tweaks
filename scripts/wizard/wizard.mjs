@@ -876,6 +876,43 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     /**
+     * System 2.14+: the creation dialog keeps its choices in a data model (`setup`, saved in the actor's flags) and its
+     * finish step is a private action. Build an unrendered dialog for the actor, fill its data model with the
+     * wizard's choices and run that action, so the system creates the items exactly as from its own dialog.
+     */
+    async #finishWithCreator(Creation, name, event) {
+        const finish = Creation.DEFAULT_OPTIONS?.actions?.finish;
+        if (typeof finish !== 'function') throw new Error("the system's character creation has no finish action");
+        const s = this.setup;
+        const gear = this.gear;
+        const twoHanded = gear.primaryWeapon?.system.burden === 'twoHanded';
+        const ref = doc => ({ uuid: doc?.uuid ?? null });
+        const app = new Creation(this.actor);
+        const Data = app.setup.constructor;
+        app.setup = new Data({
+            class: ref(s.class),
+            subclass: ref(s.subclass),
+            ancestry: ref(s.primaryAncestry),
+            ancestryName: s.ancestryName.trim() ? name : null,
+            mixedAncestry: s.mixedAncestry && s.secondaryAncestry ? { second: ref(s.secondaryAncestry), selected: [] } : null,
+            community: ref(s.community),
+            traits: Object.fromEntries(TRAITS().map(k => [k, { value: s.traits[k] }])),
+            experiences: Object.fromEntries(
+                s.experiences.map(e => [e.id, { name: e.name.trim(), value: 2, description: e.description.trim(), core: true }])
+            ),
+            domainCards: s.domainCards.map(ref),
+            equipment: {
+                armor: ref(gear.armor),
+                primaryWeapon: ref(gear.primaryWeapon),
+                secondaryWeapon: ref(!twoHanded ? gear.secondaryWeapon : null),
+                inventory: { choiceA: ref(this.equipment.choiceA), choiceB: ref(this.equipment.choiceB) }
+            },
+            visibility: 7
+        });
+        await finish.call(app, event, { disabled: false });
+    }
+
+    /**
      * Create the character with the system's own creation code (DhCharacterCreation.finish), fed the choices
      * in the shape it expects, so items, features and links come out exactly as with the built-in dialog.
      */
@@ -916,7 +953,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         };
         try {
             const Creation = game.system.api.applications.characterCreation.CharacterCreation;
-            await Creation.finish.call(system, event, { disabled: false });
+            if (typeof Creation.finish === 'function') await Creation.finish.call(system, event, { disabled: false });
+            else await this.#finishWithCreator(Creation, name, event);
         } catch (err) {
             console.error(`${MODULE_ID} | character creation failed`, err);
             ui.notifications.error(L('Wizard.Failed'));

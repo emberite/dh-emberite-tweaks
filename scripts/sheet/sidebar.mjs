@@ -38,11 +38,13 @@ function restyle(app) {
         if (src) li.style.setProperty('--dhet-card-art', `url("${new URL(src, document.baseURI).href.replace(/"/g, '%22')}")`);
     }
     if (!layout || aside.dataset.dhetDone) return;
-    aside.dataset.dhetDone = 'true';
 
-    const resources = aside.querySelector('.resources-section');
-    const status = aside.querySelector('.status-section');
+    // The row holding Evasion, Armor Slots and Proficiency is `.stat-row` from system 2.14 (`.status-section`
+    // before, a class 2.14 gives the Hit Points and Stress bars instead).
+    const resources = aside.querySelector('.info-section > .resources-section');
+    const status = aside.querySelector('.info-section > .stat-row, .info-section > .status-section');
     if (!resources || !status) return;
+    aside.dataset.dhetDone = 'true';
 
     // Armor joins Hit Points and Stress as a full-width row.
     const armor = status.querySelector('.armor-slots');
@@ -63,7 +65,7 @@ function restyle(app) {
 
     // Evasion and Proficiency get a slim row of their own under the portrait (first and last number in the
     // status row), rather than covering the character's art.
-    const numbers = [...status.querySelectorAll('.status-number')].filter(n => !n.classList.contains('armor-slots'));
+    const numbers = [...status.querySelectorAll('.status-number:not(.armor-slots)')];
     const info = aside.querySelector('.info-section');
     if (info && numbers.length >= 2) {
         const value = n => n.querySelector('.status-value')?.textContent.trim() ?? '';

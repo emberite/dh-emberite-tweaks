@@ -26,6 +26,9 @@ const FURY = 'patronsFury';
 
 const patron = actor => actor.getFlag(MODULE_ID, 'patron') ?? {};
 
+/** Patron Die size: the system works it out from system 2.14 (`rules.variables.patronDie`), else by level. */
+const dieFaces = actor => Number(actor.system.rules?.variables?.patronDie) || patronDieFaces(level(actor));
+
 export default {
     id: 'warlock',
     setting: 'favor',
@@ -36,7 +39,7 @@ export default {
 
     prepare(actor) {
         const favor = resource(actor, 'favor');
-        const faces = patronDieFaces(level(actor));
+        const faces = dieFaces(actor);
         const fury = findFeature(actor, 'patronsFury');
         const { name = '', sphere = '' } = patron(actor);
         return {
@@ -68,7 +71,7 @@ export default {
         async aid({ actor }) {
             if (ownEffects(actor, AID).length) return clearOwnEffect(actor, AID);
             if (!(await pay(actor, 'favor', 1))) return;
-            const die = `1d${patronDieFaces(level(actor))}`;
+            const die = `1d${dieFaces(actor)}`;
             const { name } = patron(actor);
             await setOwnEffect(actor, AID, {
                 name: L('Warlock.AidEffect'),
@@ -97,12 +100,16 @@ export default {
 async function startFury(actor) {
     const item = findFeature(actor, 'patronsFury');
     const source = sourceEffect(item, FURY_EFFECT);
-    const dice = `${tier(actor)}d${patronDieFaces(level(actor))}`;
+    const dice = `${tier(actor)}d${dieFaces(actor)}`;
+    // From system 2.14 the feature's own effect adds the Patron Dice to damage: keep its changes. Before, it had none.
+    const changes = source?.system?.changes?.length
+        ? foundry.utils.deepClone(source.toObject().system.changes)
+        : [{ key: 'system.bonuses.damage.dice', type: 'add', value: dice }];
     await setOwnEffect(actor, FURY, {
         name: item?.name ?? L('Warlock.Fury'),
         img: source?.img ?? item?.img,
         origin: source?.uuid,
-        changes: [{ key: 'system.bonuses.damage.dice', type: 'add', value: dice }],
+        changes,
         duration: 'scene'
     });
     await chat(actor, `<p>${L('Warlock.FuryChat', { actor: actor.name, dice })}</p>`);
@@ -127,8 +134,9 @@ Hooks.on('daggerheart.postTakeDamage', async (target, updates, action) => {
 });
 
 /**
- * The system's own "Spend Favor" action on Patron's Fury applies an effect with no changes; swap it for one that
- * adds the Patron Dice to damage.
+ * The system's own "Spend Favor" action on Patron's Fury applies the feature's effect. Swap it for the module's, so
+ * it ends on Severe damage (above); before system 2.14 that effect had no changes, and the module's adds the Patron
+ * Dice to damage.
  */
 Hooks.on('createActiveEffect', async (effect, options, userId) => {
     if (userId !== game.user.id || !enabled('favor') || effect.getFlag(MODULE_ID, 'kind')) return;
