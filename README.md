@@ -2,12 +2,12 @@
 
 A Foundry VTT module for [Daggerheart](https://www.daggerheart.com) with two tools:
 
-- **Full-screen character creation and level up.** Build a character by clicking illustrated cards (class, subclass, ancestry, community, domain cards and gear) instead of dragging items into slots. Level up the same way. Both use the art of the Daggerheart premium modules and write the character with the system's own code.
+- **Themed character creation and a full-screen level up.** The system's character creation dialog wears the Daggerheart Core Rulebook module's sheet theme, with the premium modules' art behind each step. Level up by clicking illustrated cards instead of ticking boxes and dragging items. Both write the character with the system's own code.
 - **A class features drawer.** Character sheets get a folder tab on their edge. Pull it out for a panel for each class feature the system leaves to the table: the Brawler's martial stances and Focus, the Warlock's Favor and Patron Die, the Witch's hexes and lunar phases, the Assassin's mark and poisons, and a few core class features.
 
 Every tool and feature has its own switch in the module settings, so you can turn one off as soon as the system does the same thing.
 
-![Choosing a class: each class heads its two subclass cards, shown as the system's own cards](docs/screenshots/06-creation-classes-v2.webp)
+![The system's character creation in the Core Rulebook theme, with the chosen subclass's art behind it](docs/screenshots/06-creation-class-v3.webp)
 
 ## Requirements
 
@@ -27,24 +27,14 @@ https://github.com/emberite/dh-emberite-tweaks/releases/latest/download/module.j
 
 ## Character creation
 
-When a new character's sheet shows **Character Setup**, it opens a full-screen wizard instead of the system's dialog. It wears the Daggerheart Core Rulebook module's sheet design (its theme colours and fonts, the wireframe frame and cut-corner buttons). Every choice is the system's own card, the same one its tooltips show, so you read the whole feature before you pick it. A list of steps runs down the left, with your character so far under it: your portrait if the character has one, otherwise your subclass's portrait.
+**Character Setup** on a new character's sheet opens the system's own character creation dialog: its steps, layout and choices are the system's, and so is the character it creates. Emberite Tweaks only dresses it:
 
-1. **Class and subclass:** each class is a heading (with its domains, Hit Points and Evasion) over its two subclass cards. Pick a subclass card; that picks the class too.
-2. **Ancestry:** turn on **mixed ancestry** to take the first feature from one ancestry and the second from another, and name the mix.
-3. **Community.**
-4. **Traits:** each trait gets one value from the trait array (+2, +1, +1, +0, +0, −1, or your homebrew array); used values grey out. One click fills in your class's suggestion.
-5. **Experiences:** name two, each +2, with an optional description. Tab moves on to the next field.
-6. **Domain cards:** two level 1 cards from your class's domains, under their domain banners.
-7. **Equipment:** take the class's suggested kit, or **Choose my own** to pick tier 1 primary and secondary weapons and armor from a searchable gallery inside the wizard. Pick the class's "take one" items here too; your starting currency is listed.
-8. **Background** (optional): pronouns, age and faith, answers to your class's background and connection questions, and questions of your own. They go into the biography with the answers under each question.
-9. **Token** (optional, with the Core Rulebook module): pick token art from the Core Rulebook's ancestry tokens, and Hope & Fear's for its ancestries (Aetheris, Earthkin, Emberkin, Gnome, Skykin, Tidekin) when that module is active, for your ancestry or any other. It becomes the subject of your token's dynamic ring, scaled to fill it. Players can't browse the module's folder, so the GM's client lists the token files for them when the world loads.
-10. **Review:** your subclass in front of your community, the cards you chose and your token. **Create character** writes it.
+- **The Core Rulebook module's sheet theme:** its colours and fonts, the wireframe window frame and the cut-corner buttons. Without that module the dialog keeps the system's frame and buttons in the theme's default colours.
+- **Art behind each step:** your character's portrait if it has one; otherwise the subclass, ancestry or community you picked on that step, or the Hope & Fear and Core Rulebook modules' splash art for the step (the domain circle for domain cards). It is blurred and darkened behind glass panels, so the dialog stays readable.
 
-You can go back to any finished step. Closing the wizard after changing anything asks first, since your choices would be lost. The character is created by the system's own character creation code, so the items, features and links are exactly what the built-in dialog makes. The wizard lists every class, ancestry, community, domain card and piece of gear in the world and its compendiums, minus what the GM excluded in the system's compendium browser settings.
+Turn off **Themed character creation** for the system's plain dialog.
 
-![Domain cards under their domain banners](docs/screenshots/07-creation-domains-v2.webp)
-
-![The review: your subclass over your community, and every card you chose](docs/screenshots/09-creation-review.webp)
+![Ancestries as the system's cards, over the step's splash art](docs/screenshots/07-creation-ancestry-v3.webp)
 
 ## Level up
 
@@ -174,7 +164,7 @@ The tab sits on the sheet's right edge and follows the window when you move, res
 
 **Configure Settings → Emberite Tweaks → Open settings** opens one window with six tabs. Every option is an on/off switch or a choice with its explanation. Everything is on by default except the campaign frame, the chat theme, frosted glass and the Fear tracker's looks, which start off or on the system's own; turn one off when the system starts doing the same thing. Options that depend on another sit under it and grey out while it's off.
 
-- **Wizards:** full-screen character creation, with its token art step; full-screen level up (off brings back the system's own dialogs).
+- **Wizards:** themed character creation (off: the system's plain dialog); full-screen level up (off: the system's own dialog).
 - **Campaign Frame:** the world's campaign frame, and whether it sets the sheet theme, the chat theme, the Fear tokens' colours and icon, and the token ring.
 - **Sheet & Chat:** full-width resources, show current/max numbers, loadout as a list; chat theme, frosted glass, critical roll effect, show cards as cards in chat, right-click to post subclass, ancestry and community.
 - **Fear & Canvas:** the Fear tracker's style, token colours, icon and shape, and the glow at maximum Fear (with a live preview); range band names.
@@ -189,12 +179,12 @@ Subclass features only count once the character has unlocked them, following the
 
 ## API
 
-`game.modules.get('dh-emberite-tweaks').api` offers `openCreationWizard(actor)`, `openLevelUpWizard(actor)`, `toggleDrawer(actor, open)`, `refreshDrawers()`, `syncLunarEffects(item)`, the list of `panels` and the pure `rules` helpers.
+`game.modules.get('dh-emberite-tweaks').api` offers `openCreationWizard(actor)` (opens the system's character creation), `openLevelUpWizard(actor)`, `toggleDrawer(actor, open)`, `refreshDrawers()`, `syncLunarEffects(item)`, the list of `panels` and the pure `rules` helpers.
 
 ## Development
 
 - `scripts/rules.mjs` holds the rules and compendium ids with no Foundry dependencies. `npm test` runs `tests/rules.test.mjs` under Node.
-- `scripts/wizard/` holds the full-screen creation (`wizard.mjs`) and level up (`levelup.mjs`). Both hand their result to the system's own code: `DhCharacterCreation.finish` and `actor.levelUp`. `art.mjs` maps the premium modules' art and only uses it while those modules are active.
+- `scripts/wizard/` holds the creation theme (`creation.mjs`, a `renderDhCharacterCreation` hook; styles in `styles/creation.css`) and the full-screen level up (`levelup.mjs`, which hands its result to the system's `actor.levelUp`). `art.mjs` maps the premium modules' art and only uses it while those modules are active.
 - `scripts/drawer.mjs` is the drawer. Each panel in `scripts/panels/` exports `{ id, setting, icon, template, applies(actor), prepare(actor, state), actions }` and registers its own hooks.
 - Releases are built by `.github/workflows/release.yml`. Publish a GitHub release tagged `vX.Y.Z`, and the workflow stamps the version and attaches `module.json` and `module.zip`.
 

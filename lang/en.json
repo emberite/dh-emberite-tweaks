@@ -222,13 +222,9 @@
         "Name": "Unstoppable Die",
         "Hint": "The Unstoppable Die starts at 1, rises after each damage roll that deals Hit Points (d4, d6 from level 5) and ends Unstoppable when it passes its maximum."
       },
-      "CreationWizard": {
-        "Name": "Full-screen character creation",
-        "Hint": "Character Setup opens a full-screen wizard with the premium modules' art, where you pick cards instead of dragging them. It creates the character with the system's own code, so the result is the same. Turn off to use the system's dialog."
-      },
-      "CreationToken": {
-        "Name": "Token art step",
-        "Hint": "Character creation ends with an optional step to pick token art for the dynamic token ring from the Core Rulebook module's ancestry tokens. Needs the Core Rulebook module."
+      "CreationTheme": {
+        "Name": "Themed character creation",
+        "Hint": "Character Setup opens the system's character creation dialog in the Core Rulebook module's sheet theme, with the premium modules' art behind each step. The dialog's layout and choices are the system's own. Turn off for the system's plain look."
       },
       "LevelUpWizard": {
         "Name": "Full-screen level up",
@@ -328,141 +324,10 @@
       }
     },
     "Wizard": {
-      "Title": "Create {actor}",
-      "Kicker": "Character creation",
       "Close": "Close without creating",
-      "CloseTitle": "Leave character creation?",
-      "CloseConfirm": "All the changes you made here will be lost.",
       "Back": "Back",
-      "Next": "Next",
-      "Finish": "Create character",
-      "Failed": "The character couldn't be created. The console (F12) has the details.",
-      "Step": {
-        "class": {
-          "Label": "Class",
-          "Title": "Choose your class",
-          "Hint": "Your class shapes how you fight and which two domains you draw cards from. Then pick the subclass that makes it yours."
-        },
-        "ancestry": {
-          "Label": "Ancestry",
-          "Title": "Choose your ancestry",
-          "Hint": "Your lineage gives you two features. Turn on mixed ancestry to take the first feature from one ancestry and the second from another."
-        },
-        "community": {
-          "Label": "Community",
-          "Title": "Choose your community",
-          "Hint": "The culture you grew up in and the feature it taught you."
-        },
-        "traits": {
-          "Label": "Traits",
-          "Title": "Assign your traits",
-          "Hint": "Give each trait one of the values. Every value can be used once."
-        },
-        "experiences": {
-          "Label": "Experiences",
-          "Title": "Name your experiences",
-          "Hint": "Two experiences from your past, each worth +2 when they apply to a roll."
-        },
-        "domains": {
-          "Label": "Domain Cards",
-          "Title": "Choose your domain cards",
-          "Hint": "Pick two level 1 cards from your class's domains."
-        },
-        "equipment": {
-          "Label": "Equipment",
-          "Title": "Gear up",
-          "Hint": "Take your class's suggested kit, or pick your own tier 1 weapons and armor."
-        },
-        "token": {
-          "Label": "Token",
-          "Title": "Choose your token",
-          "Hint": "Optional. Pick token art from the Core Rulebook for your ancestry, or any other. It's shown inside the dynamic token ring. Skip this to keep your token as it is."
-        },
-        "review": {
-          "Label": "Review",
-          "Title": "Ready to begin",
-          "Hint": "Check your choices, then create your character. You can go back to any step."
-        },
-        "background": {
-          "Label": "Background",
-          "Title": "Who are you?",
-          "Hint": "Optional. Answer your class's background and connection questions now or later on the sheet; they're saved to your biography."
-        }
-      },
-      "Class": {
-        "Subclass": "Choose your {class} subclass",
-        "Spellcast": "Spellcast: {trait}"
-      },
-      "Ancestry": {
-        "Mixed": "Mixed ancestry",
-        "MixedHint": "The first ancestry you pick gives its first feature, the second gives its second feature.",
-        "Name": "Ancestry name",
-        "NamePlaceholder": "e.g. Elf/Orc",
-        "First": "First feature",
-        "Second": "Second feature"
-      },
-      "Traits": {
-        "Suggested": "Use the {class} suggestion",
-        "SuggestedValue": "Suggested: {value}",
-        "Clear": "Clear"
-      },
-      "Experiences": {
-        "Placeholder": "Experience {number}",
-        "Examples": "For example: Bounty Hunter, Raised by Wolves, Silver Tongue, Sharpshooter, Survivor of the Long Winter.",
-        "DescriptionPlaceholder": "Optional: what this experience means for your character"
-      },
-      "Domains": {
-        "Count": "{count} of {max} cards chosen",
-        "Full": "You already have {max} cards. Click a chosen card to swap it out.",
-        "Recall": "Recall {cost}"
-      },
-      "Equipment": {
-        "Suggested": "Suggested kit",
-        "Custom": "Choose my own",
-        "SuggestedHint": "The weapons and armor your class's guide recommends.",
-        "CustomHint": "Click a slot, then pick from the tier 1 gear below.",
-        "primaryWeapon": "Primary weapon",
-        "secondaryWeapon": "Secondary weapon",
-        "armor": "Armor",
-        "Empty": "Nothing chosen",
-        "None": "None suggested",
-        "ClearSlot": "Empty this slot",
-        "Choose": "Choose a {slot}",
-        "Search": "Search by name…",
-        "AnyTrait": "Any trait",
-        "NoMatch": "Nothing matches.",
-        "TwoHanded": "Your primary weapon is two-handed, so there's no room for a secondary weapon.",
-        "TwoHandedSlot": "Two-handed primary weapon",
-        "ChoiceA": "Take one",
-        "ChoiceB": "And one of these",
-        "Take": "You also take",
-        "Thresholds": "Thresholds",
-        "Score": "Armor",
-        "Phy": "phy",
-        "Mag": "mag",
-        "Currency": "Starting currency"
-      },
       "KeepGoing": "Keep going",
-      "Leave": "Leave",
-      "Background": {
-        "Pronouns": "Pronouns",
-        "Age": "Age",
-        "Faith": "Faith",
-        "Questions": "Background questions",
-        "Answer": "Your answer (optional)",
-        "Connections": "Connections",
-        "ConnectionsHint": "Ask these of your fellow players, or answer them together at the table.",
-        "OwnQuestion": "Your own question",
-        "Add": "Add your own question",
-        "Remove": "Remove this question"
-      },
-      "Token": {
-        "Yours": "Your ancestry",
-        "Chosen": "Click the chosen token again to keep your token as it is.",
-        "None": "No token art chosen: your token stays as it is.",
-        "Empty": "No token art for this ancestry.",
-        "Unavailable": "The Core Rulebook module has no token art for the ancestries here. Update it for the numbered ancestry tokens."
-      }
+      "Leave": "Leave"
     },
     "LevelUp": {
       "Title": "Level up {actor}",

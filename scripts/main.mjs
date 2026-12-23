@@ -24,7 +24,7 @@ function loadStyles() {
     const version = game.modules.get(MODULE_ID)?.version ?? Date.now();
     const style = document.createElement('style');
     style.id = `${MODULE_ID}-styles`;
-    style.textContent = ['emberite-tweaks', 'wizard', 'sheet', 'settings', 'chat', 'fear', 'table']
+    style.textContent = ['emberite-tweaks', 'wizard', 'creation', 'sheet', 'settings', 'chat', 'fear', 'table']
         .map(file => `@import url("modules/${MODULE_ID}/styles/${file}.css?v=${encodeURIComponent(version)}") layer(modules);`)
         .join('\n');
     document.head.append(style);

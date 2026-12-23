@@ -24,13 +24,19 @@ function refreshFrame() {
     applyRingFrame().catch(err => console.warn(`${MODULE_ID} | token ring`, err));
 }
 
+/** Re-render open character creation dialogs, so the theme follows its setting. */
+function rerenderCreation() {
+    for (const app of foundry.applications.instances.values()) {
+        if (app.constructor.name === 'DhCharacterCreation' && app.rendered) app.render();
+    }
+}
+
 export const LAYOUT = [
     {
         id: 'wizards',
         icon: 'fa-solid fa-hat-wizard',
         groups: [{ id: 'wizards', settings: [
-                    { key: 'creationWizard' },
-                    { key: 'creationToken', parent: 'creationWizard', refresh: () => {} },
+                    { key: 'creationTheme', refresh: rerenderCreation },
                     { key: 'levelUpWizard' }
                 ] }]
     },
@@ -167,9 +173,6 @@ export function registerSettings() {
         });
     }
     game.settings.register(MODULE_ID, 'drawerOpen', { scope: 'client', config: false, type: Boolean, default: true });
-    // The Core Rulebook's and Hope & Fear's ancestry token files, listed by the GM's client: players may not browse folders.
-    game.settings.register(MODULE_ID, 'coreTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
-    game.settings.register(MODULE_ID, 'hfTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
 
     game.settings.registerMenu(MODULE_ID, 'menu', {
         name: 'DHET.SettingsMenu.Name',

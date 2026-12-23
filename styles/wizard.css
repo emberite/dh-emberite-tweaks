@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Emberite Tweaks: full-screen character creation
+   Emberite Tweaks: full-screen level up
    Built around the premium modules' art: a blurred backdrop of whatever is
    picked, illustrated cards, subclass portraits and domain banners.
+   The themed character creation dialog is styled in creation.css.
    ========================================================================== */
 
 /* ---------- tokens ----------
@@ -95,8 +96,7 @@
   padding-bottom: 14px;
   border-bottom: 1px solid var(--wz-gold-faint);
 }
-.dhet-wz-brand-kicker,
-.dhet-wz-kicker {
+.dhet-wz-brand-kicker {
   font-family: var(--wz-font-title);
   font-size: 11px;
   letter-spacing: 0.22em;
@@ -304,13 +304,7 @@
 }
 
 /* ---------- toolbars and chips ---------- */
-.dhet-wz-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin: 4px 0 16px;
-}
+
 .dhet-wz-muted {
   color: var(--wz-dim);
   font-size: 13px;
@@ -345,31 +339,6 @@
 .dhet-wz-chip.used {
   text-decoration: line-through;
 }
-.dhet-wz-pool {
-  display: flex;
-  gap: 6px;
-}
-.dhet-wizard .dhet-wz-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: auto;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--wz-gold-soft);
-  background: var(--wz-panel);
-  color: var(--wz-text);
-}
-.dhet-wizard .dhet-wz-toggle.on {
-  color: var(--wz-gold);
-  border-color: var(--wz-gold);
-}
-.dhet-wz-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 .dhet-wizard input[type='text'],
 .dhet-wizard input[type='search'] {
   height: 36px;
@@ -396,9 +365,6 @@
   font-size: 20px;
   color: var(--wz-gold);
 }
-.dhet-wz-toolbar .dhet-wz-subhead {
-  margin: 0;
-}
 .dhet-wz-badge {
   display: inline-block;
   padding: 1px 8px;
@@ -414,9 +380,6 @@
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-}
-.dhet-wz-grid.dhet-wz-wide {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 .dhet-wizard .dhet-wz-card {
   position: relative;
@@ -467,96 +430,9 @@
   background: var(--wz-accent);
   color: #fff;
 }
-.dhet-wz-art,
-.dhet-wz-class-art {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 40%, #2a2338, #120f1b);
-}
-.dhet-wz-art img,
-.dhet-wz-class-art img {
-  border: none;
-}
-.dhet-wz-art img.cover,
-.dhet-wz-class-art img.cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 400ms ease;
-}
-.dhet-wz-card:hover .dhet-wz-art img.cover {
-  transform: scale(1.05);
-}
-.dhet-wz-art img.icon,
-.dhet-wz-class-art img.icon {
-  position: absolute;
-  inset: 20%;
-  width: 60%;
-  height: 60%;
-  object-fit: contain;
-  opacity: 0.8;
-}
-.dhet-wz-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(14, 12, 22, 0.9));
-  pointer-events: none;
-}
-.dhet-wz-cutout {
-  position: absolute;
-  right: -6%;
-  bottom: -4%;
-  height: 92%;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
-  z-index: 1;
-}
 
 /* Class cards: the two subclass portraits side by side on a parchment-lit stage. */
-.dhet-wz-class-art {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 0;
-  background:
-    radial-gradient(ellipse at 50% 100%, hsl(from var(--wz-gold) h s l / 0.35), transparent 70%),
-    radial-gradient(circle at 50% 30%, #2d2540, #120f1b);
-}
-.dhet-wz-class-art img:not(.cover):not(.icon) {
-  height: 96%;
-  width: auto;
-  max-width: 58%;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
-  transition: transform 300ms ease;
-}
-.dhet-wz-class-art img:not(.cover):not(.icon) + img {
-  margin-left: -14%;
-}
-.dhet-wz-card:hover .dhet-wz-class-art img:not(.cover):not(.icon) {
-  transform: translateY(-4px) scale(1.03);
-}
-.dhet-wz-card-text {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 10px 14px 14px;
-}
-.dhet-wz-card-text strong {
-  font-family: var(--wz-font-title);
-  font-size: 18px;
-  color: var(--wz-text);
-}
-.dhet-wz-card-text span {
-  font-size: 12px;
-  color: var(--wz-dim);
-}
+
 .dhet-wz-domains {
   display: flex;
   flex-wrap: wrap;
@@ -575,69 +451,9 @@
   margin-right: 3px;
   filter: invert(1) brightness(0.9);
 }
-.dhet-wz-stats i {
-  color: var(--wz-gold);
-  margin-left: 4px;
-}
-
-/* ---------- traits ---------- */
-.dhet-wz-traits {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
-}
-.dhet-wz-trait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 18px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--wz-gold-faint);
-  background: var(--wz-panel);
-  text-align: center;
-}
-.dhet-wz-trait.set {
-  border-color: var(--wz-gold-soft);
-}
-.dhet-wz-trait strong {
-  font-family: var(--wz-font-title);
-  font-size: 18px;
-}
-.dhet-wz-trait-shield {
-  width: 64px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  clip-path: polygon(50% 0, 100% 14%, 100% 62%, 50% 100%, 0 62%, 0 14%);
-  background: linear-gradient(180deg, var(--wz-gold), #9c7631);
-}
-.dhet-wz-trait-shield span {
-  width: 56px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  clip-path: polygon(50% 0, 100% 14%, 100% 62%, 50% 100%, 0 62%, 0 14%);
-  background: var(--wz-panel-solid);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--wz-gold);
-}
-.dhet-wz-trait-options {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  margin-top: 4px;
-}
 
 /* ---------- experiences ---------- */
-.dhet-wz-experiences {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 640px;
-}
+
 .dhet-wz-experience {
   display: flex;
   align-items: center;
@@ -662,15 +478,7 @@
 }
 
 /* ---------- domains ---------- */
-.dhet-wz-counter {
-  margin: 0 0 14px;
-  font-family: var(--wz-font-title);
-  font-size: 16px;
-  color: var(--wz-dim);
-}
-.dhet-wz-counter.full {
-  color: var(--wz-gold);
-}
+
 .dhet-wz-domains-cols {
   display: grid;
   /* Always two columns, so a lone domain (or a narrow gallery) keeps card-sized columns. */
@@ -681,6 +489,7 @@
   .dhet-wz-domains-cols {
     grid-template-columns: minmax(0, 1fr);
   }
+
 }
 .dhet-wz-domain-head {
   display: flex;
@@ -708,416 +517,6 @@
   padding: 8px;
   border-radius: 50%;
   background: var(--domain-color, var(--wz-accent));
-}
-.dhet-wz-grid.dhet-wz-cards {
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 14px;
-}
-.dhet-wz-cards .dhet-wz-card-text strong {
-  font-size: 15px;
-}
-
-/* ---------- equipment ---------- */
-.dhet-wz-segmented {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--wz-gold-soft);
-  background: var(--wz-panel);
-}
-.dhet-wizard .dhet-wz-segmented button {
-  width: auto;
-  height: 34px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--wz-dim);
-  font-family: var(--wz-font-title);
-}
-.dhet-wizard .dhet-wz-segmented button.on {
-  background: var(--wz-gold);
-  color: var(--wz-ink);
-}
-.dhet-wz-slots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-}
-.dhet-wz-slot {
-  position: relative;
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  grid-template-rows: auto auto auto;
-  column-gap: 12px;
-  align-items: center;
-  min-height: 96px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--wz-gold-faint);
-  background: var(--wz-panel);
-}
-.dhet-wz-slot[data-action] {
-  cursor: pointer;
-}
-.dhet-wz-slot.active {
-  border-color: var(--wz-gold);
-  box-shadow: 0 0 0 2px var(--wz-gold-soft);
-}
-.dhet-wz-slot.blocked {
-  opacity: 0.6;
-}
-.dhet-wz-slot-label {
-  grid-column: 1 / -1;
-  font-family: var(--wz-font-title);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--wz-gold);
-  margin-bottom: 6px;
-}
-.dhet-wz-slot img {
-  grid-row: 2 / span 2;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--wz-gold-faint);
-  border-radius: 8px;
-  object-fit: cover;
-}
-.dhet-wz-slot strong {
-  font-size: 15px;
-}
-.dhet-wz-slot > .dhet-wz-muted:only-of-type {
-  grid-column: 1 / -1;
-}
-.dhet-wz-slot .dhet-wz-icon {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-}
-.dhet-wz-gallery {
-  margin-top: 22px;
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px solid var(--wz-gold-faint);
-  background: rgba(8, 6, 14, 0.5);
-}
-.dhet-wz-search {
-  width: 260px;
-}
-.dhet-wz-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.dhet-wz-filter .dhet-wz-chip {
-  height: 28px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.dhet-wz-gear {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 10px;
-}
-.dhet-wizard .dhet-wz-gear-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  height: auto;
-  min-height: 60px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--wz-gold-faint);
-  background: var(--wz-panel);
-  color: var(--wz-text);
-  text-align: left;
-  justify-content: flex-start;
-  cursor: pointer;
-}
-.dhet-wz-gear.static .dhet-wz-gear-item {
-  cursor: default;
-}
-.dhet-wizard .dhet-wz-gear-item:hover {
-  border-color: var(--wz-gold-soft);
-  box-shadow: none;
-}
-.dhet-wizard .dhet-wz-gear-item.selected {
-  border-color: var(--wz-gold);
-  box-shadow: 0 0 0 2px var(--wz-gold-soft);
-}
-.dhet-wz-gear-item img {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 6px;
-  object-fit: cover;
-}
-.dhet-wz-gear-item span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.dhet-wz-gear-item small {
-  color: var(--wz-dim);
-  font-size: 12px;
-}
-
-/* ---------- review ---------- */
-.dhet-wz-review {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.dhet-wz-hero {
-  position: relative;
-  height: 300px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--wz-gold-soft);
-  background: radial-gradient(circle at 70% 60%, #2d2540, #120f1b);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-}
-.dhet-wz-hero-art {
-  position: absolute;
-  inset: -16px;
-  width: calc(100% + 32px);
-  height: calc(100% + 32px);
-  object-fit: cover;
-  border: none;
-  opacity: 0.8;
-  filter: blur(5px) saturate(1.1);
-}
-.dhet-wz-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(10, 8, 18, 0.9) 0%, rgba(10, 8, 18, 0.25) 60%, transparent);
-}
-.dhet-wz-hero-cutout {
-  position: absolute;
-  right: 4%;
-  bottom: 0;
-  height: 105%;
-  width: auto;
-  border: none;
-  z-index: 1;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.8));
-}
-.dhet-wz-hero-text {
-  position: absolute;
-  left: 34px;
-  bottom: 30px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.dhet-wz-hero-text strong {
-  font-family: var(--wz-font-title);
-  font-size: 40px;
-  line-height: 1.05;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
-}
-.dhet-wz-review-cols {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-}
-.dhet-wz-review-cols h3 {
-  margin: 0 0 10px;
-  border: none;
-  font-family: var(--wz-font-title);
-  font-size: 16px;
-  color: var(--wz-gold);
-}
-.dhet-wz-review-cols section {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.dhet-wz-review-cols ul {
-  list-style: none;
-  margin: 0 0 14px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.dhet-wz-review-pair {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-.dhet-wz-review figure {
-  position: relative;
-  margin: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--wz-gold-faint);
-}
-.dhet-wz-review figure img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 8;
-  object-fit: cover;
-  border: none;
-}
-.dhet-wz-review figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 18px 12px 8px;
-  background: linear-gradient(180deg, transparent, rgba(10, 8, 18, 0.95));
-  font-family: var(--wz-font-title);
-  font-size: 16px;
-}
-.dhet-wz-review-traits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.dhet-wz-review-traits span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 8px 4px;
-  border-radius: 10px;
-  border: 1px solid var(--wz-gold-faint);
-  background: var(--wz-panel);
-}
-.dhet-wz-review-traits small {
-  color: var(--wz-dim);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.dhet-wz-review-traits strong {
-  font-size: 20px;
-  color: var(--wz-gold);
-}
-.dhet-wz-review-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.dhet-wz-review-cards figcaption {
-  font-size: 13px;
-}
-.dhet-wz-review-gear li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.dhet-wz-review-gear img {
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 5px;
-}
-
-/* ---------- token art ---------- */
-/*
- * The Core Rulebook's ring tokens are cut for Foundry's dynamic ring: an inner disc about two thirds of the image,
- * with hair, weapons and shoulders reaching past it. The disc is the same size in every file (512 px files;
- * larger ones only add room around it). The circle here is that disc, drawn behind the art, and the image is
- * scaled to match it, unclipped, so the figure breaks out of the frame as on the canvas.
- */
-.dhet-wz-tokens {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 56px 44px;
-  padding: 40px 34px 30px;
-}
-.dhet-wizard .dhet-wz-token,
-.dhet-wz-review-token {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: none;
-  overflow: visible;
-}
-.dhet-wz-token::before,
-.dhet-wz-review-token::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  border: 3px solid var(--wz-gold-faint);
-  background: radial-gradient(circle, rgba(40, 32, 60, 0.95), rgba(8, 6, 14, 0.95));
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.dhet-wz-token img,
-.dhet-wz-review-token img {
-  /* --tok-scale is the file's width over 512: bigger files keep the same disc and only add room around it. */
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(142% * var(--tok-scale, 1));
-  height: calc(142% * var(--tok-scale, 1));
-  transform: translate(-50%, -50%);
-  max-width: none;
-  object-fit: contain;
-  border: none;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
-  transition: transform 0.15s;
-}
-.dhet-wizard .dhet-wz-token:hover {
-  box-shadow: none;
-}
-.dhet-wizard .dhet-wz-token:hover::before {
-  border-color: var(--wz-gold-soft);
-}
-.dhet-wizard .dhet-wz-token:hover img {
-  transform: translate(-50%, calc(-50% - 3px)) scale(1.04);
-}
-.dhet-wizard .dhet-wz-token.selected::before,
-.dhet-wz-review-token::before {
-  border-color: var(--wz-gold);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7), 0 0 0 3px var(--wz-gold-soft), 0 0 24px var(--wz-gold-soft);
-}
-.dhet-wz-token > i {
-  position: absolute;
-  right: 2%;
-  bottom: 2%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--wz-gold);
-  color: var(--wz-ink);
-  font-size: 12px;
-}
-.dhet-wz-review-token {
-  width: 120px;
-  margin: 22px 0 34px 32px;
-}
-.dhet-wizard .dhet-wz-chip.own {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.dhet-wizard .dhet-wz-chip.own:not(.selected) {
-  border-color: var(--wz-gold);
-}
-.dhet-wz-chip.own i {
-  font-size: 10px;
 }
 
 /* ---------- close confirmation ---------- */
@@ -1182,6 +581,7 @@
     padding-left: 16px;
     padding-right: 16px;
   }
+
 }
 
 /* While the wizard is open, other windows step aside (tooltips and notifications still show on top). */
@@ -1229,8 +629,7 @@ body.dhet-wizard-open .dhet-drawer {
   margin: 0;
   color: var(--wz-dim);
 }
-.dhet-wz-note i,
-.dhet-wz-ok {
+.dhet-wz-note i {
   color: var(--wz-gold);
 }
 .dhet-wz-counter-inline {
@@ -1392,7 +791,6 @@ body.dhet-wizard-open .dhet-drawer {
   gap: 4px;
 }
 
-
 /* ==========================================================================
    System cards as choices (the same cards the system shows in tooltips)
    ========================================================================== */
@@ -1417,11 +815,13 @@ body.dhet-wizard-open .dhet-drawer {
   .dhet-wz-domain .dhet-wz-cardgrid {
     --cols: 2;
   }
+
 }
 @media (max-width: 1100px) {
   .dhet-wz-cardgrid {
     --cols: 2;
   }
+
 }
 .dhet-wz-cardrow {
   --card-width: 15rem;
@@ -1510,6 +910,7 @@ body.dhet-wizard-open .dhet-drawer {
   .dhet-wz-classgroups {
     grid-template-columns: minmax(0, 1fr);
   }
+
 }
 /* Two subclass cards fill their class's half of the row (the card scales everything from --card-width). */
 .dhet-wz-classgroup .dhet-wz-cardrow {
@@ -1550,8 +951,7 @@ body.dhet-wizard-open .dhet-drawer {
   letter-spacing: 0.06em;
   color: var(--wz-gold);
 }
-.dhet-wz-classlabel .dhet-wz-domains,
-.dhet-wz-classlabel .dhet-wz-stats {
+.dhet-wz-classlabel .dhet-wz-domains {
   font-size: 12px;
   color: var(--wz-dim);
 }
@@ -1615,9 +1015,7 @@ body.dhet-wizard-open .dhet-drawer {
   border-color: var(--wz-gold);
 }
 /* Cut-corner buttons, like the sheet's item buttons. */
-.dhet-wizard .dhet-core .dhet-wz-btn,
-.dhet-wizard .dhet-core .dhet-wz-toggle,
-.dhet-wizard .dhet-core .dhet-wz-segmented {
+.dhet-wizard .dhet-core .dhet-wz-btn {
   border-radius: 0;
   border: 1px solid var(--wz-gold);
   border-image: url(../../daggerheart-core/assets/layout/cutcorner-accent.webp) 40;
@@ -1632,10 +1030,7 @@ body.dhet-wizard-open .dhet-drawer {
   letter-spacing: 0.05em;
   box-shadow: none;
 }
-.dhet-wizard .dhet-core .dhet-wz-btn::before,
-.dhet-wizard .dhet-core .dhet-wz-toggle::before,
-.dhet-wizard .dhet-core .dhet-wz-segmented::before,
-.dhet-wizard .dhet-core .dhet-wz-segmented button.on::before {
+.dhet-wizard .dhet-core .dhet-wz-btn::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1650,23 +1045,9 @@ body.dhet-wizard-open .dhet-drawer {
 .dhet-wizard .dhet-core .dhet-wz-btn.primary {
   color: var(--wz-text);
 }
-.dhet-wizard .dhet-core .dhet-wz-btn:hover:not(:disabled),
-.dhet-wizard .dhet-core .dhet-wz-toggle:hover {
+.dhet-wizard .dhet-core .dhet-wz-btn:hover:not(:disabled) {
   filter: drop-shadow(0 0 2px var(--wz-bright)) drop-shadow(0 0 5px var(--wz-accent));
   color: var(--wz-bright);
-}
-.dhet-wizard .dhet-core .dhet-wz-segmented button {
-  position: relative;
-  isolation: isolate;
-  border-radius: 0;
-  background: transparent;
-}
-.dhet-wizard .dhet-core .dhet-wz-segmented button.on {
-  background: transparent;
-  color: var(--wz-text);
-}
-.dhet-wizard .dhet-core .dhet-wz-segmented button.on::before {
-  background: var(--wz-accent);
 }
 .dhet-wizard .dhet-core .dhet-wz-chip.selected,
 .dhet-core .dhet-wz-exp-badge,
@@ -1681,10 +1062,8 @@ body.dhet-wizard-open .dhet-drawer {
   border-radius: 5px;
   box-shadow: inset 0 0 3px hsl(from var(--wz-accent) h s l / 0.6);
 }
-.dhet-core .dhet-wz-trait,
+
 .dhet-core .dhet-wz-option-main,
-.dhet-core .dhet-wz-slot,
-.dhet-core .dhet-wz-gear-item,
 .dhet-core .dhet-wz-review-level {
   border-radius: 6px;
   background: hsl(from var(--wz-deep) h s l / 0.6);
@@ -1697,12 +1076,8 @@ body.dhet-wizard-open .dhet-drawer {
   border-image-outset: 5px;
 }
 
-/* ---------- experience descriptions, background, currency ---------- */
-.dhet-wz-experience-block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+/* ---------- text areas, class heading ---------- */
+
 .dhet-wizard textarea {
   width: 100%;
   padding: 8px 12px;
@@ -1724,70 +1099,6 @@ body.dhet-wizard-open .dhet-drawer {
   background: hsl(from var(--wz-deep) h s calc(l - 40) / 0.2);
   box-shadow: inset 0 0 3px hsl(from var(--wz-accent) h s l / 0.6);
 }
-.dhet-wz-exp-desc {
-  margin-left: 60px;
-  width: calc(100% - 60px) !important;
-}
-.dhet-wz-bio {
-  max-width: 900px;
-}
-.dhet-wz-bio-traits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.dhet-wz-bio-traits label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--wz-dim);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.dhet-wz-questions {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.dhet-wz-question {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.dhet-wz-question strong {
-  font-size: 15px;
-  color: var(--wz-text);
-}
-.dhet-wz-currency {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.dhet-wz-coin {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 6px;
-  border: 1px solid var(--wz-gold-faint);
-  background: var(--wz-panel);
-}
-.dhet-wz-coin i {
-  color: var(--wz-gold);
-}
-.dhet-wz-question-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.dhet-wz-question-head input {
-  flex: 1;
-  font-weight: 700;
-}
-.dhet-wizard .dhet-wz-add {
-  align-self: flex-start;
-}
 
 /* Class heading: name, domains and stats on one line. */
 .dhet-wz-classlabel {
@@ -1796,10 +1107,6 @@ body.dhet-wizard-open .dhet-drawer {
 }
 .dhet-wz-classlabel .dhet-wz-domains {
   flex-wrap: nowrap;
-  white-space: nowrap;
-}
-.dhet-wz-classlabel .dhet-wz-stats {
-  margin-left: auto;
   white-space: nowrap;
 }
 
@@ -1831,6 +1138,7 @@ body.dhet-wizard-open .dhet-drawer {
   .dhet-wz-review-level {
     grid-template-columns: 1fr;
   }
+
 }
 
 /* The character's own portrait (framed: unlike the cutouts it isn't transparent). */
@@ -1843,4 +1151,3 @@ body.dhet-wizard-open .dhet-drawer {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
   margin-bottom: 6px;
 }
-

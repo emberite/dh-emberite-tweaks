@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Emberite Tweaks: themed character creation
+   The system's own character creation dialog (layout and choices are the system's), dressed in the Core
+   Rulebook module's sheet theme (its --dh-c-* variables are copied onto the dialog) with the premium modules'
+   art blurred behind each step. Everything is scoped to .dhet-cc, which the module adds while the setting is on.
+   ========================================================================== */
+
+.application.character-creation.dhet-cc {
+  --cc-gold: var(--dh-c-secondary, #d7c093);
+  --cc-gold-soft: hsl(from var(--cc-gold) h s l / 0.45);
+  --cc-gold-faint: hsl(from var(--cc-gold) h s l / 0.15);
+  --cc-accent: var(--dh-c-accent, #4d66b3);
+  --cc-bright: var(--dh-c-bright-accent, #adbfff);
+  --cc-deep: var(--dh-c-deep-accent, #0f1424);
+  --cc-ink: var(--dh-c-black, #0b0c0e);
+  --cc-text: var(--dh-c-white, #f5f3f0);
+  --cc-dim: hsl(from var(--cc-text) h s l / 0.62);
+  --cc-panel: hsl(from var(--cc-deep) h s l / 0.5);
+  --cc-font-title: var(--dh-c-font-title, 'Lexend'), 'Cinzel', serif;
+  --cc-font-body: var(--dh-c-font-body, 'Overpass'), 'Montserrat', 'Signika', sans-serif;
+
+  background: radial-gradient(circle at 50% 20%, #0b0c0e, #0d0d0d);
+  color: var(--cc-text);
+  font-family: var(--cc-font-body);
+  overflow: hidden;
+}
+
+/* The Core Rulebook's window frame, as on its themed sheets. */
+.application.character-creation.dhet-cc.dhet-cc-core {
+  border: 2px solid var(--cc-accent);
+  border-image: url(../../daggerheart-core/assets/layout/wireframe.png) 30 / 25px / 8px;
+  border-radius: 0;
+}
+
+/* ---------- backdrop ---------- */
+.dhet-cc .dhet-cc-backdrop {
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 30%;
+  filter: blur(5px) saturate(1.1) brightness(0.62);
+  opacity: 0.8;
+  transform: scale(1.05);
+  transition: background-image 400ms ease;
+  pointer-events: none;
+}
+.dhet-cc .dhet-cc-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 60% 40%, transparent 0%, rgba(8, 6, 14, 0.5) 70%, rgba(8, 6, 14, 0.88) 100%),
+    linear-gradient(90deg, rgba(8, 6, 14, 0.85) 0%, rgba(8, 6, 14, 0.25) 22%, rgba(8, 6, 14, 0.2) 100%);
+  pointer-events: none;
+}
+.dhet-cc > .window-header,
+.dhet-cc > .window-content {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* ---------- header and type ---------- */
+.dhet-cc > .window-header {
+  border-bottom: 1px solid var(--cc-gold-faint);
+}
+.dhet-cc > .window-header .window-title {
+  font-family: var(--cc-font-title);
+  letter-spacing: 0.06em;
+  color: var(--cc-gold);
+}
+.dhet-cc .window-content :is(h1, h2, h3, .title-section, .subtitle-section) {
+  font-family: var(--cc-font-title);
+  color: var(--cc-gold);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.dhet-cc .window-content h1.title-section {
+  letter-spacing: 0.04em;
+}
+/* The theme's title font runs wider than the system's; keep the step titles in the narrow first column on one line. */
+.dhet-cc .step-sidebar > h1.title-section {
+  font-size: 24px;
+  white-space: nowrap;
+}
+.dhet-cc .window-content :is(line-div, side-line-div) {
+  --dhet-line: var(--cc-gold-soft);
+  border-color: var(--cc-gold-soft);
+}
+
+/* ---------- panels: the steps rail and the step on show sit on glass over the art ---------- */
+.dhet-cc .window-content > .sidebar-navigation,
+.dhet-cc .window-content > .tab.active {
+  background: var(--cc-panel);
+  border: 1px solid var(--cc-gold-faint);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+.dhet-cc .window-content > .sidebar-navigation {
+  padding: 10px 12px 10px 14px;
+  background: linear-gradient(180deg, rgba(10, 8, 18, 0.72), rgba(10, 8, 18, 0.45));
+}
+.dhet-cc .window-content > .tab.active {
+  padding: 10px 6px 10px 14px;
+}
+
+/* ---------- steps rail ---------- */
+.dhet-cc .sidebar-navigation ol li a {
+  color: var(--cc-dim);
+  font-family: var(--cc-font-title);
+  letter-spacing: 0.04em;
+  transition: color 150ms ease;
+}
+.dhet-cc .sidebar-navigation ol li a:hover:not([disabled]),
+.dhet-cc .sidebar-navigation ol li a.active {
+  color: var(--cc-gold);
+  text-shadow: 0 0 10px hsl(from var(--cc-gold) h s l / 0.45);
+}
+.dhet-cc .sidebar-navigation ol li a.complete:not(.active) {
+  color: var(--cc-text);
+}
+.dhet-cc .sidebar-navigation ol li .step-status {
+  border-color: var(--cc-gold-soft);
+  background: hsl(from var(--cc-deep) h s l / 0.8);
+}
+.dhet-cc .sidebar-navigation ol li .step-status.complete {
+  background: var(--cc-gold);
+  border-color: var(--cc-gold);
+  color: var(--cc-ink);
+}
+.dhet-cc .sidebar-navigation .step-selection .selection {
+  color: var(--cc-dim);
+}
+.dhet-cc .sidebar-navigation .step-selection .selection img {
+  border-radius: 3px;
+}
+
+/* ---------- lists and cards ---------- */
+.dhet-cc .sidebar-item-container {
+  border-radius: 6px;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.dhet-cc .sidebar-item-container:hover {
+  background: var(--cc-gold-faint);
+}
+.dhet-cc .sidebar-item-container.selected {
+  background: hsl(from var(--cc-gold) h s l / 0.28);
+  border-color: var(--cc-gold-soft);
+}
+.dhet-cc .sidebar-item-container .item-list-img {
+  border-radius: 4px;
+}
+.dhet-cc .card-list .dh-card {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+.dhet-cc .card-list :is(.selected, .active) .dh-card,
+.dhet-cc .card-list .dh-card:is(.selected, .active) {
+  box-shadow: 0 0 0 2px var(--cc-gold), 0 0 18px hsl(from var(--cc-gold) h s l / 0.5);
+}
+.dhet-cc .tags .tag {
+  border-color: var(--cc-gold-soft);
+  background: hsl(from var(--cc-deep) h s l / 0.6);
+  color: var(--cc-text);
+}
+
+/* ---------- inputs ---------- */
+.dhet-cc .window-content :is(input[type='text'], input:not([type]), select, textarea):not(.trait-container *) {
+  background: hsl(from var(--cc-deep) h s calc(l - 40) / 0.35);
+  border: 1px solid var(--cc-gold-faint);
+  border-radius: 5px;
+  color: var(--cc-text);
+  box-shadow: inset 0 0 3px hsl(from var(--cc-accent) h s l / 0.6);
+}
+.dhet-cc .window-content :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--cc-gold);
+}
+
+/* ---------- buttons: the Core Rulebook's cut-corner frame ---------- */
+.dhet-cc.dhet-cc-core .window-content button:not(.icon, .header-control, [data-action='removeSelectedItem']) {
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+  border: 1px solid var(--cc-gold);
+  border-image: url(../../daggerheart-core/assets/layout/cutcorner-accent.webp) 40;
+  border-image-width: 50px;
+  background: transparent;
+  color: var(--cc-gold);
+  font-family: var(--cc-font-title);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: none;
+  padding-inline: 1.8em;
+}
+.dhet-cc.dhet-cc-core .creation-action-footer button {
+  flex: 0 0 auto;
+  max-width: none;
+}
+.dhet-cc.dhet-cc-core .window-content button:not(.icon, .header-control, [data-action='removeSelectedItem'])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 1em 100%, 0 50%);
+  background: hsl(from var(--cc-deep) h s l / 0.6);
+  pointer-events: none;
+}
+.dhet-cc.dhet-cc-core .creation-action-footer button[data-action='setupGoNext']::before,
+.dhet-cc.dhet-cc-core .creation-action-footer button[data-action='finish']::before {
+  background: linear-gradient(180deg, hsl(from var(--cc-accent) h s calc(l + 8)), var(--cc-accent));
+}
+.dhet-cc.dhet-cc-core .creation-action-footer button:is([data-action='setupGoNext'], [data-action='finish']) {
+  color: var(--cc-text);
+}
+.dhet-cc.dhet-cc-core .window-content button:hover:not(:disabled, .icon, .header-control) {
+  filter: drop-shadow(0 0 2px var(--cc-bright)) drop-shadow(0 0 5px var(--cc-accent));
+  color: var(--cc-bright);
+}
+.dhet-cc.dhet-cc-core .window-content button:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+}
+
+/* Without the Core Rulebook: plain gold buttons in the theme's colours. */
+.dhet-cc:not(.dhet-cc-core) .creation-action-footer button {
+  background: var(--cc-gold);
+  color: var(--cc-ink);
+  border-color: var(--cc-gold);
+}
