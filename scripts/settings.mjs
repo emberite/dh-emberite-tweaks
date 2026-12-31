@@ -4,6 +4,7 @@ import { refreshDrawers } from './drawer.mjs';
 import { rerenderSheets } from './sheet/sidebar.mjs';
 import { critEffectChoices, rerenderChat } from './sheet/chatcards.mjs';
 import { applyChatTheme, chatThemes } from './sheet/chattheme.mjs';
+import { applyWindowTheme } from './sheet/windows.mjs';
 import { syncRangeLabels } from './sheet/rangelabels.mjs';
 import { refreshSpotlight } from './sheet/spotlight.mjs';
 import { rerenderCountdowns } from './sheet/countdowns.mjs';
@@ -19,6 +20,7 @@ import { SYSTEM, colorChoices, hasFrameIcon, iconChoices, rerenderFearTracker, s
 /** A campaign frame setting changed: everything it can drive follows. */
 function refreshFrame() {
     applyChatTheme();
+    applyWindowTheme();
     rerenderFearTracker();
     applySheetFrame().catch(err => console.warn(`${MODULE_ID} | sheet theme`, err));
     applyRingFrame().catch(err => console.warn(`${MODULE_ID} | token ring`, err));
@@ -37,6 +39,7 @@ export const LAYOUT = [
         icon: 'fa-solid fa-hat-wizard',
         groups: [{ id: 'wizards', settings: [
                     { key: 'creationTheme', refresh: rerenderCreation },
+                    { key: 'creationToken', parent: 'creationTheme', refresh: rerenderCreation },
                     { key: 'levelUpWizard' }
                 ] }]
     },
@@ -51,6 +54,7 @@ export const LAYOUT = [
                     // What the frame drives; each one's own choice is set aside while it does.
                     { key: 'frameSheets', parent: 'campaignFrame', refresh: refreshFrame },
                     { key: 'frameChat', parent: 'campaignFrame', refresh: refreshFrame },
+                    { key: 'frameWindows', parent: 'campaignFrame', refresh: refreshFrame },
                     { key: 'frameFearColor', parent: 'campaignFrame', refresh: refreshFrame },
                     { key: 'frameFearIcon', parent: 'campaignFrame', refresh: refreshFrame },
                     { key: 'frameRings', parent: 'campaignFrame', refresh: refreshFrame }
@@ -65,9 +69,21 @@ export const LAYOUT = [
             {
                 id: 'sidebar',
                 settings: [
-                    { key: 'sheetSidebar', refresh: rerenderSheets },
-                    { key: 'sheetSidebarNumbers', parent: 'sheetSidebar', refresh: rerenderSheets },
+                    { key: 'hideSlotNumbers', default: false, refresh: rerenderSheets },
                     { key: 'loadoutRows', refresh: rerenderSheets }
+                ]
+            },
+            {
+                id: 'windows',
+                settings: [
+                    {
+                        key: 'windowTheme',
+                        choices: () => ({ none: L('WindowTheme.Off'), ...chatThemes() }),
+                        default: 'none',
+                        framed: 'frameWindows',
+                        refresh: applyWindowTheme
+                    },
+                    { key: 'windowPopups', parent: 'windowTheme', refresh: applyWindowTheme }
                 ]
             },
             {
@@ -84,7 +100,6 @@ export const LAYOUT = [
                     // Layers over the chosen theme (or Foundry's chat) and takes its tint from it.
                     { key: 'chatGlass', default: false, refresh: applyChatTheme },
                     { key: 'critEffect', choices: critEffectChoices, default: 'shine', refresh: rerenderChat },
-                    { key: 'chatCards', refresh: rerenderChat },
                     { key: 'headerToChat', refresh: () => {} }
                 ]
             }
@@ -173,6 +188,9 @@ export function registerSettings() {
         });
     }
     game.settings.register(MODULE_ID, 'drawerOpen', { scope: 'client', config: false, type: Boolean, default: true });
+    // The Core Rulebook's and Hope & Fear's ancestry token files, listed by the GM's client: players may not browse folders.
+    game.settings.register(MODULE_ID, 'coreTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
+    game.settings.register(MODULE_ID, 'hfTokenIndex', { scope: 'world', config: false, type: Array, default: [] });
 
     game.settings.registerMenu(MODULE_ID, 'menu', {
         name: 'DHET.SettingsMenu.Name',
@@ -275,7 +293,9 @@ export class SettingsMenu extends HandlebarsApplicationMixin(ApplicationV2) {
         const sync = () => {
             for (const row of this.element.querySelectorAll('[data-parent]')) {
                 const parent = field(row.dataset.parent);
-                const off = parent?.type === 'checkbox' ? !parent.checked : parent?.value === NONE;
+                // A choice the campaign frame has taken over counts as made.
+                const taken = parent?.closest('[data-framed]');
+                const off = parent?.type === 'checkbox' ? !parent.checked : parent?.value === NONE && !(taken && framed(taken));
                 row.classList.toggle('dhet-off', !!parent && off);
             }
             for (const row of this.element.querySelectorAll('[data-framed]')) row.classList.toggle('dhet-framed', framed(row));

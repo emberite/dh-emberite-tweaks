@@ -1,0 +1,25 @@
+<section class="creation-action-footer">
+    <button type="button" data-action="back" {{#unless canBack}}{{#unless reviewing}}disabled{{/unless}}{{/unless}}>
+        <i class="fa-solid fa-arrow-left"></i> {{localize "DHET.Wizard.Back"}}
+    </button>
+    {{#if reviewing}}
+    <button type="button" data-action="finish" {{#unless canFinish}}disabled{{/unless}}>
+        <i class="fa-solid fa-angles-up"></i> {{localize "DHET.LevelUp.Finish"}}
+    </button>
+    {{else if choosing}}
+    {{else}}
+    <button type="button" data-action="next" {{#unless canNext}}disabled{{/unless}}>
+        {{#if isLastLevel}}{{localize "DHET.LevelUp.ToReview"}}{{else}}{{localize "DHET.LevelUp.NextLevel"}}{{/if}} <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    {{/if}}
+    <div class="dhet-wz-confirm" role="dialog">
+        <div class="dhet-wz-confirm-box">
+            <h2>{{localize "DHET.LevelUp.CloseTitle"}}</h2>
+            <p>{{localize "DHET.LevelUp.CloseConfirm"}}</p>
+            <div>
+                <button type="button" class="dhet-wz-btn ghost" data-action="cancelClose">{{localize "DHET.Wizard.KeepGoing"}}</button>
+                <button type="button" class="dhet-wz-btn primary" data-action="requestClose" data-confirmed="true">{{localize "DHET.Wizard.Leave"}}</button>
+            </div>
+        </div>
+    </div>
+</section>

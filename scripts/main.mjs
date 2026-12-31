@@ -1,6 +1,6 @@
 import { MODULE_ID } from './rules.mjs';
 import * as rules from './rules.mjs';
-import { registerSocket } from './actor.mjs';
+import { clearRetiredEffects, registerSocket } from './actor.mjs';
 import { PANELS, refreshDrawers, registerDrawer, toggleDrawer } from './drawer.mjs';
 import { preloadTemplates } from './view.mjs';
 import { syncLunarEffects } from './panels/witch.mjs';
@@ -9,6 +9,7 @@ import { registerSidebar } from './sheet/sidebar.mjs';
 import { registerChatCards } from './sheet/chatcards.mjs';
 import { registerSettings } from './settings.mjs';
 import { registerChatTheme } from './sheet/chattheme.mjs';
+import { registerWindows } from './sheet/windows.mjs';
 import { registerFearTracker } from './sheet/feartracker.mjs';
 import { registerRangeLabels } from './sheet/rangelabels.mjs';
 import { registerSpotlight } from './sheet/spotlight.mjs';
@@ -24,7 +25,7 @@ function loadStyles() {
     const version = game.modules.get(MODULE_ID)?.version ?? Date.now();
     const style = document.createElement('style');
     style.id = `${MODULE_ID}-styles`;
-    style.textContent = ['emberite-tweaks', 'wizard', 'creation', 'sheet', 'settings', 'chat', 'fear', 'table']
+    style.textContent = ['emberite-tweaks', 'wizard', 'creation', 'sheet', 'settings', 'chat', 'windows', 'fear', 'table']
         .map(file => `@import url("modules/${MODULE_ID}/styles/${file}.css?v=${encodeURIComponent(version)}") layer(modules);`)
         .join('\n');
     document.head.append(style);
@@ -38,6 +39,7 @@ Hooks.once('init', () => {
     registerSidebar();
     registerChatCards();
     registerChatTheme();
+    registerWindows();
     registerFearTracker();
     registerRangeLabels();
     registerSpotlight();
@@ -60,4 +62,5 @@ Hooks.once('init', () => {
 Hooks.once('ready', () => {
     registerSocket();
     if (game.system.id !== 'daggerheart') console.warn(`${MODULE_ID} | needs the Daggerheart system`);
+    clearRetiredEffects().catch(err => console.warn(`${MODULE_ID} | old effects`, err));
 });

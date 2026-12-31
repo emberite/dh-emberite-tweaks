@@ -1,0 +1,498 @@
+{
+  "DHET": {
+    "Drawer": {
+      "Tab": "Clase",
+      "Title": "Rasgos de clase de {actor}"
+    },
+    "Panel": {
+      "stances": "Posturas Marciales",
+      "lunar": "Fases Lunares",
+      "hex": "Maldición",
+      "warlock": "Patrón y Favor",
+      "mark": "Marcado para Morir",
+      "poison": "Brebajes Tóxicos",
+      "patterns": "Patrones Extraños",
+      "unstoppable": "Imparable"
+    },
+    "Open": "Abrir el rasgo",
+    "Ping": "Señalar en el mapa",
+    "NoScene": "No se está viendo ninguna escena.",
+    "Notify": {
+      "NotEnough": "No hay suficiente {resource}.",
+      "NoStress": "No queda Estrés por marcar.",
+      "NoGM": "Hace falta un DJ conectado para modificar criaturas que no posees.",
+      "ActionFailed": "No ha funcionado. Los detalles están en la consola (F12)."
+    },
+    "Stances": {
+      "Focus": "Foco",
+      "None": "Sin postura",
+      "NoneKnown": "Aún no conoces ninguna postura. Usa Aprender aquí abajo o arrastra posturas desde la carpeta Posturas Marciales del compendio de subclases.",
+      "Drop": "Dejar",
+      "DropHint": "Abandona tu postura activa",
+      "Stacked": "Hay más de una postura activa. Cambia o deja posturas para quedarte solo con una.",
+      "ShiftStress": "Cambiar marcando un Estrés (Estado de Flujo)",
+      "Forget": "Olvidar esta postura",
+      "ForgetConfirm": "¿Quitar <strong>{stance}</strong> de tus posturas conocidas?",
+      "FavoredTrait": "Favorecida suma",
+      "Known": "{count} de {limit} posturas conocidas",
+      "Learn": "Aprender",
+      "NothingToLearn": "No quedan posturas de tu rango o inferior por aprender.",
+      "AtLimit": "Conoces tantas posturas como permite tu nivel (dos, más una por cada nivel después del 1).",
+      "Refocus": "Reenfocarse",
+      "RefocusHint": "Una vez por descanso, en un momento de calma: vacía tu Foco, tira un d6 por cada punto de Instinto y quédate con el más alto",
+      "RefocusFlavor": "Reenfocarse: el Foco es igual al dado más alto",
+      "RefocusNone": "{actor} se reenfoca, pero sin dados de Instinto que tirar su Foco se queda vacío.",
+      "AlreadyIn": "La postura {stance} ya está activa.",
+      "ShiftChat": "<strong>{actor}</strong> adopta la postura <strong>{stance}</strong>.",
+      "DropChat": "<strong>{actor}</strong> abandona su postura.",
+      "DropDamageChat": "<strong>{actor}</strong> abandona su postura tras recibir daño Severo o marcar su último Punto de Golpe."
+    },
+    "Lunar": {
+      "Phase": {
+        "new": "Luna nueva",
+        "waxing": "Luna creciente",
+        "full": "Luna llena",
+        "waning": "Luna menguante"
+      },
+      "Effect": {
+        "new": "Gasta una Esperanza para negar el daño Menor.",
+        "waxing": "+2 a las tiradas de daño.",
+        "full": "+3 a los umbrales de daño.",
+        "waning": "+1 a la Evasión."
+      },
+      "Unrolled": "Aún sin fase",
+      "Roll": "Tirar la luna",
+      "RollHint": "Al comienzo de cada sesión, tira un d6 para determinar la fase de esta sesión.",
+      "RollFlavor": "Fases Lunares: la luna de esta sesión",
+      "Advance": "1 Esperanza",
+      "AdvanceHint": "Una vez por descanso, gasta una Esperanza para subir el dado en uno (un 6 pasa a ser un 1).",
+      "RollFirst": "Tira primero la luna.",
+      "AdvanceChat": "<strong>{actor}</strong> gasta una Esperanza para hacer avanzar la luna: <strong>{phase}</strong>."
+    },
+    "Hex": {
+      "Count": "{count} de {cap} maldecidas",
+      "Penalty": "−{penalty} al daño y a la Dificultad",
+      "None": "No hay ninguna criatura maldecida en esta escena.",
+      "Remove": "Levantar la maldición",
+      "Hex": "Maldecir objetivos",
+      "HexHint": "Marca un Estrés para maldecir a las criaturas que tienes como objetivo (usa la acción del propio rasgo).",
+      "ClearAll": "Levantar todas",
+      "OverCap": "{actor} tiene ahora {count} criaturas maldecidas, más de las que permite su atributo de Lanzamiento de conjuros ({cap})."
+    },
+    "Warlock": {
+      "Favor": "Favor",
+      "Patron": "Patrón",
+      "PatronPlaceholder": "Su nombre",
+      "Sphere": "Esfera",
+      "SpherePlaceholder": "Naturaleza, Caos, Sabiduría…",
+      "Die": "Dado de Patrón",
+      "Tribute": "Tributo (+{amount})",
+      "TributeHint": "Movimiento de descanso: rinde tributo a tu patrón y gana tanto Favor como tu atributo de Lanzamiento de conjuros.",
+      "TributeChat": "<strong>{actor}</strong> rinde tributo a su patrón y gana {amount} de Favor.",
+      "NoTribute": "Tu atributo de Lanzamiento de conjuros es 0 o menos, así que el tributo no otorga Favor.",
+      "FuryStart": "Furia del Patrón ({dice})",
+      "FuryActive": "Furia: +{dice} de daño",
+      "FuryHint": "Usa la acción del propio rasgo: gasta un Favor para sumar un Dado de Patrón por rango a tu daño y aplica el efecto desde la tarjeta del chat. Termina al infligir daño Severo o con la escena. Haz clic de nuevo para terminarla.",
+      "FuryEndChat": "<strong>{actor}</strong> ha infligido daño Severo; termina la Furia del Patrón."
+    },
+    "Mark": {
+      "None": "No hay ninguna criatura Marcada para Morir en esta escena.",
+      "Remove": "Quitar la marca",
+      "Mark": "Marcar objetivo",
+      "MarkHint": "Marca un Estrés para marcar a la criatura que tienes como objetivo (usa la acción del propio rasgo). La marca anterior se elimina."
+    },
+    "Poison": {
+      "Tokens": "Fichas",
+      "Brew": "Elaborar",
+      "BrewHint": "Usa la acción del propio rasgo: marca un Estrés, tira 1d4+1 fichas y aplícalas desde la tarjeta del chat. Las fichas sin gastar se eliminan en un descanso largo.",
+      "NoTokens": "No quedan fichas.",
+      "Hint": "Tras un ataque con arma exitoso, haz clic en un veneno para gastar una ficha. Pasa el cursor para ver su efecto.",
+      "TwinFang": "Colmillo Gemelo: contra un objetivo Marcado para Morir, gasta otra ficha para aplicar un segundo veneno.",
+      "UsedChat": "<strong>{actor}</strong> aplica al objetivo <strong>{poison}</strong>",
+      "ghostPetal": {
+        "Name": "Pétalo Fantasmal",
+        "Text": "El objetivo queda temporalmente Vulnerable."
+      },
+      "graveSpore": {
+        "Name": "Espora Sepulcral",
+        "Text": "El objetivo también debe marcar un Estrés."
+      },
+      "leechWeed": {
+        "Name": "Hierba Sanguijuela",
+        "Text": "Infliges 1d6 de daño adicional en este ataque: marca Hierba Sanguijuela en la ventana de daño."
+      },
+      "midnightVine": {
+        "Name": "Enredadera de Medianoche",
+        "Text": "El objetivo tiene desventaja en las tiradas de ataque hasta que marque un Estrés para eliminar esta condición."
+      },
+      "gorgonRoot": {
+        "Name": "Raíz de Gorgona",
+        "Text": "El objetivo queda temporalmente Apresado."
+      },
+      "blightSeed": {
+        "Name": "Semilla de Plaga",
+        "Text": "El objetivo recibe un penalizador de −3 a sus umbrales de daño hasta el final de la escena. Este efecto no se acumula."
+      },
+      "fearLeaf": {
+        "Name": "Hoja del Miedo",
+        "Text": "Infliges en este ataque un daño adicional igual al resultado de tu dado de Miedo."
+      },
+      "corpseThorn": {
+        "Name": "Espina de Cadáver",
+        "Text": "El objetivo tiene desventaja en las tiradas de reacción hasta el final de la escena."
+      },
+      "Kind": {
+        "apply": "Se aplica a tus objetivos",
+        "note": "Publica un recordatorio en el chat"
+      }
+    },
+    "Patterns": {
+      "Number": "Tu número",
+      "Hint": "Cuando cualquiera de los dados de Dualidad muestra este número, el sistema pregunta si quieres ganar una Esperanza o eliminar un Estrés. Puedes cambiarlo en un descanso largo."
+    },
+    "Unstoppable": {
+      "Active": "Imparable",
+      "Inactive": "No Imparable",
+      "Become": "Volverse Imparable",
+      "End": "Terminar",
+      "Hint": "El dado empieza en 1 y sube tras cada tirada de daño que haga marcar Puntos de Golpe; al superar su máximo, Imparable termina.",
+      "EndChat": "El Dado Imparable de <strong>{actor}</strong> ha superado su máximo; ya no está Imparable."
+    },
+    "Settings": {
+      "ShowDrawer": {
+        "Name": "Mostrar el panel de rasgos de clase",
+        "Hint": "Una pestaña desplegable en el borde de las hojas de personaje con paneles para los rasgos de abajo. Solo para personajes que tengan alguno de ellos. Las automatizaciones siguen funcionando con el panel oculto."
+      },
+      "MartialStances": {
+        "Name": "Panel de Posturas Marciales",
+        "Hint": "Panel del Artista Marcial: contador de Foco, posturas conocidas, cambio con un clic (Foco, o Estrés con Estado de Flujo), Reenfocarse, el atributo de Favorecida y aprender posturas desde el compendio."
+      },
+      "OneStance": {
+        "Name": "Solo una postura activa",
+        "Hint": "Al adoptar una postura (desde el panel o con la acción de la propia postura) abandonas la anterior."
+      },
+      "StanceDropOut": {
+        "Name": "Abandonar la postura con daño Severo",
+        "Hint": "Abandona la postura activa cuando el personaje recibe daño Severo (3 o más Puntos de Golpe a la vez) o marca su último Punto de Golpe. Requiere tener activadas las Posturas Marciales."
+      },
+      "Favor": {
+        "Name": "Favor y Dado de Patrón",
+        "Hint": "Contador de Favor, nombre y esfera del patrón, el movimiento de descanso Tributo y la Furia del Patrón, que termina cuando infliges daño Severo. El sistema suma el Dado de Patrón a las tiradas y al daño."
+      },
+      "LunarPhases": {
+        "Name": "Fases Lunares",
+        "Hint": "Tira la luna en cada sesión y activa solo el efecto de la fase correspondiente; gasta una Esperanza para hacerla avanzar. También mantiene los efectos al día cuando se cambia el dado en la hoja."
+      },
+      "Hexes": {
+        "Name": "Seguimiento de maldiciones",
+        "Hint": "Muestra las criaturas maldecidas de la escena frente a tu límite de Lanzamiento de conjuros, te permite levantar maldiciones y avisa cuando una nueva supera el límite."
+      },
+      "MarkedForDeath": {
+        "Name": "Marcado para Morir",
+        "Hint": "Muestra tu criatura marcada en la escena. El sistema suma los dados de la marca: selecciona Marcado para Morir en la ventana de daño."
+      },
+      "OneMark": {
+        "Name": "Solo una marca a la vez",
+        "Hint": "Marcar a una nueva criatura elimina la marca de la anterior. Requiere tener activado Marcado para Morir."
+      },
+      "ToxicConcoctions": {
+        "Name": "Brebajes Tóxicos",
+        "Hint": "Contador de fichas de veneno con Elaborar (marca un Estrés, tira 1d4+1 fichas) y venenos de un clic que gastan una ficha."
+      },
+      "StrangePatterns": {
+        "Name": "Número de Patrones Extraños",
+        "Hint": "Elige tu número de Patrones Extraños de una lista en lugar de volver a tirar el d12 en la hoja. El propio sistema gestiona la Esperanza o el Estrés cuando sale el número."
+      },
+      "Unstoppable": {
+        "Name": "Dado Imparable",
+        "Hint": "El Dado Imparable empieza en 1, sube tras cada tirada de daño que haga marcar Puntos de Golpe (d4, d6 desde el nivel 5) y termina Imparable al superar su máximo."
+      },
+      "CreationTheme": {
+        "Name": "Creación de personajes con tema",
+        "Hint": "Configuración del personaje abre el diálogo de creación del sistema con el tema de hoja del módulo Core Rulebook y las ilustraciones de los módulos premium detrás de cada paso. El diseño y las opciones del diálogo son los del propio sistema. Desactívalo para ver el aspecto normal del sistema."
+      },
+      "CreationToken": {
+        "Name": "Paso de imagen de token",
+        "Hint": "La creación de personajes añade un último paso opcional, después de Equipo, para elegir la imagen del anillo de token dinámico entre los tokens de linaje del módulo Core Rulebook (y los de Hope & Fear). Requiere el módulo Core Rulebook."
+      },
+      "LevelUpWizard": {
+        "Name": "Subida de nivel a pantalla completa",
+        "Hint": "Subir de nivel abre un asistente a pantalla completa: haz clic en los avances y elige cartas en lugar de marcar casillas y arrastrar. Aplica el nivel con el código del propio sistema. Desactívalo para usar el diálogo del sistema."
+      },
+      "HideSlotNumbers": {
+        "Name": "Ocultar los números de las casillas",
+        "Hint": "Oculta los números actual/máximo (3 / 6) junto a las filas de Puntos de Golpe, Estrés y Espacios de Armadura, y deja solo las casillas para hacer clic. Solo se aplica cuando el sistema muestra estos recursos como casillas, no como barras."
+      },
+      "LoadoutRows": {
+        "Name": "Mano en forma de lista",
+        "Hint": "Muestra las cartas de dominio de la mano como una lista de filas (ilustración, estandarte de nivel, nombre) al estilo de Core Rulebook en lugar de una tira de cartas."
+      },
+      "CritEffect": {
+        "Name": "Efecto de tirada crítica",
+        "Hint": "Los éxitos críticos (dados de Esperanza y Miedo iguales, un 20 natural de un adversario) y el daño crítico reciben un borde dorado que destella al llegar la tarjeta, y un efecto en su tarjeta de chat: un brillo lento que la recorre, ascuas que suben desde el borde inferior, destellos centelleantes o un resplandor que late suavemente."
+      },
+      "HeaderToChat": {
+        "Name": "Clic derecho para publicar subclase, linaje y comunidad",
+        "Hint": "Haz clic derecho en sus nombres, bajo el nombre del personaje en la hoja, para enviar su carta al chat. Una subclase con especialización o maestría pregunta cuál enviar."
+      },
+      "ChatTheme": {
+        "Name": "Tema del chat",
+        "Hint": "Mensajes de chat con el diseño del módulo Daggerheart Core Rulebook, con los colores, las fuentes y la ilustración de portada de su tema básico o de un marco de campaña (incluidos los que añade Hope & Fear). Requiere el módulo Core Rulebook."
+      },
+      "WindowTheme": {
+        "Name": "Tema de las ventanas",
+        "Hint": "Muestra las demás ventanas del sistema con el diseño del módulo Core Rulebook: tiradas y daño, descanso, movimientos de muerte, subida de nivel, hojas de objeto, editores de acciones y efectos, explorador de compendios y ajustes. Ese módulo solo da estilo a las hojas de actor. Requiere el módulo Core Rulebook."
+      },
+      "WindowPopups": {
+        "Name": "También confirmaciones y preguntas",
+        "Hint": "Da estilo también a los diálogos pequeños de Foundry, que el sistema usa para hacer sus preguntas. Incluye los del propio Foundry y los de otros módulos."
+      },
+      "ChatGlass": {
+        "Name": "Vidrio esmerilado",
+        "Hint": "Los mensajes de chat se convierten en un vidrio tintado y translúcido que desenfoca lo que hay detrás. El tinte sigue el tema del chat de arriba (un gris frío si está desactivado), así que funciona con o sin el módulo Core Rulebook. Desactivado por defecto."
+      },
+      "FearStyle": {
+        "Name": "Estilo del contador",
+        "Hint": "«Estandarte» dibuja las fichas de Miedo como rombos sobre una barra oscura con borde dorado, rellenos por cada Miedo que tiene el DJ. No tiene iconos ni formas; los colores sí se aplican. La vista de barra (en los ajustes de apariencia del sistema) conserva su propio aspecto."
+      },
+      "FearColor": {
+        "Name": "Colores de las fichas",
+        "Hint": "Cambia el color de las fichas y la barra de Miedo. Elige una paleta, o los colores del tema básico del módulo Core Rulebook o de un marco de campaña (incluidos los de Hope & Fear). «Sistema» conserva el azul del sistema."
+      },
+      "FearIcon": {
+        "Name": "Icono de las fichas",
+        "Hint": "El icono de cada ficha de Miedo, en lugar de la calavera del sistema. Cada marco de campaña tiene el suyo."
+      },
+      "FearShape": {
+        "Name": "Forma de las fichas",
+        "Hint": "El círculo es la del sistema; también puedes elegir cuadrado redondeado, cuadrado o rombo."
+      },
+      "FearMaxGlow": {
+        "Name": "Resplandor con el Miedo al máximo",
+        "Hint": "Las fichas y la barra laten cuando el Miedo está lleno (el máximo del mundo, incluidas las reglas caseras)."
+      },
+      "RangeLabels": {
+        "Name": "Nombrar las bandas de alcance",
+        "Hint": "Las bandas de alcance del módulo Core Rulebook alrededor de un token seleccionado muestran su nombre (Muy cerca, Cerca, Lejos y Muy lejos fuera del último anillo), curvado a lo largo de cada anillo. Aparecen siempre que su ajuste «Show Range Bands» muestre los anillos. Requiere el módulo Core Rulebook."
+      },
+      "TokenHudSpotlight": {
+        "Name": "Botón de foco en el HUD del token",
+        "Hint": "Los jugadores piden el foco, o dejan de pedirlo, desde el HUD de su token (en combate es la misma petición que el botón de la mano del gestor de combate). El DJ da o quita el foco desde el HUD de cualquier token, usando el foco del propio sistema."
+      },
+      "SpotlightIndicator": {
+        "Name": "Mostrar las peticiones en el lienzo",
+        "Hint": "El DJ ve una pequeña mano dorada en la esquina de cada token que pide el foco."
+      },
+      "MinimalCountdowns": {
+        "Name": "Cuentas atrás minimalistas",
+        "Hint": "Mientras no haya cuentas atrás, el panel de cuentas atrás del DJ se reduce a un pequeño + que abre su editor. De todos modos, los jugadores no ven el panel en ese caso."
+      },
+      "CampaignFrame": {
+        "Name": "Marco de campaña",
+        "Hint": "El marco en el que se juega este mundo: el tema básico de Core Rulebook o un marco de campaña (incluidos los de Hope & Fear). Define a la vez, para todos los usuarios, el aspecto de todo lo que esté activado abajo. Requiere el módulo Core Rulebook."
+      },
+      "FrameSheets": {
+        "Name": "Tema de las hojas",
+        "Hint": "Las hojas de personaje, de adversario y demás se abren por defecto con el tema del marco para todos. El tema que alguien haya elegido para una hoja concreta tiene prioridad."
+      },
+      "FrameChat": {
+        "Name": "Tema del chat",
+        "Hint": "Los mensajes de chat usan el tema del marco en lugar del elegido en la pestaña Hoja y chat."
+      },
+      "FrameWindows": {
+        "Name": "Tema de las ventanas",
+        "Hint": "Las demás ventanas del sistema toman el tema del marco, en lugar del tema elegido en la pestaña Hoja y chat."
+      },
+      "FrameFearColor": {
+        "Name": "Colores de las fichas de Miedo",
+        "Hint": "El contador de Miedo usa los colores del marco."
+      },
+      "FrameFearIcon": {
+        "Name": "Icono de las fichas de Miedo",
+        "Hint": "Las fichas de Miedo usan el icono del marco. El tema básico no tiene, así que se mantiene el de la pestaña Miedo."
+      },
+      "FrameRings": {
+        "Name": "Anillo de token",
+        "Hint": "El anillo de token dinámico de Foundry pasa a ser el del marco, tomado del módulo Core Rulebook o Hope & Fear (el básico si el marco no tiene uno). Cambiarlo recarga la página a todos, tras preguntar."
+      }
+    },
+    "Wizard": {
+      "Close": "Cerrar sin crear",
+      "Back": "Atrás",
+      "KeepGoing": "Continuar",
+      "Leave": "Salir",
+      "Token": {
+        "Label": "Token",
+        "Title": "Token",
+        "Next": "Siguiente: Token",
+        "Hint": "Opcional. Elige una imagen de token de tu linaje o de cualquier otro. Se muestra dentro del anillo de token dinámico. Omite este paso para dejar tu token como está.",
+        "Yours": "Tu linaje",
+        "Chosen": "Haz clic de nuevo en el token elegido para dejar tu token como está.",
+        "None": "Sin imagen de token elegida: tu token se queda como está.",
+        "Empty": "No hay imágenes de token para este linaje.",
+        "Unavailable": "El módulo Core Rulebook no tiene imágenes de token para los linajes de aquí. Actualízalo para obtener los tokens de linaje numerados."
+      }
+    },
+    "LevelUp": {
+      "Title": "Subir de nivel a {actor}",
+      "Kicker": "Subida de nivel",
+      "Level": "Nivel {level}",
+      "Review": "Revisión",
+      "ChooseTitle": "¿Hasta qué nivel subes?",
+      "ChooseHint": "Elige el nivel que alcanza tu personaje. Harás las elecciones de cada nivel por orden.",
+      "NewTier": "Nuevo rango",
+      "ReviewTitle": "Todo listo para subir de nivel",
+      "ReviewHint": "Revisa las elecciones de cada nivel y luego aplícalas. Puedes volver a cualquier nivel desde la lista.",
+      "LevelHint": "Elige {count} avances y tu nueva carta de dominio. Al entrar en un nuevo rango, primero van los logros de rango.",
+      "Achievements": "Logros de rango",
+      "NewExperience": "Nombra tu nueva experiencia",
+      "ProficiencyUp": "Tu Competencia aumenta en 1.",
+      "TraitsCleared": "Los atributos marcados en el rango anterior se desmarcan y pueden volver a subirse.",
+      "Advancements": "Avances",
+      "Left": "Quedan {available} de {max}",
+      "Cost": "{cost} casillas",
+      "Undo": "Devolver este avance",
+      "Marked": "Ya se ha subido en este rango",
+      "NewCard": "Tu nueva carta de dominio",
+      "CardLevel": "Nivel {level}",
+      "NoCards": "No hay cartas disponibles para este espacio.",
+      "Unlocks": "Desbloquea: {state}",
+      "OtherClass": "Elige otra clase",
+      "NoneLeft": "No quedan casillas de avance en este nivel.",
+      "PickedEnough": "Ya has elegido suficientes. Haz clic en uno elegido para cambiarlo.",
+      "NextLevel": "Siguiente nivel",
+      "ToReview": "Revisar",
+      "Finish": "Subir de nivel",
+      "CloseTitle": "¿Salir de la subida de nivel?",
+      "CloseConfirm": "Perderás las elecciones hechas hasta ahora. El nivel que elegiste queda pendiente en la hoja.",
+      "Failed": "No se pudo aplicar la subida de nivel. Los detalles están en la consola (F12).",
+      "Detail": {
+        "trait": "Sube dos atributos",
+        "hitPoint": "Casilla de Punto de Golpe",
+        "stress": "Casilla de Estrés",
+        "experience": "Sube dos experiencias",
+        "domainCard": "Carta de dominio adicional",
+        "evasion": "Evasión",
+        "subclass": "Mejora tu subclase",
+        "proficiency": "Competencia",
+        "multiclass": "Multiclase"
+      },
+      "Summary": {
+        "NewExperience": "Nueva experiencia: {name}",
+        "Proficiency": "Competencia +1",
+        "Card": "Carta de dominio: {name}"
+      },
+      "NewCards": "Tus nuevas cartas de dominio",
+      "CardsChosen": "{count} de {max} elegidas",
+      "CardsFull": "Has elegido {max} cartas. Haz clic en una carta elegida para cambiarla."
+    },
+    "SettingsMenu": {
+      "Name": "Emberite Tweaks",
+      "Label": "Abrir ajustes",
+      "Hint": "Todas las opciones del módulo, ordenadas en pestañas. Cada una puede desactivarse por separado.",
+      "Title": "Emberite Tweaks",
+      "Save": "Guardar",
+      "Reset": "Restablecer valores",
+      "Saved": "Ajustes de Emberite Tweaks guardados.",
+      "JustYou": "solo para ti",
+      "PlayerNote": "Solo el DJ puede cambiar la mayoría de estos ajustes; aquí puedes cambiar tus propias opciones.",
+      "Tab": {
+        "wizards": "Asistentes",
+        "frame": "Marco de campaña",
+        "sheet": "Hoja y chat",
+        "fear": "Miedo y lienzo",
+        "table": "Foco",
+        "classes": "Rasgos de clase"
+      },
+      "Group": {
+        "wizards": "Asistentes a pantalla completa",
+        "sidebar": "Barra lateral de la hoja de personaje",
+        "windows": "Diálogos y ventanas",
+        "chat": "Chat",
+        "drawer": "Panel de rasgos de clase",
+        "brawler": "Peleador",
+        "warlock": "Ocultista",
+        "witch": "Bruja",
+        "assassin": "Asesino",
+        "guardian": "Guardián",
+        "wizard": "Mago",
+        "fear": "Contador de Miedo del sistema",
+        "rangeBands": "Bandas de alcance",
+        "spotlight": "Foco",
+        "countdowns": "Cuentas atrás",
+        "frame": "Marco de campaña"
+      }
+    },
+    "Chat": {
+      "WhichStage": "¿Qué carta de {subclass} quieres enviar?"
+    },
+    "ChatTheme": {
+      "Off": "No (chat de Foundry)"
+    },
+    "WindowTheme": {
+      "Off": "No (aspecto del sistema)"
+    },
+    "CritEffect": {
+      "None": "Desactivado",
+      "Shine": "Brillo",
+      "Embers": "Ascuas",
+      "Sparkles": "Destellos",
+      "Glow": "Resplandor latente"
+    },
+    "Fear": {
+      "System": "Sistema",
+      "Group": {
+        "Palettes": "Paletas",
+        "Icons": "Iconos",
+        "Frames": "Marcos de campaña"
+      },
+      "Color": {
+        "crimson": "Carmesí",
+        "ember": "Ascua",
+        "gold": "Oro",
+        "emerald": "Esmeralda",
+        "frost": "Escarcha",
+        "violet": "Violeta",
+        "rose": "Rosa",
+        "shadow": "Sombra"
+      },
+      "Icon": {
+        "skullCrossbones": "Calavera y tibias",
+        "ghost": "Fantasma",
+        "eye": "Ojo",
+        "spider": "Araña",
+        "dragon": "Dragón",
+        "fire": "Fuego",
+        "bolt": "Rayo",
+        "moon": "Luna",
+        "heartCrack": "Corazón roto",
+        "hourglass": "Reloj de arena",
+        "crow": "Cuervo",
+        "masks": "Máscaras",
+        "star": "Estrella",
+        "circle": "Punto"
+      },
+      "Shape": {
+        "squircle": "Cuadrado redondeado",
+        "square": "Cuadrado",
+        "diamond": "Rombo"
+      },
+      "Style": {
+        "banner": "Estandarte"
+      }
+    },
+    "Spotlight": {
+      "Request": "Pedir el foco",
+      "Cancel": "Dejar de pedir el foco",
+      "Give": "Dar el foco",
+      "Take": "Quitar el foco"
+    },
+    "Countdown": {
+      "Add": "Añadir cuenta atrás"
+    },
+    "Frame": {
+      "None": "Ninguno",
+      "SetByFrame": "Lo define el marco de campaña mientras haya uno elegido (pestaña Marco de campaña)."
+    }
+  }
+}

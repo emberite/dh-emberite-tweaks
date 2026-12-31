@@ -1,0 +1,498 @@
+{
+  "DHET": {
+    "Drawer": {
+      "Tab": "Klasse",
+      "Title": "Klassenfähigkeiten von {actor}"
+    },
+    "Panel": {
+      "stances": "Kampfhaltungen",
+      "lunar": "Mondphasen",
+      "hex": "Verhexen",
+      "warlock": "Patron*in & Gunst",
+      "mark": "Dem Tod geweiht",
+      "poison": "Toxische Gebräue",
+      "patterns": "Seltsame Muster",
+      "unstoppable": "Unaufhaltsam"
+    },
+    "Open": "Merkmal öffnen",
+    "Ping": "Auf der Karte anpingen",
+    "NoScene": "Es wird gerade keine Szene angezeigt.",
+    "Notify": {
+      "NotEnough": "Nicht genug {resource}.",
+      "NoStress": "Es kann kein Stress mehr markiert werden.",
+      "NoGM": "Eine SL muss verbunden sein, um Kreaturen zu ändern, die dir nicht gehören.",
+      "ActionFailed": "Das hat nicht funktioniert. Einzelheiten stehen in der Konsole (F12)."
+    },
+    "Stances": {
+      "Focus": "Fokus",
+      "None": "In keiner Haltung",
+      "NoneKnown": "Noch keine Haltungen bekannt. Nutze unten „Erlernen“ oder ziehe Haltungen aus dem Ordner „Kampfhaltungen“ des Subklassen-Kompendiums hierher.",
+      "Drop": "Verlassen",
+      "DropHint": "Die aktive Haltung verlassen",
+      "Stacked": "Mehr als eine Haltung ist aktiv. Wechsle oder verlasse Haltungen, bis nur eine übrig ist.",
+      "ShiftStress": "Wechseln, indem du 1 Stress markierst (Im Fluss)",
+      "Forget": "Diese Haltung vergessen",
+      "ForgetConfirm": "<strong>{stance}</strong> aus deinen bekannten Haltungen entfernen?",
+      "FavoredTrait": "Bevorzugt addiert",
+      "Known": "{count} von {limit} Haltungen bekannt",
+      "Learn": "Erlernen",
+      "NothingToLearn": "Es gibt keine weiteren Haltungen deines Rangs oder niedriger zu erlernen.",
+      "AtLimit": "Du kennst so viele Haltungen, wie deine Stufe erlaubt (zwei, plus eine pro Stufe nach der 1.).",
+      "Refocus": "Neu fokussieren",
+      "RefocusHint": "Einmal pro Rast, in einem ruhigen Moment: Lösche deinen Fokus, würfle 1W6 pro Punkt Instinkt und behalte das höchste Ergebnis",
+      "RefocusFlavor": "Neu fokussieren: Der Fokus entspricht dem höchsten Würfel",
+      "RefocusNone": "{actor} fokussiert sich neu, hat aber keine Instinktwürfel: Der Fokus bleibt leer.",
+      "AlreadyIn": "Bereits in der Haltung {stance}.",
+      "ShiftChat": "<strong>{actor}</strong> wechselt in die Haltung <strong>{stance}</strong>.",
+      "DropChat": "<strong>{actor}</strong> verlässt die Haltung.",
+      "DropDamageChat": "<strong>{actor}</strong> verlässt die Haltung nach schwerem Schaden oder dem Markieren des letzten Trefferpunkts."
+    },
+    "Lunar": {
+      "Phase": {
+        "new": "Neumond",
+        "waxing": "Zunehmender Mond",
+        "full": "Vollmond",
+        "waning": "Abnehmender Mond"
+      },
+      "Effect": {
+        "new": "Setze 1 Hoffnung ein, um leichten Schaden zu negieren.",
+        "waxing": "+2 auf Schadenswürfe.",
+        "full": "+3 auf Schadensschwellen.",
+        "waning": "+1 auf Ausweichen."
+      },
+      "Unrolled": "Noch keine Phase",
+      "Roll": "Mondphase auswürfeln",
+      "RollHint": "Würfle zu Beginn jeder Spielsitzung 1W6, um ihre Mondphase zu bestimmen.",
+      "RollFlavor": "Mondphasen: der Mond dieser Spielsitzung",
+      "Advance": "1 Hoffnung",
+      "AdvanceHint": "Einmal pro Rast: Setze 1 Hoffnung ein, um den Würfel um eins zu erhöhen (aus einer 6 wird eine 1).",
+      "RollFirst": "Würfle zuerst die Mondphase aus.",
+      "AdvanceChat": "<strong>{actor}</strong> setzt 1 Hoffnung ein und dreht den Mond weiter: <strong>{phase}</strong>."
+    },
+    "Hex": {
+      "Count": "{count} von {cap} verhext",
+      "Penalty": "−{penalty} auf Schaden und Schwierigkeitsgrad",
+      "None": "Keine Kreatur in dieser Szene ist verhext.",
+      "Remove": "Verhexung aufheben",
+      "Hex": "Ziele verhexen",
+      "HexHint": "Markiere 1 Stress, um deine anvisierten Kreaturen zu verhexen (nutzt die Aktion des Merkmals).",
+      "ClearAll": "Alle aufheben",
+      "OverCap": "{actor} hat jetzt {count} Kreaturen verhext, mehr als das Zauberattribut erlaubt ({cap})."
+    },
+    "Warlock": {
+      "Favor": "Gunst",
+      "Patron": "Patron*in",
+      "PatronPlaceholder": "Name",
+      "Sphere": "Sphäre",
+      "SpherePlaceholder": "Natur, Chaos, Weisheit …",
+      "Die": "Patronswürfel",
+      "Tribute": "Tribut (+{amount})",
+      "TributeHint": "Auszeit-Zug: Zolle deiner Patronin oder deinem Patron Tribut und erhalte Gunst in Höhe deines Zauberattributs.",
+      "TributeChat": "<strong>{actor}</strong> zollt Tribut und erhält {amount} Gunst.",
+      "NoTribute": "Dein Zauberattribut ist 0 oder niedriger, daher bringt Tribut keine Gunst.",
+      "FuryStart": "Zorn des Patrons ({dice})",
+      "FuryActive": "Zorn: +{dice} Schaden",
+      "FuryHint": "Nutzt die Aktion des Merkmals: Setze 1 Gunst ein, um einen Patronswürfel pro Rang zu deinem Schaden zu addieren, und wende den Effekt über die Chatkarte an. Endet bei schwerem Schaden oder mit der Szene. Klicke erneut, um ihn zu beenden.",
+      "FuryEndChat": "<strong>{actor}</strong> hat schweren Schaden verursacht; der Zorn des Patrons endet."
+    },
+    "Mark": {
+      "None": "Keine Kreatur in dieser Szene ist dem Tod geweiht.",
+      "Remove": "Markierung löschen",
+      "Mark": "Ziel markieren",
+      "MarkHint": "Markiere 1 Stress, um deine anvisierte Kreatur zu markieren (nutzt die Aktion des Merkmals). Die vorherige Markierung wird gelöscht."
+    },
+    "Poison": {
+      "Tokens": "Marker",
+      "Brew": "Brauen",
+      "BrewHint": "Nutzt die Aktion des Merkmals: Markiere 1 Stress, würfle 1W4+1 Marker und wende sie über die Chatkarte an. Nicht eingesetzte Marker verfallen bei einer langen Rast.",
+      "NoTokens": "Keine Marker mehr übrig.",
+      "Hint": "Klicke nach einem erfolgreichen Waffenangriff auf ein Gift, um einen Marker einzusetzen. Der Mauszeiger zeigt die Wirkung.",
+      "TwinFang": "Zwillingszahn: Ist das Ziel dem Tod geweiht, setze einen weiteren Marker für ein zweites Gift ein.",
+      "UsedChat": "<strong>{actor}</strong> vergiftet das Ziel mit <strong>{poison}</strong>",
+      "ghostPetal": {
+        "Name": "Geisterblüte",
+        "Text": "Das Ziel wird vorübergehend Verwundbar."
+      },
+      "graveSpore": {
+        "Name": "Grabspore",
+        "Text": "Das Ziel muss zusätzlich 1 Stress markieren."
+      },
+      "leechWeed": {
+        "Name": "Egelkraut",
+        "Text": "Du verursachst bei diesem Angriff zusätzlich 1W6 Schaden: Wähle Egelkraut im Schadensdialog aus."
+      },
+      "midnightVine": {
+        "Name": "Mitternachtsranke",
+        "Text": "Das Ziel hat Nachteil auf Angriffswürfe, bis es 1 Stress markiert, um diesen Zustand zu löschen."
+      },
+      "gorgonRoot": {
+        "Name": "Gorgonenwurzel",
+        "Text": "Das Ziel wird vorübergehend Festgesetzt."
+      },
+      "blightSeed": {
+        "Name": "Fäulnissamen",
+        "Text": "Das Ziel erhält bis zum Ende der Szene einen Malus von −3 auf seine Schadensschwellen. Dieser Effekt ist nicht kumulativ."
+      },
+      "fearLeaf": {
+        "Name": "Furchtblatt",
+        "Text": "Du verursachst bei diesem Angriff zusätzlichen Schaden in Höhe des Ergebnisses deines Furchtwürfels."
+      },
+      "corpseThorn": {
+        "Name": "Leichendorn",
+        "Text": "Das Ziel hat bis zum Ende der Szene Nachteil auf Reaktionswürfe."
+      },
+      "Kind": {
+        "apply": "Wirkt auf deine Ziele",
+        "note": "Schreibt eine Erinnerung in den Chat"
+      }
+    },
+    "Patterns": {
+      "Number": "Deine Zahl",
+      "Hint": "Zeigt einer der Dualwürfel diese Zahl, fragt das System, ob du 1 Hoffnung erhalten oder 1 Stress löschen willst. Du kannst sie bei einer langen Rast ändern."
+    },
+    "Unstoppable": {
+      "Active": "Unaufhaltsam",
+      "Inactive": "Nicht Unaufhaltsam",
+      "Become": "Unaufhaltsam werden",
+      "End": "Beenden",
+      "Hint": "Der Würfel beginnt bei 1 und steigt nach jedem Schadenswurf, der Trefferpunkte kostet; über seinem Maximum endet Unaufhaltsam.",
+      "EndChat": "Der Unaufhaltsam-Würfel von <strong>{actor}</strong> hat sein Maximum überschritten; Unaufhaltsam endet."
+    },
+    "Settings": {
+      "ShowDrawer": {
+        "Name": "Leiste für Klassenfähigkeiten anzeigen",
+        "Hint": "Ein ausziehbarer Reiter am Rand der Charakterbögen mit Feldern für die Merkmale unten. Nur für Charaktere, die eines davon haben. Die Automatisierungen laufen auch bei ausgeblendeter Leiste weiter."
+      },
+      "MartialStances": {
+        "Name": "Feld für Kampfhaltungen",
+        "Hint": "Feld für die Subklasse Kampfkunst: Fokusleiste, bekannte Haltungen, Wechsel mit einem Klick (Fokus, oder Stress mit „Im Fluss“), Neu fokussieren, das Attribut für „Bevorzugt“ und das Erlernen von Haltungen aus dem Kompendium."
+      },
+      "OneStance": {
+        "Name": "Nur eine aktive Haltung",
+        "Hint": "Wer eine Haltung einnimmt (über die Leiste oder die Aktion der Haltung), verlässt die bisherige."
+      },
+      "StanceDropOut": {
+        "Name": "Haltung bei schwerem Schaden verlassen",
+        "Hint": "Die aktive Haltung endet, wenn der Charakter schweren Schaden erleidet (3 oder mehr Trefferpunkte auf einmal) oder den letzten Trefferpunkt markiert. Benötigt die Kampfhaltungen."
+      },
+      "Favor": {
+        "Name": "Gunst und Patronswürfel",
+        "Hint": "Gunstleiste, Name und Sphäre von Patron*in, der Auszeit-Zug Tribut und „Zorn des Patrons“, der endet, sobald du schweren Schaden verursachst. Den Patronswürfel addiert das System zu Würfen und Schaden."
+      },
+      "LunarPhases": {
+        "Name": "Mondphasen",
+        "Hint": "Würfelt den Mond für jede Spielsitzung aus und aktiviert nur den passenden Effekt; für 1 Hoffnung rückt er weiter. Die Effekte folgen auch, wenn der Würfel auf dem Bogen geändert wird."
+      },
+      "Hexes": {
+        "Name": "Übersicht für Verhexungen",
+        "Hint": "Listet verhexte Kreaturen in der Szene samt deinem Limit durch das Zauberattribut auf, lässt dich Verhexungen aufheben und warnt, wenn eine neue das Limit überschreitet."
+      },
+      "MarkedForDeath": {
+        "Name": "Dem Tod geweiht",
+        "Hint": "Zeigt deine markierte Kreatur in der Szene. Die Würfel der Markierung addiert das System: Wähle „Dem Tod geweiht“ im Schadensdialog aus."
+      },
+      "OneMark": {
+        "Name": "Nur eine Markierung gleichzeitig",
+        "Hint": "Eine neue Kreatur zu markieren löscht die Markierung der vorherigen. Benötigt „Dem Tod geweiht“."
+      },
+      "ToxicConcoctions": {
+        "Name": "Toxische Gebräue",
+        "Hint": "Zähler für Giftmarker mit „Brauen“ (1 Stress markieren, 1W4+1 Marker würfeln) und Gifte, die per Klick einen Marker einsetzen."
+      },
+      "StrangePatterns": {
+        "Name": "Zahl für Seltsame Muster",
+        "Hint": "Wähle deine Zahl für „Seltsame Muster“ aus einer Liste, statt den W12 auf dem Bogen neu zu würfeln. Um Hoffnung oder Stress kümmert sich das System selbst, wenn die Zahl fällt."
+      },
+      "Unstoppable": {
+        "Name": "Unaufhaltsam-Würfel",
+        "Hint": "Der Unaufhaltsam-Würfel beginnt bei 1, steigt nach jedem Schadenswurf, der Trefferpunkte kostet (W4, ab Stufe 5 W6), und beendet Unaufhaltsam, sobald er sein Maximum überschreitet."
+      },
+      "CreationTheme": {
+        "Name": "Charaktererstellung mit Design",
+        "Hint": "Die Charaktererstellung des Systems öffnet sich im Bogendesign des Core-Rulebook-Moduls, mit Bildern der Premium-Module hinter jedem Schritt. Aufbau und Auswahl des Dialogs bleiben die des Systems. Ausschalten für das schlichte Aussehen des Systems."
+      },
+      "CreationToken": {
+        "Name": "Schritt für das Token-Bild",
+        "Hint": "Die Charaktererstellung erhält nach der Ausrüstung einen letzten, optionalen Schritt, um ein Bild für den dynamischen Token-Ring aus den Abstammungs-Token des Core-Rulebook-Moduls (und von Hope & Fear) zu wählen. Benötigt das Core-Rulebook-Modul."
+      },
+      "LevelUpWizard": {
+        "Name": "Stufenaufstieg im Vollbild",
+        "Hint": "Der Stufenaufstieg öffnet einen Vollbild-Assistenten: Klicke Verbesserungen an und wähle Karten, statt Kästchen anzukreuzen und zu ziehen. Die Stufe wird mit dem Code des Systems angewendet. Ausschalten, um den Dialog des Systems zu nutzen."
+      },
+      "HideSlotNumbers": {
+        "Name": "Zahlen neben den Punkten ausblenden",
+        "Hint": "Blendet die Zahlen für aktuell/Maximum (3 / 6) neben Trefferpunkten, Stress und Rüstungsfeldern aus, sodass nur die Punkte zum Anklicken bleiben. Gilt nur, wenn das System diese Ressourcen als Punkte statt als Balken anzeigt."
+      },
+      "LoadoutRows": {
+        "Name": "Auslage als Liste",
+        "Hint": "Zeigt die Domänenkarten der Auslage als Liste (Kartenbild, Stufenbanner, Name) im Stil des Core Rulebook statt als Reihe von Kartenkacheln."
+      },
+      "CritEffect": {
+        "Name": "Effekt für kritische Würfe",
+        "Hint": "Kritische Erfolge (Pasch aus Hoffnungs- und Furchtwürfel, natürliche 20 bei Gegner*innen) und kritischer Schaden erhalten einen Goldrand, der beim Erscheinen aufleuchtet, und einen Effekt auf ihrer Chatkarte: ein langsam wandernder Glanz, aufsteigende Glut, funkelnde Sterne oder ein sanft pulsierendes Leuchten."
+      },
+      "HeaderToChat": {
+        "Name": "Subklasse, Abstammung und Gemeinschaft per Rechtsklick senden",
+        "Hint": "Ein Rechtsklick auf ihre Namen unter dem Charakternamen sendet ihre Karte in den Chat. Bei einer Subklasse mit Spezialisierung oder Meisterschaft wird gefragt, welche Karte gemeint ist."
+      },
+      "ChatTheme": {
+        "Name": "Chatdesign",
+        "Hint": "Chatnachrichten im Design des Core-Rulebook-Moduls für Daggerheart, mit Farben, Schriften und Titelbild des Grunddesigns oder eines Kampagnenrahmens (auch der aus Hope & Fear). Benötigt das Core-Rulebook-Modul."
+      },
+      "WindowTheme": {
+        "Name": "Fensterdesign",
+        "Hint": "Zeigt die übrigen Fenster des Systems im Design des Core-Rulebook-Moduls: Wurf- und Schadensdialoge, Auszeit, Todeszüge, Stufenaufstieg, Gegenstandsbögen, Aktions- und Effekteditoren, Kompendium-Browser und Einstellungen. Das Modul selbst gestaltet nur die Akteursbögen. Benötigt das Core-Rulebook-Modul."
+      },
+      "WindowPopups": {
+        "Name": "Auch Rückfragen und Abfragen",
+        "Hint": "Gestaltet auch Foundrys kleine Dialoge, mit denen das System nachfragt. Das schließt Dialoge von Foundry selbst und von anderen Modulen ein."
+      },
+      "ChatGlass": {
+        "Name": "Milchglas",
+        "Hint": "Chatnachrichten werden zu getöntem, durchscheinendem Glas, das den Hintergrund weichzeichnet. Die Tönung folgt dem Chatdesign oben (kühles Grau, wenn es aus ist), funktioniert also mit und ohne Core-Rulebook-Modul. Standardmäßig aus."
+      },
+      "FearStyle": {
+        "Name": "Stil der Anzeige",
+        "Hint": "„Banner“ zeichnet die Furcht-Token als Rauten auf einer dunklen Leiste mit Goldrand, gefüllt für jede Furcht der SL. Symbole und Formen entfallen, Farben gelten weiterhin. Die Leistenanzeige (in den Darstellungseinstellungen des Systems) behält ihr Aussehen."
+      },
+      "FearColor": {
+        "Name": "Tokenfarben",
+        "Hint": "Färbt die Furcht-Token und die Leiste um. Wähle eine Palette oder die Farben des Grunddesigns oder eines Kampagnenrahmens aus dem Core-Rulebook-Modul (auch aus Hope & Fear). „System“ behält das Blau des Systems."
+      },
+      "FearIcon": {
+        "Name": "Tokensymbol",
+        "Hint": "Das Symbol auf jedem Furcht-Token anstelle des Totenkopfs des Systems. Jeder Kampagnenrahmen hat ein eigenes."
+      },
+      "FearShape": {
+        "Name": "Tokenform",
+        "Hint": "Der Kreis ist die Form des Systems; stattdessen gehen auch abgerundetes Quadrat, Quadrat oder Raute."
+      },
+      "FearMaxGlow": {
+        "Name": "Leuchten bei maximaler Furcht",
+        "Hint": "Token und Leiste pulsieren, wenn die Furcht voll ist (Maximum der Welt, Hausregeln eingeschlossen)."
+      },
+      "RangeLabels": {
+        "Name": "Distanzbereiche beschriften",
+        "Hint": "Die Distanzringe des Core-Rulebook-Moduls um ein ausgewähltes Token erhalten ihre Namen (sehr kurz, kurz, weit und außerhalb des letzten Rings sehr weit), gebogen entlang der Ringe. Sie erscheinen, sobald dessen Einstellung „Show Range Bands“ die Ringe zeigt. Benötigt das Core-Rulebook-Modul."
+      },
+      "TokenHudSpotlight": {
+        "Name": "Fokus-Schaltfläche im Token-HUD",
+        "Hint": "Spielende bitten über das HUD ihres Tokens um den Fokus oder ziehen die Bitte zurück (im Kampf dieselbe Bitte wie über die Hand im Kampftracker). Die SL gibt oder entzieht den Fokus über das HUD jedes Tokens, mit der Fokus-Funktion des Systems."
+      },
+      "SpotlightIndicator": {
+        "Name": "Bitten auf der Karte anzeigen",
+        "Hint": "Die SL sieht eine kleine goldene Hand an der Ecke jedes Tokens, das um den Fokus bittet."
+      },
+      "MinimalCountdowns": {
+        "Name": "Minimale Countdowns",
+        "Hint": "Solange es keine Countdowns gibt, schrumpft die Countdown-Anzeige der SL auf ein kleines +, das die Countdown-Bearbeitung öffnet. Spielende sehen die Anzeige dann ohnehin nicht."
+      },
+      "CampaignFrame": {
+        "Name": "Kampagnenrahmen",
+        "Hint": "Der Rahmen, in dem diese Welt spielt: das Grunddesign des Core Rulebook oder ein Kampagnenrahmen (auch aus Hope & Fear). Er bestimmt für alle das Aussehen von allem, was unten eingeschaltet ist. Benötigt das Core-Rulebook-Modul."
+      },
+      "FrameSheets": {
+        "Name": "Bogendesign",
+        "Hint": "Bögen für Charaktere, Gegner*innen und anderes öffnen sich für alle standardmäßig im Design des Rahmens. Ein für einen einzelnen Bogen gewähltes Design hat weiterhin Vorrang."
+      },
+      "FrameChat": {
+        "Name": "Chatdesign",
+        "Hint": "Chatnachrichten übernehmen das Design des Rahmens statt des Chatdesigns aus dem Reiter „Bogen & Chat“."
+      },
+      "FrameWindows": {
+        "Name": "Fensterdesign",
+        "Hint": "Die übrigen Fenster des Systems übernehmen das Design des Rahmens statt des Fensterdesigns aus dem Reiter „Bogen & Chat“."
+      },
+      "FrameFearColor": {
+        "Name": "Farben der Furcht-Token",
+        "Hint": "Die Furchtanzeige übernimmt die Farben des Rahmens."
+      },
+      "FrameFearIcon": {
+        "Name": "Symbol der Furcht-Token",
+        "Hint": "Die Furcht-Token übernehmen das Symbol des Rahmens. Das Grunddesign hat keines, dort bleibt das Symbol aus dem Furcht-Reiter."
+      },
+      "FrameRings": {
+        "Name": "Token-Ring",
+        "Hint": "Foundrys dynamischer Token-Ring wird zum Ring des Rahmens aus dem Core-Rulebook- oder Hope-&-Fear-Modul (zum Grundring, wenn der Rahmen keinen hat). Eine Änderung lädt nach Rückfrage bei allen neu."
+      }
+    },
+    "Wizard": {
+      "Close": "Schließen, ohne zu erstellen",
+      "Back": "Zurück",
+      "KeepGoing": "Weitermachen",
+      "Leave": "Verlassen",
+      "Token": {
+        "Label": "Token",
+        "Title": "Token",
+        "Next": "Weiter: Token",
+        "Hint": "Optional. Wähle ein Token-Bild für deine Abstammung oder eine beliebige andere. Es erscheint im dynamischen Token-Ring. Überspringe den Schritt, um dein Token zu behalten.",
+        "Yours": "Deine Abstammung",
+        "Chosen": "Klicke erneut auf das gewählte Token, um dein bisheriges zu behalten.",
+        "None": "Kein Token-Bild gewählt: Dein Token bleibt, wie es ist.",
+        "Empty": "Kein Token-Bild für diese Abstammung.",
+        "Unavailable": "Das Core-Rulebook-Modul hat kein Token-Bild für die Abstammungen hier. Aktualisiere es, um die nummerierten Abstammungs-Token zu erhalten."
+      }
+    },
+    "LevelUp": {
+      "Title": "Stufenaufstieg: {actor}",
+      "Kicker": "Stufenaufstieg",
+      "Level": "Stufe {level}",
+      "Review": "Überprüfen",
+      "ChooseTitle": "Wie weit steigst du auf?",
+      "ChooseHint": "Wähle die Stufe, die dein Charakter erreicht. Die Auswahl triffst du dann Stufe für Stufe.",
+      "NewTier": "Neuer Rang",
+      "ReviewTitle": "Bereit zum Aufstieg",
+      "ReviewHint": "Überprüfe die Auswahl jeder Stufe und wende sie dann an. Über die Liste kannst du zu jeder Stufe zurückspringen.",
+      "LevelHint": "Wähle {count} Verbesserungen und deine neue Domänenkarte. Beim Erreichen eines neuen Rangs kommen zuerst die Rangerrungenschaften.",
+      "Achievements": "Rangerrungenschaften",
+      "NewExperience": "Benenne deine neue Erfahrung",
+      "ProficiencyUp": "Deine Übung steigt um 1.",
+      "TraitsCleared": "Im letzten Rang markierte Attribute werden gelöscht und können wieder erhöht werden.",
+      "Advancements": "Verbesserungen",
+      "Left": "{available} von {max} übrig",
+      "Cost": "{cost} Felder",
+      "Undo": "Diese Verbesserung zurückgeben",
+      "Marked": "In diesem Rang bereits erhöht",
+      "NewCard": "Deine neue Domänenkarte",
+      "CardLevel": "Stufe {level}",
+      "NoCards": "Für dieses Feld sind keine Karten verfügbar.",
+      "Unlocks": "Schaltet frei: {state}",
+      "OtherClass": "Andere Klasse wählen",
+      "NoneLeft": "Auf dieser Stufe sind keine Verbesserungsfelder mehr übrig.",
+      "PickedEnough": "Du hast bereits genug gewählt. Klicke eine gewählte an, um sie zu tauschen.",
+      "NextLevel": "Nächste Stufe",
+      "ToReview": "Überprüfen",
+      "Finish": "Aufsteigen",
+      "CloseTitle": "Stufenaufstieg verlassen?",
+      "CloseConfirm": "Deine bisherige Auswahl geht verloren. Die gewählte Stufe bleibt auf dem Bogen vorgemerkt.",
+      "Failed": "Der Stufenaufstieg konnte nicht angewendet werden. Einzelheiten stehen in der Konsole (F12).",
+      "Detail": {
+        "trait": "Zwei Attribute erhöhen",
+        "hitPoint": "Trefferpunktfeld",
+        "stress": "Stressfeld",
+        "experience": "Zwei Erfahrungen erhöhen",
+        "domainCard": "Zusätzliche Domänenkarte",
+        "evasion": "Ausweichen",
+        "subclass": "Subklasse verbessern",
+        "proficiency": "Übung",
+        "multiclass": "Multiklasse"
+      },
+      "Summary": {
+        "NewExperience": "Neue Erfahrung: {name}",
+        "Proficiency": "Übung +1",
+        "Card": "Domänenkarte: {name}"
+      },
+      "NewCards": "Deine neuen Domänenkarten",
+      "CardsChosen": "{count} von {max} gewählt",
+      "CardsFull": "Du hast {max} Karten gewählt. Klicke eine gewählte Karte an, um sie zu tauschen."
+    },
+    "SettingsMenu": {
+      "Name": "Emberite Tweaks",
+      "Label": "Einstellungen öffnen",
+      "Hint": "Alle Optionen des Moduls, nach Reitern sortiert. Jede lässt sich einzeln ausschalten.",
+      "Title": "Emberite Tweaks",
+      "Save": "Speichern",
+      "Reset": "Auf Standard zurücksetzen",
+      "Saved": "Einstellungen von Emberite Tweaks gespeichert.",
+      "JustYou": "nur für dich",
+      "PlayerNote": "Die meisten Optionen kann nur die SL ändern; deine eigenen kannst du hier anpassen.",
+      "Tab": {
+        "wizards": "Assistenten",
+        "frame": "Kampagnenrahmen",
+        "sheet": "Bogen & Chat",
+        "fear": "Furcht & Karte",
+        "table": "Fokus",
+        "classes": "Klassenfähigkeiten"
+      },
+      "Group": {
+        "wizards": "Vollbild-Assistenten",
+        "sidebar": "Seitenleiste des Charakterbogens",
+        "windows": "Dialoge und Fenster",
+        "chat": "Chat",
+        "drawer": "Leiste für Klassenfähigkeiten",
+        "brawler": "Faustkämpfer*in",
+        "warlock": "Hexenmeister*in",
+        "witch": "Hexe*r",
+        "assassin": "Assassine*in",
+        "guardian": "Wächter*in",
+        "wizard": "Magier*in",
+        "fear": "Furchtanzeige des Systems",
+        "rangeBands": "Distanzbereiche",
+        "spotlight": "Fokus",
+        "countdowns": "Countdowns",
+        "frame": "Kampagnenrahmen"
+      }
+    },
+    "Chat": {
+      "WhichStage": "Welche Karte von {subclass} möchtest du senden?"
+    },
+    "ChatTheme": {
+      "Off": "Aus (Foundrys Chat)"
+    },
+    "WindowTheme": {
+      "Off": "Aus (Aussehen des Systems)"
+    },
+    "CritEffect": {
+      "None": "Aus",
+      "Shine": "Glanz",
+      "Embers": "Glut",
+      "Sparkles": "Funkeln",
+      "Glow": "Pulsierendes Leuchten"
+    },
+    "Fear": {
+      "System": "System",
+      "Group": {
+        "Palettes": "Paletten",
+        "Icons": "Symbole",
+        "Frames": "Kampagnenrahmen"
+      },
+      "Color": {
+        "crimson": "Purpur",
+        "ember": "Glut",
+        "gold": "Gold",
+        "emerald": "Smaragd",
+        "frost": "Frost",
+        "violet": "Violett",
+        "rose": "Rosé",
+        "shadow": "Schatten"
+      },
+      "Icon": {
+        "skullCrossbones": "Totenkopf mit Knochen",
+        "ghost": "Geist",
+        "eye": "Auge",
+        "spider": "Spinne",
+        "dragon": "Drache",
+        "fire": "Feuer",
+        "bolt": "Blitz",
+        "moon": "Mond",
+        "heartCrack": "Gebrochenes Herz",
+        "hourglass": "Sanduhr",
+        "crow": "Krähe",
+        "masks": "Masken",
+        "star": "Stern",
+        "circle": "Punkt"
+      },
+      "Shape": {
+        "squircle": "Abgerundetes Quadrat",
+        "square": "Quadrat",
+        "diamond": "Raute"
+      },
+      "Style": {
+        "banner": "Banner"
+      }
+    },
+    "Spotlight": {
+      "Request": "Um den Fokus bitten",
+      "Cancel": "Bitte um den Fokus zurückziehen",
+      "Give": "In den Fokus rücken",
+      "Take": "Fokus entziehen"
+    },
+    "Countdown": {
+      "Add": "Countdown hinzufügen"
+    },
+    "Frame": {
+      "None": "Keiner",
+      "SetByFrame": "Wird vom Kampagnenrahmen bestimmt, solange einer gewählt ist (Reiter „Kampagnenrahmen“)."
+    }
+  }
+}

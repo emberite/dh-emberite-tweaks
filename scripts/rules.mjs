@@ -14,8 +14,6 @@ export const FEATURE_IDS = {
     patronsPact: 'IOWBzweDFPoAHtQW',
     patronsFury: 'K6dQzaeZJHfRu87I',
     markedForDeath: 'XxS0Li1P6SqIho7T',
-    ambush: 'WkrwX3w8K4wLpaY8',
-    backstab: '1x1EBrNOPdlWhIAZ',
     toxicConcoctions: 'UNn0fdVUezD9rRJu',
     poisonCompendium: 'RrYxuotaN5JAjHdT',
     venomancer: 'WAkxLnKbtic1O6pC',
@@ -34,8 +32,6 @@ export const FEATURE_NAMES = {
     patronsPact: "Patron's Pact",
     patronsFury: "Patron's Fury",
     markedForDeath: 'Marked for Death',
-    ambush: 'Ambush',
-    backstab: 'Backstab',
     toxicConcoctions: 'Toxic Concoctions',
     poisonCompendium: 'Poison Compendium',
     venomancer: 'Venomancer',
@@ -65,7 +61,29 @@ export const STANCES = {
 };
 export const FAVORED_STANCE = 'W95PSU4iXjg2v5B5';
 export const STANCE_PACK = 'daggerheart.subclasses';
-/** Prefix of the effect each stance applies ("Stance: Favored"). */
+/**
+ * The effect each stance applies when entered, by effect id → stance id. Ids stay the same when a translation
+ * module renames the system's items, and on copies that lost their compendium source.
+ */
+export const STANCE_EFFECTS = {
+    M3HdEjgCvl15S9HO: 'W95PSU4iXjg2v5B5', // Favored
+    ZW4pQL4QoTFKL7Ry: 'ewgpPblJAcHCHPUO', // Invigorating
+    E3nMTwKEtVGuqaqS: 'bGXfEQV5TLujvgp7', // Quick
+    fwzWT0E4TeDptHek: 'zNyqL7wzm1W4dUjN', // Reliable
+    SbL1r4YtyDX6eYLe: 'RoG3RZWVnTK6TYFI', // Aggressive
+    lIOscgRKYhFlGa9y: 'uLRkOyvk0n9QpZSi', // Anchored
+    cEi6RO2te92zNqm2: 'YGQ7hhRGrYm8BFDP', // Defensive
+    RtscqiOS754ouvOM: 'K2R2i8dhtNnY9MYR', // Otherworldly
+    zmML95HUwWUM8RqY: 'aN9OhwIJXTCDc11u', // Grappling
+    r0feAH80Gh2x6Hta: 'b16QLSE6UYZExF76', // Scary
+    td74xw7ic4NbaYl0: 'mfuYkv8RpcSh8SfG', // Stable
+    '3ywLEf7h2TaVzOCf': '4bLcpljjJylzM5xg', // Vigilant
+    wTLu5PCb5tVANoXR: '3IT4w3WExpGFD3Mm', // Crushing
+    lDRAICtZPyjMWKgB: 'hzDDTkBp1cqMOq7z', // Exacting
+    HkFjCOTppPwFhoDD: 'aJKTuq1Ja5o9lB16', // Honed
+    GcjxmDtqCU7J0IU3: 'QVKgnF8eUwbX8K9H' // Isolating
+};
+/** Prefix of the effect each stance applies ("Stance: Favored"), the fallback for hand-made stances. */
 export const STANCE_EFFECT_PREFIX = 'Stance:';
 
 /** Transfer effects on the Lunar Phases feature, by phase. New Moon has no effect, only a reaction. */
@@ -78,20 +96,85 @@ export const MARK_EFFECT = 'JLvo5LKRfs0mMHAj';
 export const UNSTOPPABLE_EFFECT = 'xzQtFSuDS48kUdAZ';
 export const FURY_EFFECT = 'A8okI37ZgcpYTIL6';
 
+/** The features' own actions the panels run. */
+export const FURY_ACTION = '3oUnlLqQyd0zDHMD';
+export const BREW_ACTION = 'muouYqVhSxKflJkl';
+
 /**
- * Poisons, by the feature that teaches them. `action` names the system action that applies it (run through the
- * system so targets, statuses and damage work as usual); the others only need a chat note.
+ * Poisons, by the feature that teaches them. `actionId` is the system action that applies it (run through the
+ * system so targets, statuses and damage work as usual) and `action` its English name, the fallback for hand-made
+ * copies; poisons without one only need a chat note.
  */
 export const POISONS = [
-    { key: 'ghostPetal', feature: 'toxicConcoctions', action: 'Ghost Petal' },
-    { key: 'graveSpore', feature: 'toxicConcoctions', action: 'Grave Spore' },
-    { key: 'leechWeed', feature: 'toxicConcoctions', roll: '1d6' },
-    { key: 'midnightVine', feature: 'poisonCompendium', action: 'Midnight Vine' },
-    { key: 'gorgonRoot', feature: 'poisonCompendium', action: 'Gorgon Root' },
-    { key: 'blightSeed', feature: 'venomancer', action: 'Blight Seed' },
+    { key: 'ghostPetal', feature: 'toxicConcoctions', action: 'Ghost Petal', actionId: 'RStmr0d20BrcSQpu' },
+    { key: 'graveSpore', feature: 'toxicConcoctions', action: 'Grave Spore', actionId: '2cu2lGBt48HOvb3Q' },
+    { key: 'leechWeed', feature: 'toxicConcoctions' },
+    { key: 'midnightVine', feature: 'poisonCompendium', action: 'Midnight Vine', actionId: 'GUWDhuWJiqwANvR3' },
+    { key: 'gorgonRoot', feature: 'poisonCompendium', action: 'Gorgon Root', actionId: 'tuUUVH5JxDjzF4O9' },
+    { key: 'blightSeed', feature: 'venomancer', action: 'Blight Seed', actionId: 'uTNhXJiy5YAG0FdS' },
     { key: 'fearLeaf', feature: 'venomancer' },
-    { key: 'corpseThorn', feature: 'venomancer', action: 'Corpse Thorn' }
+    { key: 'corpseThorn', feature: 'venomancer', action: 'Corpse Thorn', actionId: '8CcarGtcoIg3Dmah' }
 ];
+
+/** English names of the system's subclasses and ancestries, by compendium id: art files are named after them. */
+export const ENGLISH_NAMES = {
+    MOe9Lf4CeK3FKNyL: 'Aetheris',
+    TIUsIlTS1WkK5vr2: 'Beastbound',
+    NAFU9roaVG7f3RNJ: 'Call Of The Brave',
+    bcNe5qP3o6CKadhK: 'Call Of The Slayer',
+    ed8BoLR4SHOpeV00: 'Clank',
+    M5mpGoAj8LRkylrY: 'Divine Wielder',
+    VLeOEqkLS0RbF0tB: 'Drakona',
+    pDt6fI6otv2E2odf: 'Dwarf',
+    UfSkmzJu8trnSbJW: 'Earthkin',
+    wg1H0hROc2acHwZh: 'Elemental Origin',
+    q2l6g3Ssa04K84GO: 'Elf',
+    moNuI4qFehGE1ZgV: 'Emberkin',
+    F8uUCjTnvw57oNuQ: 'Executioners Guild',
+    XzJVbb5NT9k79ykR: 'Faerie',
+    HaYhe6WqoXW5EbRl: 'Faun',
+    hzKmydI8sR3uk4CO: 'Firbolg',
+    J1hX7nBBc5jQiHli: 'Fungril',
+    eZNG5Iv0yfbHs5CO: 'Galapa',
+    '3U8CncG92a7ERIJ0': 'Giant',
+    RkSFOANAzYlAVv91: 'Gnome',
+    EKPEdIz9lA9grPqH: 'Goblin',
+    CtL2jDjvPOJxNJKm: 'Halfling',
+    '7dU2iosTyQaig0Sc': 'Hedge',
+    wtJ5V5qRppLQn61n: 'Human',
+    hyxcuF2I0xcZSGkm: 'Infernis',
+    '9zyjac09CXquXQSo': 'Juggernaut',
+    yyW0UM8srD9WuwW7: 'Katari',
+    QdoKFfErTEgx6326: 'Martial Artist',
+    icIkkMKmVmq1WgRz: 'Moon',
+    h161OSIK24Up4qNd: 'Nightwalker',
+    D1RbUsRV9HpTrPuF: 'Orc',
+    yA10Wf90HYb0DTbK: 'Pact of the Endless',
+    TsJSGjecybUfKfpP: 'Pact of the Wrathful',
+    '4x8jiolc2hhs41dt': 'Poisoners Guild',
+    GLpRVxnY5E82khxH: 'Primal Origin',
+    HwOoBKXOL9Tf5j85: 'Ribbet',
+    qqQlgCqhOivUFoQn: 'School Of Knowledge',
+    '4y9Ph7RsCIAbkwTk': 'School Of War',
+    '2yMLxxn7CHEvmShj': 'Simiah',
+    '8j6sTY4Y2hfeUHyi': 'Skykin',
+    rKRxFBlkbh9cDK8K: 'Stalwart',
+    '95QxNZwgyEm1LqdG': 'Syndicate',
+    whKWzHY0cC4fAsLs: 'Tidekin',
+    ld8MIvk0xVJydSBz: 'Troubadour',
+    SUo8NPBPO8aN193u: 'Vengeance',
+    xp0XMjYT85Q7E90o: 'Warden of Renewal',
+    W9hs5kxOWeY7eA4Q: 'Warden of the Elements',
+    zsUglcU4NgZ8tNgZ: 'Wayfinder',
+    y7ERWRIpJsdP9Re4: 'Winged Sentinel',
+    XTSODVM8st75Os8M: 'Wordsmith'
+};
+
+/** A system document's English name whatever language it's shown in; its own name for anything else. */
+export function englishName(doc) {
+    const ids = [compendiumId(doc?.uuid), compendiumId(doc?._stats?.compendiumSource)];
+    return ids.map(id => ENGLISH_NAMES[id]).find(Boolean) ?? doc?.name ?? null;
+}
 
 export const TRAITS = ['agility', 'strength', 'finesse', 'instinct', 'presence', 'knowledge'];
 
@@ -138,11 +221,6 @@ export function nextLunarValue(value) {
     return value >= 6 || value < 1 ? 1 : value + 1;
 }
 
-/** Warlock Patron Die: d6, d8 from level 5. */
-export function patronDieFaces(level) {
-    return level >= 5 ? 8 : 6;
-}
-
 /** Guardian Unstoppable Die: d4, d6 from level 5. */
 export function unstoppableFaces(level) {
     return level >= 5 ? 6 : 4;
@@ -152,12 +230,6 @@ export function unstoppableFaces(level) {
 export function advanceUnstoppable(value, faces) {
     const next = Math.max(0, value) + 1;
     return next > faces ? { value: 0, ended: true } : { value: next, ended: false };
-}
-
-/** Assassin Marked for Death dice: d4, d6 with Ambush, d8 with Backstab. */
-export function markDieFaces({ ambush = false, backstab = false } = {}) {
-    if (backstab) return 8;
-    return ambush ? 6 : 4;
 }
 
 /** Two Tier 1 stances at level 1, one more each level after. */

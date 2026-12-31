@@ -105,6 +105,20 @@
   padding: 10px 6px 10px 14px;
 }
 
+/* The theme's fonts and panel padding take more room than the system's: let the step shrink to the window rather than
+   push its right edge (and the footer's buttons) out of it. */
+.application.character-creation.dhet-cc .window-content {
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+}
+.dhet-cc .class-subclass-container {
+  flex: 1;
+  min-width: 0;
+}
+.dhet-cc .class-subclass-container > :is(.class-info, .subclass-info) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 /* ---------- steps rail ---------- */
 .dhet-cc .sidebar-navigation ol li a {
   color: var(--cc-dim);
@@ -151,6 +165,13 @@
 .dhet-cc .sidebar-item-container .item-list-img {
   border-radius: 4px;
 }
+/* Slightly narrower than the system's 14.75rem, so four still fit in a row inside the padded panel. */
+.application.character-creation.dhet-cc .main-selections-container .card-list.card-list {
+  --card-width: 14.2rem;
+}
+.application.character-creation.dhet-cc .main-selections-container .card-list.card-list .card:is(.selected, :hover) {
+  box-shadow: 0 0 14px hsl(from var(--cc-gold) h s l / 0.6);
+}
 .dhet-cc .card-list .dh-card {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
 }
@@ -178,7 +199,8 @@
 }
 
 /* ---------- buttons: the Core Rulebook's cut-corner frame ---------- */
-.dhet-cc.dhet-cc-core .window-content button:not(.icon, .header-control, [data-action='removeSelectedItem']) {
+/* Not on the module's own controls (dhet-wz-*: advancement tiles, chips, tokens), which have their own look. */
+.dhet-cc.dhet-cc-core .window-content button:not(.icon, .header-control, [class*='dhet-wz-'], [data-action='removeSelectedItem']) {
   position: relative;
   isolation: isolate;
   border-radius: 0;
@@ -197,7 +219,7 @@
   flex: 0 0 auto;
   max-width: none;
 }
-.dhet-cc.dhet-cc-core .window-content button:not(.icon, .header-control, [data-action='removeSelectedItem'])::before {
+.dhet-cc.dhet-cc-core .window-content button:not(.icon, .header-control, [class*='dhet-wz-'], [data-action='removeSelectedItem'])::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -206,18 +228,17 @@
   background: hsl(from var(--cc-deep) h s l / 0.6);
   pointer-events: none;
 }
-.dhet-cc.dhet-cc-core .creation-action-footer button[data-action='setupGoNext']::before,
-.dhet-cc.dhet-cc-core .creation-action-footer button[data-action='finish']::before {
+.dhet-cc.dhet-cc-core .creation-action-footer button:is([data-action='setupGoNext'], [data-action='next'], [data-action='finish'])::before {
   background: linear-gradient(180deg, hsl(from var(--cc-accent) h s calc(l + 8)), var(--cc-accent));
 }
-.dhet-cc.dhet-cc-core .creation-action-footer button:is([data-action='setupGoNext'], [data-action='finish']) {
+.dhet-cc.dhet-cc-core .creation-action-footer button:is([data-action='setupGoNext'], [data-action='next'], [data-action='finish']) {
   color: var(--cc-text);
 }
-.dhet-cc.dhet-cc-core .window-content button:hover:not(:disabled, .icon, .header-control) {
+.dhet-cc.dhet-cc-core .window-content button:hover:not(:disabled, .icon, .header-control, [class*='dhet-wz-']) {
   filter: drop-shadow(0 0 2px var(--cc-bright)) drop-shadow(0 0 5px var(--cc-accent));
   color: var(--cc-bright);
 }
-.dhet-cc.dhet-cc-core .window-content button:disabled {
+.dhet-cc.dhet-cc-core .window-content button:disabled:not([class*='dhet-wz-']) {
   opacity: 0.45;
   filter: grayscale(0.4);
 }
@@ -227,4 +248,173 @@
   background: var(--cc-gold);
   color: var(--cc-ink);
   border-color: var(--cc-gold);
+}
+
+/* ---------- token art step (after Equipment) ---------- */
+/* While it is open, the Equipment step stays selected underneath (for its Finish button) but is hidden. */
+.dhet-cc.dhet-cc-on-token .window-content > .tab:not(.dhet-cc-token) {
+  display: none;
+}
+.dhet-cc.dhet-cc-on-token .sidebar-navigation ol li:not(.dhet-cc-token-step) a.active {
+  color: var(--cc-dim);
+  text-shadow: none;
+}
+.dhet-cc .window-content > .dhet-cc-token {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.dhet-cc .dhet-cc-token .step-header .title-section {
+  font-size: 24px;
+}
+.dhet-cc .dhet-cc-token .step-header p {
+  margin: 2px 0 6px;
+  color: var(--cc-dim);
+}
+.dhet-cc .dhet-cc-token-body {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+/* The art is drawn larger than its circle (hair and shoulders break out of the ring); the grid's padding leaves room
+   for that, so nothing needs to scroll sideways. */
+.dhet-cc .dhet-cc-token .dhet-wz-tokens {
+  padding: 40px 48px 40px;
+}
+/* Larger files keep the same disc on a bigger, mostly transparent canvas. Clip each just past its circle, so the
+   invisible edges of the last row don't stretch the scroll area below the grid. */
+.dhet-cc .dhet-cc-token .dhet-wz-token {
+  overflow: clip;
+  overflow-clip-margin: 40px;
+}
+.dhet-cc .dhet-wz-muted {
+  color: var(--cc-dim);
+}
+.dhet-cc .dhet-cc-token-step .selection img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.dhet-cc .dhet-wz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 4px 0 16px;
+}
+.dhet-cc .dhet-wz-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  width: auto;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cc-gold-soft);
+  background: var(--cc-panel);
+  color: var(--cc-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+.dhet-cc button.dhet-wz-chip:hover:not(:disabled) {
+  border-color: var(--cc-gold);
+  box-shadow: none;
+}
+.dhet-cc .dhet-wz-chip.selected {
+  background: var(--cc-gold);
+  border-color: var(--cc-gold);
+  color: var(--cc-ink);
+}
+.dhet-cc .dhet-wz-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dhet-cc .dhet-wz-filter .dhet-wz-chip {
+  height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dhet-cc .dhet-wz-tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 56px 44px;
+  padding: 40px 34px 30px;
+}
+.dhet-cc .dhet-wz-token {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  overflow: visible;
+}
+.dhet-cc .dhet-wz-token::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 3px solid var(--cc-gold-faint);
+  background: radial-gradient(circle, rgba(40, 32, 60, 0.95), rgba(8, 6, 14, 0.95));
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dhet-cc .dhet-wz-token img {
+  /* --tok-scale is the file's width over 512: bigger files keep the same disc and only add room around it. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(142% * var(--tok-scale, 1));
+  height: calc(142% * var(--tok-scale, 1));
+  transform: translate(-50%, -50%);
+  max-width: none;
+  object-fit: contain;
+  border: none;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+  transition: transform 0.15s;
+}
+.dhet-cc .dhet-wz-token:hover {
+  box-shadow: none;
+}
+.dhet-cc .dhet-wz-token:hover::before {
+  border-color: var(--cc-gold-soft);
+}
+.dhet-cc .dhet-wz-token:hover img {
+  transform: translate(-50%, calc(-50% - 3px)) scale(1.04);
+}
+.dhet-cc .dhet-wz-token.selected::before {
+  border-color: var(--cc-gold);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7), 0 0 0 3px var(--cc-gold-soft), 0 0 24px var(--cc-gold-soft);
+}
+.dhet-cc .dhet-wz-token > i {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cc-gold);
+  color: var(--cc-ink);
+  font-size: 12px;
+}
+.dhet-cc .dhet-wz-chip.own {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dhet-cc .dhet-wz-chip.own:not(.selected) {
+  border-color: var(--cc-gold);
+}
+.dhet-cc .dhet-wz-chip.own i {
+  font-size: 10px;
 }

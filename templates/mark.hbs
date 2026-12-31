@@ -1,7 +1,3 @@
-<div class="dhet-row">
-    <span class="dhet-muted">{{localize "DHET.Mark.Dice"}}</span>
-    <span class="dhet-die">+{{dice}}</span>
-</div>
 <ul class="dhet-list dhet-targets">
     {{#each marked}}
     <li data-effect-uuid="{{uuid}}" data-token-uuid="{{tokenUuid}}">
@@ -17,9 +13,5 @@
 <div class="dhet-actions">
     <button type="button" data-dhet-action="mark" data-tooltip="{{localize 'DHET.Mark.MarkHint'}}">
         <i class="fa-solid fa-crosshairs"></i> {{localize "DHET.Mark.Mark"}}
-    </button>
-    <button type="button" data-dhet-action="bonus" class="{{#if bonusActive}}on{{/if}}" data-tooltip="{{localize 'DHET.Mark.BonusHint'}}">
-        <i class="fa-solid fa-skull"></i>
-        {{#if bonusActive}}{{localize "DHET.Mark.BonusOn" dice=dice}}{{else}}{{localize "DHET.Mark.BonusOff" dice=dice}}{{/if}}
     </button>
 </div>

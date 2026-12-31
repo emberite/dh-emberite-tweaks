@@ -1,6 +1,7 @@
 import { MODULE_ID } from '../rules.mjs';
 import { LevelUpWizard } from './levelup.mjs';
 import { openCreation, registerCreation } from './creation.mjs';
+import { indexCoreTokens } from './art.mjs';
 
 const open = new Map();
 
@@ -27,6 +28,7 @@ export const openLevelUpWizard = actor => openWizard(LevelUpWizard, actor);
  */
 export function registerWizard() {
     registerCreation();
+    Hooks.once('ready', () => indexCoreTokens().catch(err => console.warn(`${MODULE_ID} | token art index`, err)));
     const Character = game.system.api?.applications?.sheets?.actors?.Character;
     const actions = Character?.DEFAULT_OPTIONS?.actions;
     if (!actions?.levelManagement) {

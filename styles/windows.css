@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Emberite Tweaks: window theme
+   The system's dialogs, settings and item sheets in the Core Rulebook module's
+   design. The system paints them from colour variables, so most of the work is
+   pointing those at the theme (its --dh-c-* values are set on the window).
+   ========================================================================== */
+
+.application.dhet-win {
+  --win-white: var(--dh-c-white, #f5f3f0);
+  --win-accent: var(--dh-c-accent, #4d66b3);
+  --win-deep: var(--dh-c-deep-accent, #0f1424);
+  --win-bright: var(--dh-c-bright-accent, #adbfff);
+  --win-gold: var(--dh-c-secondary, #d7c093);
+  --win-title: var(--dh-c-font-title, 'Lexend'), 'Cinzel', serif;
+
+  --golden: var(--win-gold);
+  --golden-10: hsl(from var(--win-gold) h s l / 0.1);
+  --golden-40: hsl(from var(--win-gold) h s l / 0.25);
+  --golden-60: hsl(from var(--win-gold) h s l / 0.4);
+  --golden-90: hsl(from var(--win-gold) h s l / 0.6);
+  --golden-bg: hsl(from var(--win-gold) h s l / 0.1);
+  --golden-secondary: hsl(from var(--win-gold) h s calc(l - 8));
+  --dark-golden: hsl(from var(--win-gold) h s calc(l - 62));
+  --dark-blue: var(--win-deep);
+  --dark-blue-10: hsl(from var(--win-deep) h s l / 0.1);
+  --dark-blue-40: hsl(from var(--win-deep) h s l / 0.25);
+  --dark-blue-50: hsl(from var(--win-deep) h s l / 0.3);
+  --dark-blue-60: hsl(from var(--win-deep) h s l / 0.4);
+  --dark-blue-90: hsl(from var(--win-deep) h s l / 0.6);
+  --dark-blue-c0: hsl(from var(--win-deep) h s l / 0.75);
+  --semi-transparent-dark-blue: hsl(from var(--win-deep) h s l / 0.35);
+  --beige: var(--win-white);
+  --color-text-primary: var(--win-white);
+  --color-text-emphatic: var(--win-gold);
+  --color-border: hsl(from var(--win-accent) h s l / 0.8);
+  --color-fieldset-border: hsl(from var(--win-accent) h s l / 0.6);
+  --range-thumb-background-color: var(--win-gold);
+  --input-background-color: hsl(from var(--win-deep) h s l / 0.35);
+  --input-text-color: var(--win-white);
+  --dh-input-color-border: hsl(from var(--win-accent) h s l / 0.6);
+  --dh-input-color-text: var(--win-white);
+  --dh-button-color-bg: hsl(from var(--win-deep) h s l / 0.7);
+  --dh-button-color-border: var(--win-gold);
+  --dh-button-color-text: var(--win-gold);
+
+  border: 2px solid var(--win-accent);
+  border-image: url(../../daggerheart-core/assets/layout/wireframe.png) 30 / 25px / 8px;
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 20%, hsl(from var(--win-deep) h s l / 0.6), transparent 75%), #0b0c0e;
+  color: var(--win-white);
+}
+
+/* The theme's cover art, faint, behind the top half, as on the themed sheets. */
+.application.dhet-win::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--dh-c-cover-image, none) var(--dh-c-cover-position, center top) / cover no-repeat;
+  opacity: calc(var(--dh-c-cover-opacity, 0.3) * 0.7);
+  mix-blend-mode: plus-lighter;
+  mask-image: linear-gradient(5deg, transparent 20%, black);
+}
+.application.dhet-win > .window-header,
+.application.dhet-win > .window-content {
+  background: transparent;
+}
+
+/* ---------- type ---------- */
+/* Document sheets float their header over the art, so it gets no line there. */
+.application.dhet-win:not(.dh-style.sheet) > .window-header button {
+  background: transparent;
+}
+.application.dhet-win:not(.dh-style.sheet) > .window-header {
+  border-bottom: 1px solid hsl(from var(--win-accent) h s l / 0.45);
+}
+.application.dhet-win > .window-header .window-title {
+  font-family: var(--win-title);
+  letter-spacing: 0.04em;
+  color: var(--win-gold);
+}
+.application.dhet-win > .window-header button {
+  border-color: transparent;
+  color: var(--win-gold);
+}
+.application.dhet-win .window-content :is(h1, h2, h3, legend) {
+  font-family: var(--win-title);
+}
+.application.dhet-win .window-content :is(line-div, side-line-div) {
+  border-color: var(--win-accent);
+}
+
+/* ---------- fieldsets ---------- */
+.application.dhet-win .window-content fieldset {
+  border-color: hsl(from var(--win-accent) h s l / 0.5);
+  background: linear-gradient(to top, transparent, hsl(from var(--win-deep) h s l / 0.45));
+  box-shadow: inset 0 0 30px hsl(from var(--win-accent) h s l / 0.12);
+}
+.application.dhet-win .window-content legend {
+  color: var(--win-gold);
+}
+
+/* ---------- controls ---------- */
+.application.dhet-win .window-content :is(input[type='text'], input[type='number'], input[type='search'], input:not([type]), select, textarea):not(.item-name *, header *, color-picker *, file-picker *, .tagify *) {
+  border: 1px solid hsl(from var(--win-accent) h s l / 0.6);
+  background-color: hsl(from var(--win-deep) h s l / 0.35);
+  color: var(--win-white);
+}
+.application.dhet-win .window-content :is(input[type='text'], input[type='number'], input[type='search'], input:not([type]), select, textarea):not(.item-name *, header *, color-picker *, file-picker *, .tagify *):focus {
+  border-color: var(--win-bright);
+  outline: none;
+  box-shadow: 0 0 6px hsl(from var(--win-accent) h s l / 0.6);
+}
+.application.dhet-win .window-content button:where(:not(.plain, .icon, [class*='-chip'], color-picker *, file-picker *, prose-mirror *)) {
+  border: 1px solid hsl(from var(--win-gold) h s l / 0.6);
+  background: hsl(from var(--win-deep) h s l / 0.7);
+  color: var(--win-gold);
+}
+.application.dhet-win .window-content button:where(:not(.plain, .icon, [class*='-chip'], color-picker *, file-picker *, prose-mirror *)):hover:not(:disabled) {
+  border-color: var(--win-bright);
+  background: hsl(from var(--win-accent) h s l / 0.3);
+  color: var(--win-bright);
+  box-shadow: 0 0 8px hsl(from var(--win-accent) h s l / 0.7);
+}
+.application.dhet-win .window-content [class*='-chip']:not(.selected) {
+  border-color: transparent;
+}
+.application.dhet-win .window-content :is(input[type='checkbox'], input[type='radio']) {
+  --checkbox-checked-color: var(--win-gold);
+}
+.application.dhet-win .window-content :is(color-picker, file-picker) {
+  --input-background-color: hsl(from var(--win-deep) h s l / 0.35);
+}
+.application.dhet-win:not(.dh-style) .window-content :is(color-picker, file-picker) {
+  border: 1px solid hsl(from var(--win-accent) h s l / 0.6);
+  border-radius: 4px;
+}
+/* The title font sits taller than the system's, whose name field would cut off its descenders. */
+.application.dhet-win .window-content .item-name input {
+  height: auto;
+  line-height: 1.3;
+}
+.application.dhet-win .window-content .tagify {
+  --tags-border-color: hsl(from var(--win-accent) h s l / 0.6);
+  border-color: hsl(from var(--win-accent) h s l / 0.6);
+}
+.application.dhet-win .window-content button.selected {
+  border-color: var(--win-bright);
+  background: hsl(from var(--win-accent) h s l / 0.35);
+}
+.application.dhet-win .window-content button:is([type='submit'], .submit-btn, [autofocus], .default) {
+  font-family: var(--win-title);
+  letter-spacing: 0.03em;
+  --button-focus-outline-color: var(--win-bright);
+}
+.application.dhet-win .window-content select option,
+.application.dhet-win .window-content select optgroup {
+  background: #0b0c0e;
+  color: var(--win-white);
+}

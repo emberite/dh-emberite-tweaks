@@ -1,0 +1,498 @@
+{
+  "DHET": {
+    "Drawer": {
+      "Tab": "Classe",
+      "Title": "Aptitudes de classe de {actor}"
+    },
+    "Panel": {
+      "stances": "Postures martiales",
+      "lunar": "Phases lunaires",
+      "hex": "Maléfice",
+      "warlock": "Protecteur et Faveur",
+      "mark": "Marque de mort",
+      "poison": "Préparations toxiques",
+      "patterns": "Étranges schémas",
+      "unstoppable": "Inarrêtable"
+    },
+    "Open": "Ouvrir l’aptitude",
+    "Ping": "Signaler sur la carte",
+    "NoScene": "Aucune scène n’est affichée.",
+    "Notify": {
+      "NotEnough": "Pas assez de ressource : {resource}.",
+      "NoStress": "Plus de Stress à cocher.",
+      "NoGM": "Un MJ doit être connecté pour modifier des créatures qui ne vous appartiennent pas.",
+      "ActionFailed": "Cela n’a pas fonctionné. Les détails sont dans la console (F12)."
+    },
+    "Stances": {
+      "Focus": "Souffle",
+      "None": "Aucune posture active",
+      "NoneKnown": "Aucune posture connue pour l’instant. Utilisez Apprendre ci-dessous, ou glissez des postures depuis le dossier Postures martiales du compendium des sous-classes.",
+      "Drop": "Quitter",
+      "DropHint": "Quitter votre posture active",
+      "Stacked": "Plusieurs postures sont actives. Changez de posture ou quittez-en une pour n’en garder qu’une seule.",
+      "ShiftStress": "Changer en cochant un Stress (État de grâce)",
+      "Forget": "Oublier cette posture",
+      "ForgetConfirm": "Retirer <strong>{stance}</strong> de vos postures connues ?",
+      "FavoredTrait": "Privilégiée ajoute",
+      "Known": "{count} postures connues sur {limit}",
+      "Learn": "Apprendre",
+      "NothingToLearn": "Plus aucune posture de votre palier ou d’un palier inférieur à apprendre.",
+      "AtLimit": "Vous connaissez autant de postures que votre niveau le permet (deux, plus une par niveau après le 1er).",
+      "Refocus": "Reprendre son souffle",
+      "RefocusHint": "Une fois par repos, dans un moment de calme : effacez votre Souffle, lancez un d6 par point d’Instinct et gardez le plus élevé",
+      "RefocusFlavor": "Reprendre son souffle : le Souffle est égal au dé le plus élevé",
+      "RefocusNone": "{actor} reprend son souffle, mais sans dé d’Instinct à lancer, son Souffle reste vide.",
+      "AlreadyIn": "Posture déjà active : {stance}.",
+      "ShiftChat": "<strong>{actor}</strong> adopte la posture <strong>{stance}</strong>.",
+      "DropChat": "<strong>{actor}</strong> quitte sa posture.",
+      "DropDamageChat": "<strong>{actor}</strong> quitte sa posture après avoir subi des dégâts Graves ou coché son dernier point de Blessure."
+    },
+    "Lunar": {
+      "Phase": {
+        "new": "Nouvelle lune",
+        "waxing": "Lune croissante",
+        "full": "Pleine lune",
+        "waning": "Lune décroissante"
+      },
+      "Effect": {
+        "new": "Dépensez un Espoir pour annuler des dégâts Mineurs.",
+        "waxing": "+2 aux jets de dégâts.",
+        "full": "+3 aux seuils de dégâts.",
+        "waning": "+1 à l’Esquive."
+      },
+      "Unrolled": "Pas encore de phase",
+      "Roll": "Lancer la lune",
+      "RollHint": "Au début de chaque session, lancez un d6 pour déterminer la phase de la session.",
+      "RollFlavor": "Phases lunaires : la lune de cette session",
+      "Advance": "1 Espoir",
+      "AdvanceHint": "Une fois par repos, dépensez un Espoir pour augmenter le dé de un (un 6 devient un 1).",
+      "RollFirst": "Lancez d’abord la lune.",
+      "AdvanceChat": "<strong>{actor}</strong> dépense un Espoir pour faire tourner la lune : <strong>{phase}</strong>."
+    },
+    "Hex": {
+      "Count": "{count} Maléfice(s) sur {cap}",
+      "Penalty": "−{penalty} aux dégâts et à la Difficulté",
+      "None": "Aucune créature de cette scène ne subit de Maléfice.",
+      "Remove": "Lever le Maléfice",
+      "Hex": "Maudire les cibles",
+      "HexHint": "Cochez un Stress pour frapper d’un Maléfice les créatures que vous ciblez (utilise l’action de l’aptitude).",
+      "ClearAll": "Tout lever",
+      "OverCap": "{actor} a maintenant {count} créatures sous Maléfice, plus que ne le permet son trait d’Incantation ({cap})."
+    },
+    "Warlock": {
+      "Favor": "Faveur",
+      "Patron": "Protecteur",
+      "PatronPlaceholder": "Son nom",
+      "Sphere": "Sphère",
+      "SpherePlaceholder": "Nature, Chaos, Sagesse…",
+      "Die": "Dé de Protecteur",
+      "Tribute": "Hommage (+{amount})",
+      "TributeHint": "Acte de pause : rendez hommage à votre protecteur et gagnez un nombre de Faveurs égal à votre trait d’Incantation.",
+      "TributeChat": "<strong>{actor}</strong> rend hommage à son protecteur. Faveurs gagnées : {amount}.",
+      "NoTribute": "Votre trait d’Incantation est de 0 ou moins : l’hommage ne rapporte aucune Faveur.",
+      "FuryStart": "Furie du protecteur ({dice})",
+      "FuryActive": "Furie : +{dice} dégâts",
+      "FuryHint": "Utilise l’action de l’aptitude : dépensez une Faveur pour ajouter un dé de Protecteur par palier à vos dégâts, puis appliquez l’effet depuis la carte du chat. Prend fin après des dégâts Graves ou avec la scène. Cliquez de nouveau pour y mettre fin.",
+      "FuryEndChat": "<strong>{actor}</strong> a infligé des dégâts Graves ; la Furie du protecteur prend fin."
+    },
+    "Mark": {
+      "None": "Aucune créature de cette scène ne porte de Marque de mort.",
+      "Remove": "Effacer la marque",
+      "Mark": "Marquer la cible",
+      "MarkHint": "Cochez un Stress pour marquer la créature que vous ciblez (utilise l’action de l’aptitude). La marque précédente est effacée."
+    },
+    "Poison": {
+      "Tokens": "Jetons",
+      "Brew": "Préparer",
+      "BrewHint": "Utilise l’action de l’aptitude : cochez un Stress et lancez 1d4+1 jetons, puis appliquez-les depuis la carte du chat. Les jetons non dépensés disparaissent lors d’un long repos.",
+      "NoTokens": "Plus de jetons.",
+      "Hint": "Après une attaque réussie avec une arme, cliquez sur un poison pour dépenser un jeton. Survolez-le pour voir son effet.",
+      "TwinFang": "Double croc : contre une cible qui porte votre Marque de mort, dépensez un jeton de plus pour un second poison.",
+      "UsedChat": "<strong>{actor}</strong> inflige à la cible : <strong>{poison}</strong>",
+      "ghostPetal": {
+        "Name": "Pétale fantôme",
+        "Text": "La cible devient temporairement Vulnérable."
+      },
+      "graveSpore": {
+        "Name": "Spore tombale",
+        "Text": "La cible doit aussi cocher un Stress."
+      },
+      "leechWeed": {
+        "Name": "Herbe-sangsue",
+        "Text": "Vous infligez 1d6 dégâts supplémentaires lors de cette attaque : cochez Herbe-sangsue dans la fenêtre de dégâts."
+      },
+      "midnightVine": {
+        "Name": "Vigne de minuit",
+        "Text": "La cible subit un désavantage à ses jets d’attaque jusqu’à ce qu’elle coche un Stress pour se débarrasser de cet état."
+      },
+      "gorgonRoot": {
+        "Name": "Racine de gorgone",
+        "Text": "La cible devient temporairement Bloquée."
+      },
+      "blightSeed": {
+        "Name": "Graine de flétrissure",
+        "Text": "La cible subit un malus de −3 à ses seuils de dégâts jusqu’à la fin de la scène. Cet effet ne se cumule pas."
+      },
+      "fearLeaf": {
+        "Name": "Feuille de peur",
+        "Text": "Vous infligez lors de cette attaque des dégâts supplémentaires égaux au résultat de votre dé de Peur."
+      },
+      "corpseThorn": {
+        "Name": "Épine cadavérique",
+        "Text": "La cible subit un désavantage à ses jets de réaction jusqu’à la fin de la scène."
+      },
+      "Kind": {
+        "apply": "Appliqué à vos cibles",
+        "note": "Publie un rappel dans le chat"
+      }
+    },
+    "Patterns": {
+      "Number": "Votre nombre",
+      "Hint": "Quand l’un des dés de Dualité affiche ce nombre, le système demande si vous voulez gagner un Espoir ou effacer un Stress. Vous pouvez le changer lors d’un long repos."
+    },
+    "Unstoppable": {
+      "Active": "Inarrêtable",
+      "Inactive": "Pas Inarrêtable",
+      "Become": "Devenir Inarrêtable",
+      "End": "Mettre fin",
+      "Hint": "Le dé commence à 1 et augmente après chaque jet de dégâts qui inflige des points de Blessure ; au-delà de son maximum, Inarrêtable prend fin.",
+      "EndChat": "Le dé Inarrêtable de <strong>{actor}</strong> a dépassé son maximum : l’effet Inarrêtable prend fin."
+    },
+    "Settings": {
+      "ShowDrawer": {
+        "Name": "Afficher le tiroir des aptitudes de classe",
+        "Hint": "Un onglet coulissant au bord des feuilles de personnage, avec des panneaux pour les aptitudes ci-dessous. Seulement pour les personnages qui en possèdent une. Les automatisations continuent de fonctionner quand le tiroir est masqué."
+      },
+      "MartialStances": {
+        "Name": "Panneau Postures martiales",
+        "Hint": "Panneau de l’artiste martial : suivi du Souffle, postures connues, changement en un clic (Souffle, ou Stress avec État de grâce), reprise du Souffle, trait de la posture Privilégiée et apprentissage de postures depuis le compendium."
+      },
+      "OneStance": {
+        "Name": "Une seule posture active",
+        "Hint": "Adopter une posture (depuis le tiroir ou avec l’action de la posture) fait quitter la précédente."
+      },
+      "StanceDropOut": {
+        "Name": "Quitter la posture sur des dégâts Graves",
+        "Hint": "Le personnage quitte sa posture active quand il subit des dégâts Graves (3 points de Blessure ou plus d’un coup) ou coche son dernier point de Blessure. Nécessite Postures martiales."
+      },
+      "Favor": {
+        "Name": "Faveur et dé de Protecteur",
+        "Hint": "Suivi des Faveurs, nom et sphère du protecteur, l’acte de pause Hommage et la Furie du protecteur, qui prend fin dès que vous infligez des dégâts Graves. Le système ajoute le dé de Protecteur aux jets et aux dégâts."
+      },
+      "LunarPhases": {
+        "Name": "Phases lunaires",
+        "Hint": "Lancez la lune à chaque session et n’activez que l’effet de la phase correspondante ; dépensez un Espoir pour la faire avancer. Garde aussi les effets à jour quand le dé est modifié sur la feuille."
+      },
+      "Hexes": {
+        "Name": "Suivi des Maléfices",
+        "Hint": "Liste les créatures sous Maléfice dans la scène par rapport à votre limite d’Incantation, permet de lever les Maléfices et avertit quand un nouveau dépasse la limite."
+      },
+      "MarkedForDeath": {
+        "Name": "Marque de mort",
+        "Hint": "Affiche votre créature marquée dans la scène. Le système ajoute les dés de la marque : cochez Marque de mort dans la fenêtre de dégâts."
+      },
+      "OneMark": {
+        "Name": "Une seule marque à la fois",
+        "Hint": "Marquer une nouvelle créature efface la marque de la précédente. Nécessite Marque de mort."
+      },
+      "ToxicConcoctions": {
+        "Name": "Préparations toxiques",
+        "Hint": "Compteur de jetons de poison avec Préparer (cochez un Stress, lancez 1d4+1 jetons) et poisons en un clic qui dépensent un jeton."
+      },
+      "StrangePatterns": {
+        "Name": "Nombre d’Étranges schémas",
+        "Hint": "Choisissez votre nombre d’Étranges schémas dans une liste au lieu de relancer le d12 sur la feuille. Le système gère lui-même l’Espoir ou le Stress quand le nombre sort."
+      },
+      "Unstoppable": {
+        "Name": "Dé Inarrêtable",
+        "Hint": "Le dé Inarrêtable commence à 1, augmente après chaque jet de dégâts qui inflige des points de Blessure (d4, d6 à partir du niveau 5) et met fin à Inarrêtable quand il dépasse son maximum."
+      },
+      "CreationTheme": {
+        "Name": "Création de personnage thématique",
+        "Hint": "Création de personnage ouvre la fenêtre du système dans le thème de feuille du module Core Rulebook, avec les illustrations des modules premium derrière chaque étape. La disposition et les choix restent ceux du système. Désactivez pour l’apparence simple du système."
+      },
+      "CreationToken": {
+        "Name": "Étape d’illustration du jeton",
+        "Hint": "La création de personnage reçoit une dernière étape facultative après l’Équipement, pour choisir une illustration destinée à l’anneau de jeton dynamique parmi les jetons d’ascendance du module Core Rulebook (et ceux de Hope & Fear). Nécessite le module Core Rulebook."
+      },
+      "LevelUpWizard": {
+        "Name": "Montée de niveau en plein écran",
+        "Hint": "La montée de niveau ouvre un assistant en plein écran : cliquez sur les améliorations et choisissez des cartes au lieu de cocher des cases et de faire glisser. Le niveau est appliqué avec le code du système. Désactivez pour utiliser la fenêtre du système."
+      },
+      "HideSlotNumbers": {
+        "Name": "Masquer les nombres des emplacements",
+        "Hint": "Masque les nombres actuel/maximum (3 / 6) à côté des rangées de points de Blessure, de Stress et d’Emplacements d’armure, pour ne laisser que les emplacements à cliquer. Ne s’applique que si le système affiche ces ressources en points, pas en barres."
+      },
+      "LoadoutRows": {
+        "Name": "Main en liste",
+        "Hint": "Affiche la main de cartes de domaine sous forme de liste (illustration, bannière de niveau, nom) dans le style du Core Rulebook, au lieu d’une bande de vignettes."
+      },
+      "CritEffect": {
+        "Name": "Effet des jets critiques",
+        "Hint": "Les succès critiques (dés d’Espoir et de Peur identiques, 20 naturel d’un adversaire) et les dégâts critiques reçoivent un bord doré qui s’illumine à l’arrivée de la carte, et un effet sur leur carte de chat : un lent reflet qui la traverse, des braises qui montent du bord inférieur, des étincelles scintillantes ou une douce lueur pulsée."
+      },
+      "HeaderToChat": {
+        "Name": "Clic droit pour publier sous-classe, ascendance et communauté",
+        "Hint": "Faites un clic droit sur leur nom, sous celui du personnage sur la feuille, pour envoyer leur carte dans le chat. Une sous-classe avec spécialisation ou maîtrise demande laquelle envoyer."
+      },
+      "ChatTheme": {
+        "Name": "Thème du chat",
+        "Hint": "Messages de chat dans le style du module Daggerheart Core Rulebook, avec les couleurs, les polices et l’illustration de couverture de son thème de base ou de celui d’un cadre de campagne (y compris ceux ajoutés par Hope & Fear). Nécessite le module Core Rulebook."
+      },
+      "WindowTheme": {
+        "Name": "Thème des fenêtres",
+        "Hint": "Affiche les autres fenêtres du système dans le style du module Core Rulebook : jets et dégâts, repos, actes de mort, montée de niveau, feuilles d’objet, éditeurs d’actions et d’effets, navigateur de compendiums et paramètres. Ce module n’habille que les feuilles d’acteur. Nécessite le module Core Rulebook."
+      },
+      "WindowPopups": {
+        "Name": "Confirmations et questions aussi",
+        "Hint": "Habille aussi les petites boîtes de dialogue de Foundry, que le système utilise pour poser ses questions. Cela inclut celles de Foundry et des autres modules."
+      },
+      "ChatGlass": {
+        "Name": "Verre dépoli",
+        "Hint": "Les messages de chat deviennent un verre teinté translucide qui floute l’arrière-plan. La teinte suit le thème du chat ci-dessus (un gris froid sans thème), donc cela fonctionne avec ou sans le module Core Rulebook. Désactivé par défaut."
+      },
+      "FearStyle": {
+        "Name": "Style du suivi",
+        "Hint": "« Bannière » dessine les jetons de Peur comme des losanges sur une barre sombre bordée d’or, remplis pour chaque Peur que possède le MJ. Elle n’a ni icônes ni formes ; les couleurs s’appliquent toujours. L’affichage en barre (choisi dans les paramètres d’apparence du système) garde son propre style."
+      },
+      "FearColor": {
+        "Name": "Couleurs des jetons",
+        "Hint": "Recolore les jetons et la barre de Peur. Choisissez une palette, ou les couleurs du thème de base du module Core Rulebook ou d’un cadre de campagne (y compris ceux de Hope & Fear). « Système » garde le bleu du système."
+      },
+      "FearIcon": {
+        "Name": "Icône des jetons",
+        "Hint": "L’icône de chaque jeton de Peur, à la place du crâne du système. Chaque cadre de campagne a la sienne."
+      },
+      "FearShape": {
+        "Name": "Forme des jetons",
+        "Hint": "Le cercle est la forme du système ; choisissez plutôt un carré arrondi, un carré ou un losange."
+      },
+      "FearMaxGlow": {
+        "Name": "Lueur à la Peur maximale",
+        "Hint": "Les jetons et la barre pulsent quand la Peur est au maximum (celui du monde, règles maison comprises)."
+      },
+      "RangeLabels": {
+        "Name": "Nommer les portées",
+        "Hint": "Les cercles de portée du module Core Rulebook autour d’un jeton sélectionné reçoivent leur nom (Très courte, Courte, Longue, et Très longue au-delà du dernier cercle), courbé le long de chaque cercle. Ils s’affichent quand l’option « Show Range Bands » du module affiche les cercles. Nécessite le module Core Rulebook."
+      },
+      "TokenHudSpotlight": {
+        "Name": "Bouton de mise en avant sur le HUD du jeton",
+        "Hint": "Les joueurs demandent la mise en avant, ou annulent leur demande, depuis le HUD de leur jeton (en combat, c’est la même demande que le bouton en forme de main du suivi de combat). Le MJ donne ou retire la mise en avant depuis le HUD de n’importe quel jeton, avec la mise en avant du système."
+      },
+      "SpotlightIndicator": {
+        "Name": "Afficher les demandes sur la scène",
+        "Hint": "Le MJ voit une petite main dorée au coin de chaque jeton qui demande la mise en avant."
+      },
+      "MinimalCountdowns": {
+        "Name": "Comptes à rebours réduits",
+        "Hint": "Tant qu’il n’y a pas de compte à rebours, le panneau du MJ se réduit à un petit + qui ouvre l’éditeur. De toute façon, les joueurs ne voient pas le panneau dans ce cas."
+      },
+      "CampaignFrame": {
+        "Name": "Cadre de campagne",
+        "Hint": "Le cadre dans lequel se joue ce monde : le thème de base du Core Rulebook ou un cadre de campagne (ceux de Hope & Fear compris). Il définit d’un coup l’apparence de tout ce qui est activé ci-dessous, pour tous les utilisateurs. Nécessite le module Core Rulebook."
+      },
+      "FrameSheets": {
+        "Name": "Thème des feuilles",
+        "Hint": "Les feuilles de personnage, d’adversaire et autres s’ouvrent par défaut dans le thème du cadre pour tout le monde. Un thème choisi pour une feuille précise reste prioritaire."
+      },
+      "FrameChat": {
+        "Name": "Thème du chat",
+        "Hint": "Les messages de chat prennent le thème du cadre, à la place du thème choisi dans l’onglet Feuille et chat."
+      },
+      "FrameWindows": {
+        "Name": "Thème des fenêtres",
+        "Hint": "Les autres fenêtres du système prennent le thème du cadre, à la place du thème choisi dans l’onglet Feuille et chat."
+      },
+      "FrameFearColor": {
+        "Name": "Couleurs des jetons de Peur",
+        "Hint": "Le suivi de la Peur prend les couleurs du cadre."
+      },
+      "FrameFearIcon": {
+        "Name": "Icône des jetons de Peur",
+        "Hint": "Les jetons de Peur prennent l’icône du cadre. Le thème de base n’en a pas : l’icône de l’onglet Peur est alors conservée."
+      },
+      "FrameRings": {
+        "Name": "Anneau de jeton",
+        "Hint": "L’anneau de jeton dynamique de Foundry devient celui du cadre, issu du module Core Rulebook ou Hope & Fear (l’anneau de base pour un cadre qui n’en a pas). Le changer recharge la page de tout le monde, après confirmation."
+      }
+    },
+    "Wizard": {
+      "Close": "Fermer sans créer",
+      "Back": "Retour",
+      "KeepGoing": "Continuer",
+      "Leave": "Quitter",
+      "Token": {
+        "Label": "Jeton",
+        "Title": "Jeton",
+        "Next": "Suivant : jeton",
+        "Hint": "Facultatif. Choisissez une illustration de jeton pour votre ascendance, ou n’importe quelle autre. Elle s’affiche dans l’anneau de jeton dynamique. Passez cette étape pour garder votre jeton tel quel.",
+        "Yours": "Votre ascendance",
+        "Chosen": "Cliquez de nouveau sur le jeton choisi pour garder votre jeton tel quel.",
+        "None": "Aucune illustration choisie : votre jeton reste tel quel.",
+        "Empty": "Aucune illustration de jeton pour cette ascendance.",
+        "Unavailable": "Le module Core Rulebook n’a pas d’illustration de jeton pour les ascendances proposées ici. Mettez-le à jour pour obtenir les jetons d’ascendance numérotés."
+      }
+    },
+    "LevelUp": {
+      "Title": "Montée de niveau : {actor}",
+      "Kicker": "Montée de niveau",
+      "Level": "Niveau {level}",
+      "Review": "Résumé",
+      "ChooseTitle": "Jusqu’à quel niveau ?",
+      "ChooseHint": "Choisissez le niveau que votre personnage atteint. Vous ferez ensuite les choix de chaque niveau, l’un après l’autre.",
+      "NewTier": "Nouveau palier",
+      "ReviewTitle": "Tout est prêt pour la montée de niveau",
+      "ReviewHint": "Vérifiez les choix de chaque niveau, puis appliquez-les. Vous pouvez revenir à n’importe quel niveau depuis la liste.",
+      "LevelHint": "Choisissez {count} améliorations et votre nouvelle carte de domaine. Les acquis de palier viennent en premier quand vous entrez dans un nouveau palier.",
+      "Achievements": "Acquis de palier",
+      "NewExperience": "Nommez votre nouvelle Expérience",
+      "ProficiencyUp": "Votre Compétence augmente de 1.",
+      "TraitsCleared": "Les traits cochés au palier précédent sont effacés et peuvent de nouveau être augmentés.",
+      "Advancements": "Améliorations",
+      "Left": "{available} sur {max} restantes",
+      "Cost": "{cost} emplacements",
+      "Undo": "Annuler cette amélioration",
+      "Marked": "Déjà augmenté à ce palier",
+      "NewCard": "Votre nouvelle carte de domaine",
+      "CardLevel": "Niveau {level}",
+      "NoCards": "Aucune carte disponible pour cet emplacement.",
+      "Unlocks": "Débloque : {state}",
+      "OtherClass": "Choisissez une autre classe",
+      "NoneLeft": "Plus d’emplacement d’amélioration à ce niveau.",
+      "PickedEnough": "Vous en avez déjà choisi assez. Cliquez sur un choix pour le changer.",
+      "NextLevel": "Niveau suivant",
+      "ToReview": "Résumé",
+      "Finish": "Monter de niveau",
+      "CloseTitle": "Quitter la montée de niveau ?",
+      "CloseConfirm": "Vos choix seront perdus. Le niveau choisi reste en attente sur la feuille.",
+      "Failed": "La montée de niveau n’a pas pu être appliquée. Les détails sont dans la console (F12).",
+      "Detail": {
+        "trait": "Augmenter deux traits",
+        "hitPoint": "Emplacement de point de Blessure",
+        "stress": "Emplacement de Stress",
+        "experience": "Augmenter deux Expériences",
+        "domainCard": "Carte de domaine supplémentaire",
+        "evasion": "Esquive",
+        "subclass": "Améliorer votre sous-classe",
+        "proficiency": "Compétence",
+        "multiclass": "Multi-classe"
+      },
+      "Summary": {
+        "NewExperience": "Nouvelle Expérience : {name}",
+        "Proficiency": "Compétence +1",
+        "Card": "Carte de domaine : {name}"
+      },
+      "NewCards": "Vos nouvelles cartes de domaine",
+      "CardsChosen": "{count} sur {max} choisies",
+      "CardsFull": "Vous avez choisi {max} cartes. Cliquez sur une carte choisie pour la changer."
+    },
+    "SettingsMenu": {
+      "Name": "Emberite Tweaks",
+      "Label": "Ouvrir les paramètres",
+      "Hint": "Toutes les options du module, classées par onglets. Chacune peut être désactivée séparément.",
+      "Title": "Emberite Tweaks",
+      "Save": "Enregistrer",
+      "Reset": "Valeurs par défaut",
+      "Saved": "Paramètres d’Emberite Tweaks enregistrés.",
+      "JustYou": "pour vous seulement",
+      "PlayerNote": "Seul le MJ peut modifier la plupart de ces options ; vous pouvez changer les vôtres ici.",
+      "Tab": {
+        "wizards": "Assistants",
+        "frame": "Campagne",
+        "sheet": "Feuille et chat",
+        "fear": "Peur et scène",
+        "table": "Mise en avant",
+        "classes": "Aptitudes"
+      },
+      "Group": {
+        "wizards": "Assistants en plein écran",
+        "sidebar": "Barre latérale de la feuille de personnage",
+        "windows": "Dialogues et fenêtres",
+        "chat": "Chat",
+        "drawer": "Tiroir des aptitudes de classe",
+        "brawler": "Pugiliste",
+        "warlock": "Occultiste",
+        "witch": "Sorcière",
+        "assassin": "Assassin",
+        "guardian": "Gardien",
+        "wizard": "Magicien",
+        "fear": "Suivi de la Peur du système",
+        "rangeBands": "Cercles de portée",
+        "spotlight": "Mise en avant",
+        "countdowns": "Comptes à rebours",
+        "frame": "Cadre de campagne"
+      }
+    },
+    "Chat": {
+      "WhichStage": "Quelle carte de {subclass} voulez-vous envoyer ?"
+    },
+    "ChatTheme": {
+      "Off": "Désactivé (chat de Foundry)"
+    },
+    "WindowTheme": {
+      "Off": "Désactivé (style du système)"
+    },
+    "CritEffect": {
+      "None": "Désactivé",
+      "Shine": "Reflet",
+      "Embers": "Braises",
+      "Sparkles": "Étincelles",
+      "Glow": "Lueur pulsée"
+    },
+    "Fear": {
+      "System": "Système",
+      "Group": {
+        "Palettes": "Palettes",
+        "Icons": "Icônes",
+        "Frames": "Cadres de campagne"
+      },
+      "Color": {
+        "crimson": "Cramoisi",
+        "ember": "Braise",
+        "gold": "Or",
+        "emerald": "Émeraude",
+        "frost": "Givre",
+        "violet": "Violet",
+        "rose": "Rose",
+        "shadow": "Ombre"
+      },
+      "Icon": {
+        "skullCrossbones": "Tête de mort",
+        "ghost": "Fantôme",
+        "eye": "Œil",
+        "spider": "Araignée",
+        "dragon": "Dragon",
+        "fire": "Feu",
+        "bolt": "Éclair",
+        "moon": "Lune",
+        "heartCrack": "Cœur brisé",
+        "hourglass": "Sablier",
+        "crow": "Corbeau",
+        "masks": "Masques",
+        "star": "Étoile",
+        "circle": "Point"
+      },
+      "Shape": {
+        "squircle": "Carré arrondi",
+        "square": "Carré",
+        "diamond": "Losange"
+      },
+      "Style": {
+        "banner": "Bannière"
+      }
+    },
+    "Spotlight": {
+      "Request": "Demander la mise en avant",
+      "Cancel": "Annuler la demande de mise en avant",
+      "Give": "Mettre en avant",
+      "Take": "Retirer la mise en avant"
+    },
+    "Countdown": {
+      "Add": "Ajouter un compte à rebours"
+    },
+    "Frame": {
+      "None": "Aucun",
+      "SetByFrame": "Défini par le cadre de campagne tant qu’un cadre est choisi (onglet Campagne)."
+    }
+  }
+}

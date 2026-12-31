@@ -57,7 +57,7 @@ export function readTheme(name) {
  * The cover art comes back as the core stylesheet wrote it, relative to its own folder (url(../../../modules/…)).
  * Make it absolute from Foundry's root, so it doesn't depend on where the stylesheet using it lives.
  */
-function absoluteUrl(value) {
+export function absoluteUrl(value) {
     return value.replace(/url\((['"]?)(?:\.\.\/)+([^'")]+)\1\)/, (_, q, path) => `url("${foundry.utils.getRoute(path)}")`);
 }
 

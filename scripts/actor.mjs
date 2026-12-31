@@ -3,6 +3,7 @@ import {
     FEATURE_NAMES,
     MODULE_ID,
     STANCES,
+    STANCE_EFFECTS,
     STANCE_EFFECT_PREFIX,
     compendiumId,
     lastId
@@ -25,19 +26,26 @@ export function isAvailable(actor, item) {
 
 /**
  * The actor's copy of one of the system's features, if the character can use it yet. Matched by compendium
- * source first, then by its English name, since features added through a class or subclass and hand-made
- * copies may lack the source.
+ * source first, then by name (English, or as the system's compendium shows it in this language), since features
+ * added through a class or subclass and hand-made copies may lack the source.
  */
 export function findFeature(actor, key) {
     if (!actor?.items) return null;
     const features = actor.items.filter(i => i.type === 'feature' && isAvailable(actor, i));
     const id = FEATURE_IDS[key];
-    const name = FEATURE_NAMES[key]?.toLowerCase();
+    const shown = ['classes', 'subclasses'].map(p => game.packs.get(`daggerheart.${p}`)?.index.get(id)?.name);
+    const names = [FEATURE_NAMES[key], ...shown].filter(Boolean).map(n => n.toLowerCase());
     return (
         features.find(i => compendiumId(i._stats?.compendiumSource) === id) ??
-        features.find(i => i.name.toLowerCase() === name) ??
+        features.find(i => names.includes(i.name.toLowerCase())) ??
         null
     );
+}
+
+/** One of a feature's own actions, by the system's id, else by its English name on hand-made copies. */
+export function featureAction(item, id, name) {
+    const actions = [...(item?.system.actions ?? [])];
+    return actions.find(a => a.id === id) ?? actions.find(a => a.name === name) ?? null;
 }
 
 export function level(actor) {
@@ -113,21 +121,33 @@ export function rollResults(roll) {
 
 /** Effect a stance feature applies when entered, or null if the item isn't a stance. */
 export function stanceSourceEffect(item) {
-    return item.effects?.find(e => !e.transfer && e.name?.startsWith(STANCE_EFFECT_PREFIX)) ?? null;
+    return (
+        item.effects?.find(e => STANCE_EFFECTS[e.id]) ??
+        item.effects?.find(e => !e.transfer && e.name?.startsWith(STANCE_EFFECT_PREFIX)) ??
+        null
+    );
+}
+
+/** Which of the system's stances an item is (its compendium id), or null. */
+export function stanceId(item) {
+    const id = compendiumId(item._stats?.compendiumSource);
+    return STANCES[id] != null ? id : (STANCE_EFFECTS[stanceSourceEffect(item)?.id] ?? null);
 }
 
 export function isStance(item) {
     if (item.type !== 'feature' || (item.parent && !isAvailable(item.parent, item))) return false;
-    return STANCES[compendiumId(item._stats?.compendiumSource)] != null || !!stanceSourceEffect(item);
+    return !!stanceId(item) || !!stanceSourceEffect(item);
 }
 
 export function stanceTier(item) {
-    return STANCES[compendiumId(item._stats?.compendiumSource)] ?? null;
+    return STANCES[stanceId(item)] ?? null;
 }
 
 /** Stance effects currently on the actor, whether entered from the drawer or the feature's own action. */
 export function activeStanceEffects(actor) {
-    return actor.effects.filter(e => e.getFlag(MODULE_ID, 'stance') || e.name?.startsWith(STANCE_EFFECT_PREFIX));
+    return actor.effects.filter(
+        e => e.getFlag(MODULE_ID, 'stance') || STANCE_EFFECTS[lastId(e.origin)] || e.name?.startsWith(STANCE_EFFECT_PREFIX)
+    );
 }
 
 /** The stance item an applied stance effect came from. */
@@ -206,41 +226,18 @@ export function registerSocket() {
     });
 }
 
-/* ---------- effects this module puts on the character ---------- */
+/* ---------- leftovers of older versions ---------- */
 
-/** Effects on the actor tagged with this module's `kind` flag. */
-export function ownEffects(actor, kind) {
-    return actor.effects.filter(e => e.getFlag(MODULE_ID, 'kind') === kind);
-}
+/** Bonuses earlier versions put on characters and the system now has itself: the Patron Die, Patron's Fury, the mark. */
+const RETIRED_KINDS = ['patronAid', 'patronsFury', 'markBonus'];
 
-/**
- * Put a module effect on the actor, replacing any earlier one of the same kind.
- * `changes` are system changes ({ key, type, value }); `duration` is a Daggerheart duration type.
- */
-export async function setOwnEffect(actor, kind, { name, img, changes = [], duration = 'temporary', description = '', origin }) {
-    const old = ownEffects(actor, kind).map(e => e.id);
-    if (old.length) await actor.deleteEmbeddedDocuments('ActiveEffect', old);
-    const [effect] = await actor.createEmbeddedDocuments('ActiveEffect', [
-        {
-            name,
-            img: img ?? 'icons/svg/aura.svg',
-            type: 'base',
-            origin: origin ?? actor.uuid,
-            description,
-            system: {
-                changes: changes.map(c => ({ phase: 'initial', priority: null, ...c })),
-                duration: { type: duration, description: '' }
-            },
-            flags: { [MODULE_ID]: { kind } }
-        }
-    ]);
-    return effect;
-}
-
-export async function clearOwnEffect(actor, kind) {
-    const ids = ownEffects(actor, kind).map(e => e.id);
-    if (ids.length) await actor.deleteEmbeddedDocuments('ActiveEffect', ids);
-    return ids.length;
+/** Clear those bonuses from the world's characters, as nothing else would end them any more. */
+export async function clearRetiredEffects() {
+    if (!game.user.isActiveGM) return;
+    for (const actor of game.actors) {
+        const ids = actor.effects.filter(e => RETIRED_KINDS.includes(e.getFlag(MODULE_ID, 'kind'))).map(e => e.id);
+        if (ids.length) await actor.deleteEmbeddedDocuments('ActiveEffect', ids);
+    }
 }
 
 /** Hit Points an applied damage update marked (the system flips signs per resource, so take the size). */

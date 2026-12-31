@@ -86,39 +86,25 @@
       "Sphere": "Sphere",
       "SpherePlaceholder": "Nature, Chaos, Wisdom…",
       "Die": "Patron Die",
-      "Aid": "Call on your patron",
-      "AidReady": "Patron Die on next roll",
-      "AidHint": "Spend a Favor: your Patron Die is added to your next action roll. Click again to cancel without a refund.",
-      "AidEffect": "Patron's Aid",
-      "AidChat": "<strong>{actor}</strong> calls on {patron}: {die} joins their next action roll.",
-      "ThePatron": "their patron",
       "Tribute": "Tribute (+{amount})",
       "TributeHint": "Downtime move: show tribute to your patron and gain Favor equal to your Spellcast trait.",
       "TributeChat": "<strong>{actor}</strong> shows tribute to their patron and gains {amount} Favor.",
       "NoTribute": "Your Spellcast trait is 0 or less, so tribute gains no Favor.",
-      "Fury": "Patron's Fury",
       "FuryStart": "Patron's Fury ({dice})",
       "FuryActive": "Fury: +{dice} damage",
-      "FuryHint": "Spend a Favor: add a Patron Die per tier to your damage until you deal Severe damage or the scene ends.",
-      "FuryChat": "<strong>{actor}</strong> is imbued with their patron's fury: +{dice} damage until they deal Severe damage.",
+      "FuryHint": "Runs the feature's own action: spend a Favor to add a Patron Die per tier to your damage, then apply the effect from the chat card. Ends on Severe damage or with the scene. Click again to end it.",
       "FuryEndChat": "<strong>{actor}</strong> dealt Severe damage; Patron's Fury ends."
     },
     "Mark": {
-      "Dice": "Damage against your mark",
       "None": "No creature on this scene is Marked for Death.",
       "Remove": "Clear the mark",
       "Mark": "Mark target",
-      "MarkHint": "Mark a Stress to mark your targeted creature (uses the feature's own action). The previous mark is cleared.",
-      "BonusOff": "Striking the mark ({dice})",
-      "BonusOn": "On: +{dice} damage",
-      "BonusHint": "Turn on while you attack your marked target: the mark's dice are added to your damage rolls. Turns itself off when no mark remains.",
-      "BonusEffect": "Striking the Mark"
+      "MarkHint": "Mark a Stress to mark your targeted creature (uses the feature's own action). The previous mark is cleared."
     },
     "Poison": {
       "Tokens": "Tokens",
       "Brew": "Brew",
-      "BrewHint": "Mark a Stress to place 1d4+1 tokens on the card. Unspent tokens clear on a long rest.",
-      "BrewFlavor": "Toxic Concoctions: new tokens",
+      "BrewHint": "Runs the feature's own action: mark a Stress and roll 1d4+1 tokens, then apply them from the chat card. Unspent tokens clear on a long rest.",
       "NoTokens": "No tokens left.",
       "Hint": "After a successful weapon attack, click a poison to spend a token. Hover for its effect.",
       "TwinFang": "Twin Fang: against a target Marked for Death, spend another token for a second poison.",
@@ -133,7 +119,7 @@
       },
       "leechWeed": {
         "Name": "Leech Weed",
-        "Text": "You deal an extra 1d6 damage on this attack."
+        "Text": "You deal an extra 1d6 damage on this attack: tick Leech Weed in the damage dialog."
       },
       "midnightVine": {
         "Name": "Midnight Vine",
@@ -157,7 +143,6 @@
       },
       "Kind": {
         "apply": "Applied to your targets",
-        "roll": "Rolls {die} for you",
         "note": "Posts a reminder to chat"
       }
     },
@@ -192,7 +177,7 @@
       },
       "Favor": {
         "Name": "Favor and Patron Die",
-        "Hint": "Favor track, patron name and sphere, Patron Die sized by level (d6, d8 from level 5) added to the next action roll for a Favor, the Tribute downtime move, and Patron's Fury dice added to damage until Severe damage is dealt."
+        "Hint": "Favor track, patron name and sphere, the Tribute downtime move, and Patron's Fury, which ends once you deal Severe damage. The system adds the Patron Die to rolls and damage."
       },
       "LunarPhases": {
         "Name": "Lunar Phases",
@@ -204,7 +189,7 @@
       },
       "MarkedForDeath": {
         "Name": "Marked for Death",
-        "Hint": "Shows your marked creature and the right damage dice (tier × d4, d6 with Ambush, d8 with Backstab), with a switch that adds them to your damage."
+        "Hint": "Shows your marked creature on the scene. The system adds the mark's dice: tick Marked for Death in the damage dialog."
       },
       "OneMark": {
         "Name": "Only one mark at a time",
@@ -212,7 +197,7 @@
       },
       "ToxicConcoctions": {
         "Name": "Toxic Concoctions",
-        "Hint": "Poison token counter with Brew (mark a Stress, add 1d4+1) and one-click poisons that spend a token, including Leech Weed and Fear Leaf."
+        "Hint": "Poison token counter with Brew (mark a Stress, roll 1d4+1 tokens) and one-click poisons that spend a token."
       },
       "StrangePatterns": {
         "Name": "Strange Patterns number",
@@ -226,17 +211,17 @@
         "Name": "Themed character creation",
         "Hint": "Character Setup opens the system's character creation dialog in the Core Rulebook module's sheet theme, with the premium modules' art behind each step. The dialog's layout and choices are the system's own. Turn off for the system's plain look."
       },
+      "CreationToken": {
+        "Name": "Token art step",
+        "Hint": "Character creation gets a last, optional step after Equipment to pick token art for the dynamic token ring from the Core Rulebook module's ancestry tokens (and Hope & Fear's). Needs the Core Rulebook module."
+      },
       "LevelUpWizard": {
         "Name": "Full-screen level up",
         "Hint": "Leveling up opens a full-screen wizard: click advancements and pick cards instead of ticking boxes and dragging. It applies the level with the system's own code. Turn off to use the system's dialog."
       },
-      "SheetSidebar": {
-        "Name": "Full-width resources",
-        "Hint": "Hit Points, Stress and Armor Slots fill the sidebar's width with a heart, bolt and shield instead of text labels. Evasion and Proficiency get a slim row under the portrait."
-      },
-      "SheetSidebarNumbers": {
-        "Name": "Show current/max numbers",
-        "Hint": "Show the 3/6 numbers on the resource rows. When off they appear when you point at a row, so you can still type a value."
+      "HideSlotNumbers": {
+        "Name": "Hide slot numbers",
+        "Hint": "Hide the current/max numbers (3 / 6) next to the Hit Points, Stress and Armor Slots rows, leaving only the slots to click. Only applies when the system shows these resources as slots, not as bars."
       },
       "LoadoutRows": {
         "Name": "Loadout as a list",
@@ -246,10 +231,6 @@
         "Name": "Critical roll effect",
         "Hint": "Critical successes (matching Hope and Fear dice, an adversary's natural 20) and critical damage get a gold edge that flares when the card arrives, and an effect on their chat card: a slow shine drifting across it, embers rising from its bottom edge, twinkling sparkles or a softly pulsing glow."
       },
-      "ChatCards": {
-        "Name": "Show cards as cards",
-        "Hint": "Domain cards, subclasses, ancestries and communities sent to chat show as their real card (the same one the tooltips show), with the message's buttons below."
-      },
       "HeaderToChat": {
         "Name": "Right-click to post subclass, ancestry and community",
         "Hint": "Right-click their names under the character's name on the sheet to send their card to chat. A subclass with specialization or mastery asks which one to send."
@@ -257,6 +238,14 @@
       "ChatTheme": {
         "Name": "Chat theme",
         "Hint": "Chat messages in the Daggerheart Core Rulebook module's design, in the colours, fonts and cover art of its core theme or a campaign frame's (including those added by Hope & Fear). Needs the Core Rulebook module."
+      },
+      "WindowTheme": {
+        "Name": "Window theme",
+        "Hint": "The system's other windows in the Core Rulebook module's design: roll and damage dialogs, downtime, death moves, level up, item sheets, action and effect editors, the compendium browser and settings. That module only themes the actor sheets. Needs the Core Rulebook module."
+      },
+      "WindowPopups": {
+        "Name": "Confirmations and prompts too",
+        "Hint": "Also theme Foundry's small dialogs, which the system uses to ask its questions. This includes the ones from Foundry itself and from other modules."
       },
       "ChatGlass": {
         "Name": "Frosted glass",
@@ -310,6 +299,10 @@
         "Name": "Chat theme",
         "Hint": "Chat messages take the frame's theme, in place of the chat theme set on the Sheet & Chat tab."
       },
+      "FrameWindows": {
+        "Name": "Window theme",
+        "Hint": "The system's other windows take the frame's theme, in place of the window theme set on the Sheet & Chat tab."
+      },
       "FrameFearColor": {
         "Name": "Fear token colours",
         "Hint": "The Fear tracker takes the frame's colours."
@@ -327,7 +320,18 @@
       "Close": "Close without creating",
       "Back": "Back",
       "KeepGoing": "Keep going",
-      "Leave": "Leave"
+      "Leave": "Leave",
+      "Token": {
+        "Label": "Token",
+        "Title": "Token",
+        "Next": "Next: Token",
+        "Hint": "Optional. Pick token art for your ancestry, or any other. It's shown inside the dynamic token ring. Skip this to keep your token as it is.",
+        "Yours": "Your ancestry",
+        "Chosen": "Click the chosen token again to keep your token as it is.",
+        "None": "No token art chosen: your token stays as it is.",
+        "Empty": "No token art for this ancestry.",
+        "Unavailable": "The Core Rulebook module has no token art for the ancestries here. Update it for the numbered ancestry tokens."
+      }
     },
     "LevelUp": {
       "Title": "Level up {actor}",
@@ -382,13 +386,6 @@
       "CardsChosen": "{count} of {max} chosen",
       "CardsFull": "You've chosen {max} cards. Click a chosen card to swap it."
     },
-    "Sheet": {
-      "hp": "Hit Points",
-      "stress": "Stress",
-      "armor": "Armor Slots",
-      "evasion": "Evasion",
-      "proficiency": "Proficiency"
-    },
     "SettingsMenu": {
       "Name": "Emberite Tweaks",
       "Label": "Open settings",
@@ -410,6 +407,7 @@
       "Group": {
         "wizards": "Full-screen wizards",
         "sidebar": "Character sheet sidebar",
+        "windows": "Dialogs and windows",
         "chat": "Chat",
         "drawer": "Class features drawer",
         "brawler": "Brawler",
@@ -430,6 +428,9 @@
     },
     "ChatTheme": {
       "Off": "Off (Foundry's chat)"
+    },
+    "WindowTheme": {
+      "Off": "Off (the system's look)"
     },
     "CritEffect": {
       "None": "Off",

@@ -4,7 +4,6 @@ import {
     STANCES,
     STANCE_PACK,
     TRAITS,
-    compendiumId,
     dropsStance,
     knownStanceLimit,
     pips,
@@ -22,6 +21,7 @@ import {
     resource,
     rollResults,
     rollToChat,
+    stanceId,
     stanceItemFor,
     stanceSourceEffect,
     stanceTier,
@@ -42,7 +42,7 @@ const knownStances = actor =>
 /** The trait Favored adds to damage; stored on the actor, Instinct until chosen. */
 const favoredTrait = actor => actor.getFlag(MODULE_ID, 'favoredTrait') ?? 'instinct';
 
-const isFavored = item => compendiumId(item._stats?.compendiumSource) === FAVORED_STANCE || item.name === 'Favored';
+const isFavored = item => stanceId(item) === FAVORED_STANCE || item.name === 'Favored';
 
 /** Point Favored's damage change at the chosen trait. */
 function favoredChanges(changes, trait) {
@@ -105,7 +105,7 @@ async function refocus(actor) {
 async function learnable(actor) {
     const pack = game.packs.get(STANCE_PACK);
     if (!pack) return [];
-    const known = new Set(knownStances(actor).map(i => compendiumId(i._stats?.compendiumSource) ?? i.name));
+    const known = new Set(knownStances(actor).map(i => stanceId(i) ?? i.name));
     const index = await pack.getIndex({ fields: ['img', 'system.description'] });
     const entries = Object.entries(STANCES)
         .filter(([id, t]) => t <= tier(actor) && !known.has(id) && index.has(id))

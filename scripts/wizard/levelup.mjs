@@ -1,8 +1,9 @@
 import { MODULE_ID } from '../rules.mjs';
 import { L } from '../actor.mjs';
 import { describe } from '../view.mjs';
-import { actorPortrait, cardHtml, subclassStageCard, coreActive, coreThemeStyle, domainBanner, isArt, stepBackdrop, subclassCutout } from './art.mjs';
+import { actorPortrait, cardHtml, subclassStageCard, domainBanner, isArt, stepBackdrop, subclassCutout } from './art.mjs';
 import { loadCandidates, subclassesOf } from './data.mjs';
+import { dress } from './creation.mjs';
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const T = key => `modules/${MODULE_ID}/templates/wizard/${key}.hbs`;
@@ -21,7 +22,8 @@ const OPTION_ICONS = {
 };
 
 /**
- * Full-screen level up. It drives the system's own level-up data (`DhLevelup`, built exactly as the system's
+ * Level up in a window laid out like the system's character creation dialog (steps rail, numbered step, footer)
+ * and dressed the same way: the Core Rulebook theme with the premium art behind it. It drives the system's own level-up data (`DhLevelup`, built exactly as the system's
  * dialog builds it) with the same updates the dialog makes, and finishes with `actor.levelUp`, so the result is
  * identical. Choices are made by clicking advancement and card tiles instead of checkboxes and drag & drop.
  */
@@ -37,9 +39,11 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static DEFAULT_OPTIONS = {
         id: 'dhet-levelup-{id}',
-        classes: ['dhet-wizard', 'dhet-levelup'],
+        // The system's character creation classes, so the window shares its layout and (with creation.css) its theme.
+        classes: ['daggerheart', 'dialog', 'dh-style', 'character-creation', 'dhet-levelup'],
         tag: 'div',
-        window: { frame: false, positioned: false },
+        window: { icon: 'fa-solid fa-angles-up' },
+        position: { width: 1250, height: 850 },
         actions: {
             // Not "close": Foundry closes the window itself on that action, without asking.
             requestClose: LevelUpWizard.#onClose,
@@ -61,7 +65,9 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     static PARTS = {
-        main: { template: T('levelup'), scrollable: ['.dhet-wz-body'] }
+        rail: { template: T('levelup-rail') },
+        main: { template: T('levelup-main'), scrollable: ['.dhet-wz-body'] },
+        footer: { template: T('levelup-footer') }
     };
 
     get title() {
@@ -114,13 +120,9 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         this._keepScroll = false;
     }
 
-    _onFirstRender(context, options) {
-        super._onFirstRender(context, options);
-        document.body.classList.add('dhet-wizard-open');
-    }
-
     _onRender(context, options) {
         super._onRender(context, options);
+        dress(this, this.element, this._backdrop);
         for (const input of this.element.querySelectorAll('[data-dhet-input]')) {
             input.addEventListener('change', ev => this.#onInput(ev));
         }
@@ -135,8 +137,12 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         }
     }
 
+    /** Closing mid-level-up (the window's own close button included) asks first, since the choices would be lost. */
     async close(options = {}) {
-        document.body.classList.remove('dhet-wizard-open');
+        if (this.levelup && !options.confirmed && this.rendered) {
+            this.element.querySelector('.dhet-wz-confirm')?.classList.add('open');
+            return this;
+        }
         return super.close(options);
     }
 
@@ -257,6 +263,17 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     /* ---------- context ---------- */
 
     async _prepareContext(options) {
+        const context = await this.#context(options);
+        if (context.levels) {
+            context.stepNumber = context.reviewing
+                ? context.levels.length + 1
+                : context.levels.findIndex(l => l.current) + 1;
+        }
+        this._backdrop = context.backdrop;
+        return context;
+    }
+
+    async #context(options) {
         await this.#load();
         const context = await super._prepareContext(options);
         const actor = this.actor;
@@ -264,8 +281,6 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         const base = {
             ...context,
             actorName: actor.name,
-            core: coreActive(),
-            themeStyle: (this._theme ??= coreThemeStyle(actor)),
             backdrop: actorPortrait(actor) ?? (isArt(subclass?.img) ? subclass.img : stepBackdrop('levelup')),
             portrait: actorPortrait(actor),
             cutout: actorPortrait(actor) ? null : subclassCutout(subclass),
@@ -552,7 +567,7 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     /* ---------- actions ---------- */
 
     static #onClose(event, target) {
-        if (!this.levelup || target.dataset.confirmed) return this.close();
+        if (!this.levelup || target.dataset.confirmed) return this.close({ confirmed: true });
         this.element.querySelector('.dhet-wz-confirm')?.classList.add('open');
     }
 
@@ -568,6 +583,7 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     static async #onGotoLevel(event, target) {
+        if (target.hasAttribute('disabled')) return;
         const n = Number(target.dataset.level);
         if (this.review) {
             this.review = false;
@@ -754,7 +770,7 @@ export class LevelUpWizard extends HandlebarsApplicationMixin(ApplicationV2) {
             target.disabled = false;
             return;
         }
-        await this.close();
+        await this.close({ confirmed: true });
         this.actor.sheet?.render({ force: true });
     }
 }

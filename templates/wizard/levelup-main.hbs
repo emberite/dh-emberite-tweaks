@@ -1,0 +1,133 @@
+<section class="tab active dhet-lu-step">
+    <div class="step-header">
+        {{#if choosing}}
+        <h1 class="title-section">{{localize "DHET.LevelUp.ChooseTitle"}}</h1>
+        <p>{{localize "DHET.LevelUp.ChooseHint"}}</p>
+        {{else if reviewing}}
+        <h1 class="title-section">{{stepNumber}}. {{localize "DHET.LevelUp.ReviewTitle"}}</h1>
+        <p>{{localize "DHET.LevelUp.ReviewHint"}}</p>
+        {{else}}
+        <h1 class="title-section">{{stepNumber}}. {{localize "DHET.LevelUp.Level" level=level}} <span class="dhet-wz-tier">{{tierName}}</span></h1>
+        <p>{{localize "DHET.LevelUp.LevelHint" count=maxSelections}}</p>
+        {{/if}}
+    </div>
+    <section class="dhet-wz-body">
+        {{#if choosing}}
+        <div class="dhet-wz-grid dhet-wz-targets">
+            {{#each targets}}
+            <button type="button" class="dhet-wz-card dhet-wz-target {{#if newTier}}new-tier{{/if}}" data-action="target" data-level="{{level}}">
+                <span class="dhet-wz-target-num">{{level}}</span>
+                <span class="dhet-wz-muted">{{tier}}</span>
+                {{#if newTier}}<span class="dhet-wz-badge">{{localize "DHET.LevelUp.NewTier"}}</span>{{/if}}
+            </button>
+            {{/each}}
+        </div>
+
+        {{else if reviewing}}
+        <div class="dhet-wz-review-levels">
+            {{#each summary}}
+            <section class="dhet-wz-review-level">
+                <div class="dhet-wz-review-level-text">
+                    <h3>{{localize "DHET.LevelUp.Level" level=level}}</h3>
+                    <ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>
+                </div>
+                {{#if cards.length}}<div class="dhet-wz-hand">{{#each cards}}<div class="dhet-wz-hand-card">{{{this}}}</div>{{/each}}</div>{{/if}}
+            </section>
+            {{/each}}
+        </div>
+
+        {{else}}
+        {{#if achievements.experiences.length}}
+        <h2 class="dhet-wz-subhead">{{localize "DHET.LevelUp.Achievements"}}</h2>
+        <div class="dhet-wz-achievements">
+            {{#each achievements.experiences}}
+            <label class="dhet-wz-experience">
+                <span class="dhet-wz-exp-badge">+{{modifier}}</span>
+                <input type="text" value="{{name}}" placeholder="{{localize 'DHET.LevelUp.NewExperience'}}" data-dhet-input="newExperience:{{id}}" />
+            </label>
+            {{/each}}
+            {{#if achievements.proficiency}}<p class="dhet-wz-note"><i class="fa-solid fa-hand-fist"></i> {{localize "DHET.LevelUp.ProficiencyUp"}}</p>{{/if}}
+            <p class="dhet-wz-note"><i class="fa-solid fa-eraser"></i> {{localize "DHET.LevelUp.TraitsCleared"}}</p>
+        </div>
+        {{/if}}
+
+        <h2 class="dhet-wz-subhead">{{localize "DHET.LevelUp.Advancements"}} <span class="dhet-wz-counter-inline {{#unless available}}full{{/unless}}">{{localize "DHET.LevelUp.Left" available=available max=maxSelections}}</span></h2>
+        <div class="dhet-wz-options">
+            {{#each options}}
+            <div class="dhet-wz-option {{#if taken}}taken{{/if}} {{#unless canTake}}{{#unless taken}}spent{{/unless}}{{/unless}}">
+                <button type="button" class="dhet-wz-option-main" data-action="option" data-option="{{key}}" data-nr="{{nextNr}}" {{#unless canTake}}aria-disabled="true"{{/unless}}>
+                    <i class="{{icon}}"></i>
+                    <span class="dhet-wz-option-label">{{label}}</span>
+                    <span class="dhet-wz-pips">{{#each pips}}<span class="{{#if mine}}mine{{else if selected}}used{{else if locked}}used{{/if}}"></span>{{/each}}</span>
+                    {{#if (gt cost 1)}}<span class="dhet-wz-cost">{{localize "DHET.LevelUp.Cost" cost=cost}}</span>{{/if}}
+                </button>
+                {{#if taken}}
+                <button type="button" class="dhet-wz-icon" data-action="unoption" data-option="{{key}}" data-nr="{{lastNr}}" data-tooltip="{{localize 'DHET.LevelUp.Undo'}}"><i class="fa-solid fa-rotate-left"></i></button>
+                {{/if}}
+            </div>
+            {{/each}}
+        </div>
+
+        {{#each details}}
+        <h2 class="dhet-wz-subhead"><i class="{{icon}}"></i> {{label}}</h2>
+        {{#if traits}}
+        <div class="dhet-wz-trait-row">
+            {{#each traits}}
+            <button type="button" class="dhet-wz-chip big {{#if selected}}selected{{/if}}" data-action="pickTrait" data-path="{{../path}}" data-trait="{{key}}" {{#if disabled}}disabled data-tooltip="{{localize 'DHET.LevelUp.Marked'}}"{{/if}}>
+                {{label}} <small>{{value}}</small>
+            </button>
+            {{/each}}
+            <span class="dhet-wz-muted">{{count}}/{{amount}}</span>
+        </div>
+        {{/if}}
+        {{#if experiences}}
+        <div class="dhet-wz-trait-row">
+            {{#each experiences}}
+            <button type="button" class="dhet-wz-chip big {{#if selected}}selected{{/if}}" data-action="pickExperience" data-path="{{../path}}" data-id="{{id}}">{{name}} <small>+{{value}}</small></button>
+            {{/each}}
+            <span class="dhet-wz-muted">{{count}}/{{amount}}</span>
+        </div>
+        {{/if}}
+        {{#if upgrades}}
+        {{!-- Same column structure as the domain card galleries, so the cards come out the same size. --}}
+        <div class="dhet-wz-domains-cols">
+            <section class="dhet-wz-domain">
+                <div class="dhet-wz-cardgrid">
+                    {{#each upgrades}}{{> "modules/dh-emberite-tweaks/templates/wizard/_pick.hbs"}}{{/each}}
+                </div>
+            </section>
+        </div>
+        {{/if}}
+        {{#if multiclass}}
+        {{#if chosen}}
+        <div class="dhet-wz-trait-row">
+            <strong class="dhet-wz-chosen">{{chosen.name}}</strong>
+            {{#each domains}}
+            <button type="button" class="dhet-wz-chip big {{#if selected}}selected{{/if}}" data-action="pickMultiDomain" data-path="{{../path}}" data-domain="{{id}}" {{#if disabled}}disabled{{/if}}>
+                {{#if icon}}<img src="{{icon}}" alt="" />{{/if}} {{label}}
+            </button>
+            {{/each}}
+        </div>
+        {{/if}}
+        <div class="dhet-wz-classgroups">
+            {{#each groups}}
+            <section class="dhet-wz-classgroup {{#if selected}}selected{{/if}}">
+                <header class="dhet-wz-classlabel">
+                    <h2>{{name}}</h2>
+                    <span class="dhet-wz-domains">{{#each domainList}}<span class="dhet-wz-dom">{{#if icon}}<img src="{{icon}}" alt="" />{{/if}}{{label}}</span>{{/each}}</span>
+                </header>
+                <div class="dhet-wz-cardrow">{{#each subclasses}}{{> "modules/dh-emberite-tweaks/templates/wizard/_pick.hbs"}}{{/each}}</div>
+            </section>
+            {{/each}}
+        </div>
+        {{/if}}
+        {{/each}}
+
+        {{#with achievements.cards}}
+        <h2 class="dhet-wz-subhead">{{#if (gt max 1)}}{{localize "DHET.LevelUp.NewCards"}}{{else}}{{localize "DHET.LevelUp.NewCard"}}{{/if}}
+            <span class="dhet-wz-counter-inline {{#if filled}}full{{/if}}">{{localize "DHET.LevelUp.CardsChosen" count=count max=max}}</span></h2>
+        <div class="dhet-wz-domains-cols">{{> "modules/dh-emberite-tweaks/templates/wizard/_cardgallery.hbs" domains=domains}}</div>
+        {{/with}}
+        {{/if}}
+    </section>
+</section>

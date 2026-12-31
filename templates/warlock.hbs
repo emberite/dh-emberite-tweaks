@@ -23,10 +23,6 @@
     <span class="dhet-die">{{die}}</span>
 </div>
 <div class="dhet-actions">
-    <button type="button" data-dhet-action="aid" class="{{#if aidActive}}on{{/if}}" data-tooltip="{{localize 'DHET.Warlock.AidHint'}}">
-        <i class="fa-solid fa-hands-praying"></i>
-        {{#if aidActive}}{{localize "DHET.Warlock.AidReady"}}{{else}}{{localize "DHET.Warlock.Aid"}}{{/if}}
-    </button>
     <button type="button" data-dhet-action="tribute" data-tooltip="{{localize 'DHET.Warlock.TributeHint'}}">
         <i class="fa-solid fa-gift"></i> {{localize "DHET.Warlock.Tribute" amount=tribute}}
     </button>

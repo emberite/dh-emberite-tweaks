@@ -1,0 +1,29 @@
+<section class="sidebar-navigation">
+    <h2 class="subtitle-section">
+        {{localize "DHET.LevelUp.Kicker"}}
+        <side-line-div></side-line-div>
+    </h2>
+    {{#if levels}}
+    <ol class="sheet-tabs tabs">
+        {{#each levels}}
+        <li>
+            <div class="step-status {{#if done}}complete{{/if}}"><i class="fa-solid fa-check"></i></div>
+            <a class="{{#if current}}active{{/if}} {{#if done}}complete{{/if}}" data-action="gotoLevel" data-level="{{level}}" {{#if locked}}disabled{{/if}}>
+                {{localize "DHET.LevelUp.Level" level=level}}
+            </a>
+        </li>
+        {{/each}}
+        <li>
+            <div class="step-status"><i class="fa-solid fa-check"></i></div>
+            <a class="{{#if reviewing}}active{{/if}}" disabled>{{localize "DHET.LevelUp.Review"}}</a>
+        </li>
+    </ol>
+    {{/if}}
+    <div class="dhet-lu-who">
+        {{#if portrait}}<img class="dhet-lu-portrait" src="{{portrait}}" alt="" />
+        {{else if cutout}}<img class="dhet-lu-cutout" src="{{cutout}}" alt="" />{{/if}}
+        <span class="dhet-lu-who-name">{{actorName}}</span>
+        <span>{{className}} · {{subclassName}}</span>
+        <span>{{localize "DHET.LevelUp.Level" level=currentLevel}}</span>
+    </div>
+</section>

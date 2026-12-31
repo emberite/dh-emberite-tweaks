@@ -14,7 +14,7 @@ export async function describe(name, html, relativeTo) {
 
 export const TEMPLATES = [
     'stances', 'lunar', 'hex', 'warlock', 'mark', 'poison', 'patterns', 'unstoppable',
-    'wizard/levelup', 'wizard/_cardgallery', 'wizard/_pick', 'settings'
+    'wizard/creation-token', 'wizard/levelup-rail', 'wizard/levelup-main', 'wizard/levelup-footer', 'wizard/_cardgallery', 'wizard/_pick', 'settings'
 ].map(name => `modules/${MODULE_ID}/templates/${name}.hbs`);
 
 export function preloadTemplates() {

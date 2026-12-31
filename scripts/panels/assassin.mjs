@@ -1,27 +1,18 @@
-import { MARK_EFFECT, MODULE_ID, POISONS, markDieFaces } from '../rules.mjs';
+import { BREW_ACTION, MARK_EFFECT, MODULE_ID, POISONS } from '../rules.mjs';
 import {
     L,
     chat,
-    clearOwnEffect,
     deleteEffects,
     enabled,
+    featureAction,
     findFeature,
-    ownEffects,
-    pay,
     placedEffects,
-    rollResults,
-    rollToChat,
-    setOwnEffect,
-    sourceEffect,
-    tier
+    sourceEffect
 } from '../actor.mjs';
 
 /* ---------- Marked for Death ---------- */
 
-const BONUS = 'markBonus';
-
-const markDice = actor =>
-    `${tier(actor)}d${markDieFaces({ ambush: !!findFeature(actor, 'ambush'), backstab: !!findFeature(actor, 'backstab') })}`;
+// The mark's damage dice are the system's own "Marked For Death" effect, ticked in the damage dialog.
 
 const marks = actor => {
     const item = findFeature(actor, 'markedForDeath');
@@ -45,8 +36,6 @@ export const markPanel = {
         }));
         return {
             marked,
-            dice: markDice(actor),
-            bonusActive: ownEffects(actor, BONUS).length > 0,
             hasScene: !!game.scenes?.viewed
         };
     },
@@ -62,16 +51,6 @@ export const markPanel = {
         async ping({ target }) {
             const token = await fromUuid(target.closest('[data-token-uuid]')?.dataset.tokenUuid);
             if (token?.object && canvas.ready) canvas.ping(token.object.center);
-        },
-        /** "Striking my mark": the tier × d4/d6/d8 joins damage rolls while on. */
-        async bonus({ actor }) {
-            if (await clearOwnEffect(actor, BONUS)) return;
-            const item = findFeature(actor, 'markedForDeath');
-            await setOwnEffect(actor, BONUS, {
-                name: L('Mark.BonusEffect'),
-                img: item?.img,
-                changes: [{ key: 'system.bonuses.damage.dice', type: 'add', value: markDice(actor) }]
-            });
         }
     }
 };
@@ -90,16 +69,6 @@ Hooks.on('createActiveEffect', async (effect, options, userId) => {
     if (older.length) await deleteEffects(older);
 });
 
-/** Turn the mark bonus off once no creature on the scene carries the mark any more. */
-Hooks.on('deleteActiveEffect', async (effect, options, userId) => {
-    if (userId !== game.user.id || !enabled('markedForDeath') || !effect.origin) return;
-    const source = fromUuidSync(effect.origin, { strict: false });
-    const assassin = source?.parent?.parent;
-    if (assassin?.documentName !== 'Actor' || !assassin.isOwner) return;
-    if (!ownEffects(assassin, BONUS).length || marks(assassin).length) return;
-    await clearOwnEffect(assassin, BONUS);
-});
-
 /* ---------- Toxic Concoctions ---------- */
 
 /** Poisons this assassin knows, with the system action that applies each one (if the system has it). */
@@ -107,20 +76,20 @@ function knownPoisons(actor) {
     return POISONS.flatMap(p => {
         const feature = findFeature(actor, p.feature);
         if (!feature) return [];
-        const action = p.action ? feature.system.actions?.find?.(a => a.name === p.action) : null;
+        const action = p.action ? featureAction(feature, p.actionId, p.action) : null;
         return [{ ...p, feature, action }];
     });
 }
 
-/** What clicking a poison does: the system applies it, the module rolls its die, or it's a chat reminder. */
-const poisonKind = p => (p.action ? 'apply' : p.roll ? 'roll' : 'note');
-const KIND_ICONS = { apply: 'fa-solid fa-crosshairs', roll: 'fa-solid fa-dice-d6', note: 'fa-solid fa-comment' };
+/** What clicking a poison does: the system applies it, or it's a chat reminder. */
+const poisonKind = p => (p.action ? 'apply' : 'note');
+const KIND_ICONS = { apply: 'fa-solid fa-crosshairs', note: 'fa-solid fa-comment' };
 
 /** Poison name, its rule, what a click does and the feature that teaches it. */
 function poisonTooltip(poison) {
     const esc = foundry.utils.escapeHTML;
     const kind = poisonKind(poison);
-    return `<div class="dhet-tip"><strong>${esc(L(`Poison.${poison.key}.Name`))}</strong><p>${esc(L(`Poison.${poison.key}.Text`))}</p><p class="dhet-tip-source"><i class="${KIND_ICONS[kind]}"></i> ${esc(L(`Poison.Kind.${kind}`, { die: poison.roll ?? '' }))} · ${esc(poison.feature.name)}</p></div>`;
+    return `<div class="dhet-tip"><strong>${esc(L(`Poison.${poison.key}.Name`))}</strong><p>${esc(L(`Poison.${poison.key}.Text`))}</p><p class="dhet-tip-source"><i class="${KIND_ICONS[kind]}"></i> ${esc(L(`Poison.Kind.${kind}`))} · ${esc(poison.feature.name)}</p></div>`;
 }
 
 const tokens = item => item.system.resource?.value ?? 0;
@@ -150,12 +119,9 @@ export const poisonPanel = {
     },
 
     actions: {
-        /** Mark a Stress to place 1d4+1 tokens. */
-        async brew({ actor }) {
-            const item = findFeature(actor, 'toxicConcoctions');
-            if (!(await pay(actor, 'stress', 1))) return;
-            const roll = await rollToChat(actor, '1d4+1', L('Poison.BrewFlavor'));
-            await item.update({ 'system.resource.value': tokens(item) + roll.total });
+        /** The feature's own "Gain Tokens" action: marks a Stress and rolls the new tokens. */
+        async brew({ actor, event }) {
+            await featureAction(findFeature(actor, 'toxicConcoctions'), BREW_ACTION, 'Gain Tokens')?.use(event);
         },
         async poison({ actor, target, event }) {
             const item = findFeature(actor, 'toxicConcoctions');
@@ -163,17 +129,16 @@ export const poisonPanel = {
             const poison = knownPoisons(actor).find(p => p.key === target.dataset.poison);
             if (!poison) return;
             if (poison.action) {
+                // From system 2.15 some of these actions spend the token themselves, but on a character the cost still
+                // names the compendium's copy of the feature ("Cost N/A"): point it at the character's own.
+                const costs = poison.action.cost.filter(c => c.key === 'resource');
+                for (const c of costs) if (!actor.items.has(c.itemId)) c.itemId = item.id;
                 // Let the system apply it to the user's targets; only spend the token if the action went through.
                 const done = await poison.action.use(event);
-                if (!done) return;
+                if (!done || costs.length) return;
             } else {
                 const name = L(`Poison.${poison.key}.Name`);
-                let extra = '';
-                if (poison.roll) {
-                    const roll = await rollToChat(actor, poison.roll, name);
-                    extra = ` (${rollResults(roll).join(', ')})`;
-                }
-                await chat(actor, `<p>${L('Poison.UsedChat', { actor: actor.name, poison: name })}${extra}</p><p>${L(`Poison.${poison.key}.Text`)}</p>`);
+                await chat(actor, `<p>${L('Poison.UsedChat', { actor: actor.name, poison: name })}</p><p>${L(`Poison.${poison.key}.Text`)}</p>`);
             }
             await item.update({ 'system.resource.value': Math.max(0, tokens(item) - 1) });
         },

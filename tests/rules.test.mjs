@@ -1,17 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+    POISONS,
     STANCES,
+    STANCE_EFFECTS,
     advanceUnstoppable,
     compendiumId,
     dropsStance,
+    englishName,
     knownStanceLimit,
     lastId,
     lunarPhase,
     moonLitPath,
-    markDieFaces,
     nextLunarValue,
-    patronDieFaces,
     pips,
     refocusResult,
     unstoppableFaces
@@ -39,9 +40,7 @@ test('advancing the moon wraps a 6 to a 1', () => {
     assert.equal(nextLunarValue(0), 1);
 });
 
-test('patron and unstoppable dice grow at level 5', () => {
-    assert.equal(patronDieFaces(4), 6);
-    assert.equal(patronDieFaces(5), 8);
+test('the unstoppable die grows at level 5', () => {
     assert.equal(unstoppableFaces(1), 4);
     assert.equal(unstoppableFaces(5), 6);
 });
@@ -52,12 +51,6 @@ test('the unstoppable die ends once it would pass its maximum', () => {
     // The book's tip: a d6 that shows 4 turns to 5.
     assert.deepEqual(advanceUnstoppable(4, 6), { value: 5, ended: false });
     assert.deepEqual(advanceUnstoppable(6, 6), { value: 0, ended: true });
-});
-
-test('marked for death dice: d4, d6 with Ambush, d8 with Backstab', () => {
-    assert.equal(markDieFaces(), 4);
-    assert.equal(markDieFaces({ ambush: true }), 6);
-    assert.equal(markDieFaces({ ambush: true, backstab: true }), 8);
 });
 
 test('two stances at level 1, one more each level', () => {
@@ -92,4 +85,17 @@ test('sixteen stances, four per tier', () => {
     const tiers = Object.values(STANCES);
     assert.equal(tiers.length, 16);
     for (const t of [1, 2, 3, 4]) assert.equal(tiers.filter(x => x === t).length, 4);
+});
+
+test('every stance has its effect, and every applied poison its action, by id', () => {
+    assert.deepEqual(Object.values(STANCE_EFFECTS).sort(), Object.keys(STANCES).sort());
+    for (const p of POISONS.filter(p => p.action)) assert.match(p.actionId, /^[A-Za-z0-9]{16}$/, p.key);
+});
+
+test('art is found by English name when a translation renames the document', () => {
+    const uuid = 'Compendium.daggerheart.ancestries.Item.pDt6fI6otv2E2odf';
+    assert.equal(englishName({ name: 'Zwerg', uuid }), 'Dwarf');
+    assert.equal(englishName({ name: 'Zwerg', uuid: 'Actor.abc.Item.def', _stats: { compendiumSource: uuid } }), 'Dwarf');
+    assert.equal(englishName({ name: 'Homebrew', uuid: 'Item.aaaaaaaaaaaaaaaa' }), 'Homebrew');
+    assert.equal(englishName(null), null);
 });
